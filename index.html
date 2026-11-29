@@ -281,6 +281,15 @@ body.lg-on>:not(.lgate){visibility:hidden!important}
 .acct .agoogle{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:2px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:10px 14px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
 .acct .agoogle[hidden]{display:none}
 .acct .agoogle svg{width:22px;height:22px;flex:none}
+.acct .agsi{position:relative;min-height:44px;display:flex;justify-content:center}
+.acct .agsi[hidden]{display:none}
+.acct .agsi-btn{width:100%;display:flex;justify-content:center;min-height:44px;transition:opacity .2s}
+.acct .agsi-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font-weight:700;font-size:14px}
+.acct .agsi-wait[hidden]{display:none}
+.acct .agsi-wait i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--ink);animation:agsiSpin .8s linear infinite}
+@keyframes agsiSpin{to{transform:rotate(360deg)}}
+.acct .agsi-alt{display:block;margin:-4px auto 0;font-size:12px;color:var(--muted)}
+.acct .agsi-alt[hidden]{display:none}
 .acct .aor{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}
 .acct .aor[hidden]{display:none}
 .acct .aor::before,.acct .aor::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -2820,6 +2829,8 @@ body.mob #snewOv .instList b{font-size:20px}
       <button class="abtn" id="acctBtn" type="button">Masuk</button>
     </div>
     <form id="acctForm" hidden autocomplete="on" data-mode="in" novalidate>
+      <div class="agsi" id="acctGsi" hidden><div class="agsi-btn" id="acctGsiBtn"></div><div class="agsi-wait" id="acctGsiWait"><i></i><span>Memuat Google…</span></div></div>
+      <button class="linkbtn agsi-alt" id="acctGAlt" type="button" hidden>Tombol Google tidak bisa? Coba cara lain</button>
       <button class="agoogle" id="acctGoogle" type="button" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Masuk dengan Google</span></button>
       <div class="aor" id="acctOr" hidden><span>atau pakai email</span></div>
       <input class="txt" id="acctName" type="text" placeholder="Nama (boleh dikosongkan)" autocomplete="name" maxlength="60">
@@ -7566,22 +7577,73 @@ function bindAcct(){
       .then(function(r){ err.textContent=r&&r.error?authErr(r.error):'Link ganti kata sandi sudah dikirim ke '+email+'. Buka emailnya, buat kata sandi baru, lalu kembali ke sini dan Masuk.'; },
             function(e){ err.textContent=authErr(e); });
   });
-  /* Google: hanya tampil bila Supabase mengaktifkan provider google (dicek /auth/v1/settings). */
-  var gChecked=false;
+  /* Google: hanya tampil bila Supabase mengaktifkan provider google (dicek /auth/v1/settings).
+     Cara utama = tombol resmi Google (Google Identity Services) langsung dari fertune.gitarsakti.com, supaya layar pilih akun
+     menulis "Lanjutkan ke fertune.gitarsakti.com" (bukan alamat ...supabase.co). Token dari Google ditukar jadi sesi Supabase
+     (signInWithIdToken + nonce). Client ID = OAuth client Google yang sama dengan pengaturan Google di Supabase (juga dipakai
+     website Gitar Sakti). Syarat: https://fertune.gitarsakti.com ada di "Authorized JavaScript origins" client itu (Google Cloud
+     Console > Credentials). Kalau skrip Google gagal dimuat → tombol lama (#acctGoogle, lewat Supabase) dipakai. */
+  var GSI_CLIENT='493955072584-6oiv8u6dt18ahak7tlsi93spppd9mmv0.apps.googleusercontent.com';
+  var gChecked=false, gsiP=null, gsiNonce=null, gsiBusy=false;
+  function gsiLoad(){
+    if(window.google&&google.accounts&&google.accounts.id) return Promise.resolve(window.google);
+    if(gsiP) return gsiP;
+    gsiP=new Promise(function(res,rej){
+      var sc=document.createElement('script'); sc.src='https://accounts.google.com/gsi/client'; sc.async=true; sc.defer=true;
+      sc.onload=function(){ (window.google&&google.accounts&&google.accounts.id)?res(window.google):rej(new Error('gsi')); };
+      sc.onerror=function(){ rej(new Error('gsi')); };
+      document.head.appendChild(sc); setTimeout(function(){ rej(new Error('timeout')); },9000);
+    });
+    gsiP.catch(function(){ gsiP=null; });
+    return gsiP;
+  }
+  function hex(buf){ return Array.prototype.map.call(new Uint8Array(buf),function(b){ return ('0'+b.toString(16)).slice(-2); }).join(''); }
+  function gsiFallback(){ $('#acctGsi').hidden=true; $('#acctGAlt').hidden=true; $('#acctGoogle').hidden=false; }
+  function gsiWait(t){ var w=$('#acctGsiWait'), bt=$('#acctGsiBtn'); w.hidden=!t; if(t) w.querySelector('span').textContent=t; bt.style.opacity=t?'0':'1'; bt.style.pointerEvents=t?'none':''; }
+  function gsiRender(){
+    var box=$('#acctGsi'); box.hidden=false; $('#acctGoogle').hidden=true; gsiWait('Memuat Google…');
+    var raw=hex(crypto.getRandomValues(new Uint8Array(24)));
+    Promise.all([gsiLoad(), crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw))]).then(function(r){
+      var g=r[0]; gsiNonce=raw;
+      g.accounts.id.initialize({client_id:GSI_CLIENT,nonce:hex(r[1]),use_fedcm_for_button:true,itp_support:true,
+        context:form.getAttribute('data-mode')==='up'?'signup':'signin',callback:gsiDone});
+      var bt=$('#acctGsiBtn'), w=Math.floor(form.offsetWidth||0); w=Math.max(220,Math.min(400,w||320));
+      bt.innerHTML='';
+      var th=document.documentElement.getAttribute('data-theme');
+      g.accounts.id.renderButton(bt,{type:'standard',theme:th==='dark'?'filled_black':'outline',size:'large',shape:'pill',
+        text:'continue_with',logo_alignment:'center',width:w,locale:'id'});
+      gsiWait(''); $('#acctGAlt').hidden=false;
+    }).catch(gsiFallback);
+  }
+  function gsiDone(resp){
+    if(!resp||!resp.credential||gsiBusy) return;
+    var err=$('#acctErr'); gsiBusy=true; err.textContent=''; gsiWait('Menghubungkan akun Google…');
+    var nonce=gsiNonce;
+    watchAuth().then(function(c){ return c.auth.signInWithIdToken({provider:'google',token:resp.credential,nonce:nonce}); })
+      .then(function(r){
+        gsiBusy=false; gsiWait('');
+        if(r&&r.error){ err.textContent=authErr(r.error); gsiRender(); return; }
+        err.textContent=''; $('#acctPass').value=''; $('#acctForm').hidden=true;
+      },function(e){ gsiBusy=false; gsiWait(''); err.textContent=authErr(e); gsiRender(); });
+  }
   function checkGoogle(){
     if(gChecked) return; gChecked=true;
     fetch(CLOUD.url+'/auth/v1/settings',{headers:{apikey:CLOUD.key}}).then(function(r){ return r.json(); }).then(function(j){
-      var on=!!(j&&j.external&&j.external.google); $('#acctGoogle').hidden=!on; $('#acctOr').hidden=!on;
+      var on=!!(j&&j.external&&j.external.google); $('#acctOr').hidden=!on;
+      if(!on){ $('#acctGoogle').hidden=true; $('#acctGsi').hidden=true; $('#acctGAlt').hidden=true; return; }
+      if(window.crypto&&crypto.subtle&&window.Promise) gsiRender(); else gsiFallback();
     },function(){ gChecked=false; });
   }
   $('#acctBtn').addEventListener('click',function(){ if(!form.hidden) checkGoogle(); });
   gateCheck=checkGoogle;
-  $('#acctGoogle').addEventListener('click',function(){
+  function oauthGoogle(){
     var err=$('#acctErr'); err.textContent='Membuka Google…';
     try{ sessionStorage.setItem('ft.oaLen',String(history.length)); }catch(e){}   /* untuk melompati halaman Google saat Kembali (oaGuard) */
     watchAuth().then(function(c){ return c.auth.signInWithOAuth({provider:'google',options:{redirectTo:AUTH_BACK}}); })
       .then(function(r){ if(r&&r.error) err.textContent=authErr(r.error); },function(e){ err.textContent=authErr(e); });
-  });
+  }
+  $('#acctGoogle').addEventListener('click',oauthGoogle);
+  $('#acctGAlt').addEventListener('click',oauthGoogle);
   function go(up){
     var email=$('#acctEmail').value.trim().toLowerCase(), pass=$('#acctPass').value, err=$('#acctErr');
     if(!email||!pass){ err.textContent='Isi email dan kata sandi.'; return; }
