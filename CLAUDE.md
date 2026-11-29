@@ -307,3 +307,7 @@ Semua warna didefinisikan sebagai CSS custom properties di `:root` — kalau mau
 - Deteksi akor / pitch polifonik dari suara (mikrofon/kabel). Lewat MIDI sudah bisa.
 - Partitur dengan akor (beberapa not dalam satu ketukan) + latihan akor lewat MIDI — model not saat ini masih satu nada per slot
 - Versi native (plugin VST / aplikasi desktop & Android asli, mis. pakai JUCE) untuk latensi audio lebih rendah lagi — PWA sudah jalan di Android & PC lewat Chrome/Edge
+
+## Masuk dengan Google (Nov 2026)
+
+Tombol resmi Google (Google Identity Services, `#acctGsi`) + `signInWithIdToken` di `index.html` dan `hapus-akun.html`, supaya layar pilih akun menulis "fertune.gitarsakti.com", bukan alamat Supabase. OAuth client `493955072584-6oiv...` ada di proyek Google Cloud **FerTune** (akun ferdiancrestianto@gmail.com); origin fertune.gitarsakti.com sudah didaftarkan. Gagal memuat skrip Google → tombol lama `#acctGoogle` (signInWithOAuth).
