@@ -1850,6 +1850,18 @@ body.on-arcade .tabs,body.on-arcade .instCard{display:none!important}   /* seper
 .pqbox .row button{flex:1 1 auto;white-space:nowrap;padding-left:14px;padding-right:14px}
 .pqbox .row{gap:12px}
 .pqbox .start,.pqbox .sound{flex:1;padding:12px;font-size:18px}
+/* Jeda di layar berlatih (diminta Ferdi, Nov 2026): kotak ringkas di ATAS (menutupi bilah atas saja), latar tidak digelapkan,
+   supaya partitur tetap terlihat & bisa dipelajari selama jeda. */
+.play .pquit{align-items:flex-start;background:linear-gradient(rgba(59,51,85,.28),rgba(59,51,85,0) 90px);padding:6px 10px}
+.play .pqbox{max-width:760px;padding:8px 12px;border-radius:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.play .pqbox h3{margin:0;font-size:18px;white-space:nowrap}
+.play .pqbox p{display:none}
+.play .pqbox .row{flex:1 1 380px;gap:8px;flex-wrap:nowrap}
+.play .pqbox .start,.play .pqbox .sound{padding:8px 10px;font-size:16px}
+/* "Pilih cara bermain 👇" di ATAS tombol Aktifkan mikrofon / Sambungkan alat musik (dulu di bawahnya). */
+.play .board.preOn .pstatus{order:1}
+.play .board.preOn .prebtns{order:2}
+.play .board.preOn #pmsg,.play .board.preOn .held,.play .board.preOn #pwarn,.play .board.preOn .level{order:3}
 .tpline{stroke:#FF4F94;stroke-width:4;stroke-linecap:round;opacity:.92;filter:drop-shadow(0 0 4px rgba(255,79,148,.8));pointer-events:none}
 .tpline.wait{animation:blink .6s steps(1,end) infinite}
 /* Tuts petunjuk (ala Simply Piano): tuts yang harus ditekan menyala biru, berkedip hijau/merah saat terdengar */
@@ -6892,6 +6904,7 @@ function renderPractice(){
     followCur(host, redrawn);
   }
   $('#pprebtns').hidden = !(pr.playing && !inputReady());
+  $('#pboard').classList.toggle('preOn', !$('#pprebtns').hidden);
   $('#pvpGo').hidden = pr.inst!=='piano';
   var st=$('#pstatus'), t, c='';
   if(!pr.idx.length){ t = pr.src==='custom' ? 'Pilih minimal 2 nada dulu di atas.' : 'Partitur ini belum punya not. Tambahkan not di menu Partitur.'; }

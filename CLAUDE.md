@@ -249,6 +249,10 @@ Mekanisme penilaian not yang dimainkan (fungsi `practiceHit`):
 - Titik oktaf di not angka (di atas untuk oktaf tinggi, di bawah untuk oktaf rendah) posisinya menyesuaikan supaya tidak bertabrakan dengan garis beam.
 - Kursor/kotak penunjuk di editor Partitur digambar di **ruang kosong setelah** not/slot yang dituju, bukan menimpa langsung notnya — supaya jelas mana yang sudah diisi vs yang akan diisi berikutnya.
 
+## Layar berlatih: jeda & "Pilih cara bermain" (29 Nov 2026, diminta Ferdi)
+- Tulisan "Pilih cara bermain 👇" (`#pstatus`) tampil DI ATAS tombol Aktifkan mikrofon / Sambungkan alat musik: `renderPractice` memasang `#pboard.preOn` saat `#pprebtns` tampil → CSS `order` (status 1, tombol 2, sisanya 3).
+- Dialog jeda `#pquit` di layar berlatih = kotak ringkas satu baris di ATAS layar (hanya menutupi bilah ✕/Stage/skor), latar tidak digelapkan → partitur tetap terlihat untuk dipelajari selama jeda.
+
 ## Penjaga ketukan (Nov 2026, keluhan penguji "tombol kadang sulit dipencet")
 - Tombol jelly MENGECIL saat ditekan (`tapPop` scale .9, `:active` scale .94/.95 + translateY) → ketukan dekat pinggir tombol
   diangkat di luar tombol yang mengecil → klik tidak sampai (±20% ketukan pinggir di semua layar). Di skrip "Animasi ketuk"
