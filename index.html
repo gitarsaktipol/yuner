@@ -937,6 +937,21 @@ body.dock-inflow .app{padding-bottom:110px}
 .mgMid span{position:absolute;bottom:100%;left:0;transform:translateX(-50%);white-space:nowrap;font-size:clamp(11px,3.4vmin,15px);font-weight:900;background:var(--pLemon);border-radius:99px;padding:0 10px;box-shadow:0 2px 0 var(--dLemon)}
 /* titik bergaris vs biasa */
 .mgCN{display:flex;gap:clamp(12px,5vmin,40px);justify-content:center}
+/* materi piano 2 tangan (N, S) */
+.mgStage.mg-grand,.mgStage.mg-abc{flex-direction:column;gap:clamp(4px,1.8vmin,12px)}
+.mgGr{display:flex;gap:8px;width:min(100%,960px);height:clamp(96px,44vmin,320px)}
+.mgGr .mgCard{flex:1}
+.mgHands{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mgHands span,.mgAbc div,.mgAbcEx{opacity:0;transform:scale(.6);transition:opacity .35s,transform .55s var(--bounce)}
+.mgHands span.in,.mgAbc div.in,.mgAbcEx.in{opacity:1;transform:none}
+.mgHands span{background:var(--surf);border-radius:14px;padding:3px 12px;font-weight:800;font-size:clamp(13px,4vmin,20px);box-shadow:0 3px 0 var(--line)}
+.mgAbc{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(4px,1.6vmin,12px);width:min(100%,820px)}
+.mgAbc div{background:var(--surf);border-radius:14px;padding:4px 0 6px;text-align:center;box-shadow:0 4px 0 var(--line)}
+.mgAbc b{display:block;font-size:clamp(26px,11vmin,60px);font-weight:900;line-height:1.1;color:var(--btnA,var(--brass))}
+.mgAbc small{font-size:clamp(11px,3.4vmin,18px);font-weight:800;color:var(--muted)}
+.mgAbcEx{display:flex;align-items:center;gap:clamp(6px,2.4vmin,16px);background:var(--surf);border-radius:16px;padding:2px 16px;box-shadow:0 4px 0 var(--line)}
+.mgAbcEx span,.mgAbcEx i{font-size:clamp(24px,9vmin,46px);font-weight:900;font-style:normal;line-height:1.2}
+.mgAbcEx em{font-style:normal;font-weight:800;font-size:clamp(13px,4vmin,20px)}
 .mgCNc{background:var(--surf);border-radius:20px;padding:6px 22px 8px;box-shadow:0 4px 0 var(--line);text-align:center;transition:transform .4s var(--bounce),box-shadow .3s,opacity .3s;opacity:.55}
 .mgCNc.cur{opacity:1;transform:scale(1.08);box-shadow:0 0 0 4px var(--brass),0 8px 26px rgba(0,0,0,.16)}
 .mgCNc .mgNum{font-size:clamp(34px,15vmin,76px)}
@@ -4192,9 +4207,10 @@ function numSvg(n,x,yb,i,cls,bm,key,sp){
   }
   var ul = bd===0.5?1:(bd===0.25?2:0);
   pl.forEach(function(p,pi){
-    var yy=yb-pi*GAP, j=jianpu({m:p.m,a:p.a},key), top=(pi===stk-1), up=j.oct-4, i2;
-    o+='<text x="'+x+'" y="'+(yy+8)+'" font-size="24" font-weight="700" text-anchor="middle">'+j.num+'</text>';
-    if(j.acc) o+=accSvg(j.acc,x-14,yy-2,0.85);
+    var yy=yb-pi*GAP, j=jianpu({m:p.m,a:p.a},key), top=(pi===stk-1), abc=!!(bm&&bm.abc), up=abc?0:j.oct-4, i2;
+    /* Arcade 2 tangan: tangan kiri ditulis huruf (C D E F G A B), tanpa titik oktaf */
+    o+='<text x="'+x+'" y="'+(yy+8)+'" font-size="24" font-weight="700" text-anchor="middle">'+(abc?(p.a==='b'?NAMES_F:NAMES_S)[p.m%12]:j.num)+'</text>';
+    if(j.acc && !abc) o+=accSvg(j.acc,x-14,yy-2,0.85);
     for(i2=0;i2<up;i2++) o+='<circle cx="'+x+'" cy="'+(yy-17-(top?ul*4:0)-i2*6)+'" r="2.2" fill="currentColor"/>';
     for(i2=0;i2<-up;i2++) o+='<circle cx="'+x+'" cy="'+(yy+15+i2*6)+'" r="2.2" fill="currentColor"/>';
     /* titik not: dijauhkan dari angka, diletakkan di dekat not berikutnya (standar not angka), sejajar dasar angka */
@@ -4605,7 +4621,7 @@ function drawScore(host,score,mode,stateFn,cursorAfter,editor){
           var selP = (editor && isEd && editing && !playing && ni===sel) ? pitchSel : -1, di = p ? ni+LH_OFF : ni;
           var insX = (grand && L.end!=null) ? x+L.end*k-4 : px+adv-4;
           var ns;
-          if(num){ bm.lift=runLift[j]||0; bm.ix=insX; bm.span = (grand && L.end!=null) ? (L.end-L.off)*k : adv; if(grand && p===0) bm.hb=24; ns=numSvg(n,px+12,y0+0,di,cls,bm,key,selP); }
+          if(num){ bm.lift=runLift[j]||0; bm.ix=insX; bm.span = (grand && L.end!=null) ? (L.end-L.off)*k : adv; if(grand && p===0) bm.hb=24; bm.abc = grand && p===1 && !!score.lhAbc; ns=numSvg(n,px+12,y0+0,di,cls,bm,key,selP); }
           else ns=noteSvg(n,noteCX,y0,base,di,cls,key,grp[j]?{up:grp[j].up,yb:grp[j].yb}:null,selP,insX);
           /* angka fret TAB di dalam grup not yang sama */
           if(P.tab && P.tab[ni]) ns=ns.slice(0,-4)+tabSvg(P.tab[ni],noteCX,y0+staffH+P.tabY,tieFrom(notes,ni))+'</g>';
@@ -4824,13 +4840,48 @@ var ARC_CUR=[
   {top:8,pat:'qwhes',step:2,maxE:2,fl:1}         /* K: + lompatan melewati 1 not (dulu materi I) */
 ];
 /* K–Z belum diatur Ferdi: lanjutan J (not 1–i, semua jenis not di atas), lompatan makin jauh sampai 1 oktaf di Z */
-function arcCur(L){ return L<ARC_CUR.length ? ARC_CUR[L] : {top:8,pat:'qwhes',step:Math.min(7,2+Math.ceil((L-10)*5/15)),maxE:3}; }
+/* N–U PIANO 2 TANGAN (diminta Ferdi, 5 Des 2026): tangan kanan MENGULANG materi A–H (N=A, O=B, … U=H, termasuk fokusnya),
+   tangan kiri (kunci F) lh:'w' = hanya not penuh (N–R), 'wh' = not penuh + minim (S–U). Gitar: tetap satu tangan (materi kanan).
+   Not angka: tangan kiri ditulis HURUF C D E F G A B (score.lhAbc), not balok biasa tanpa huruf. */
+var ARC_TWO={13:'w',14:'w',15:'w',16:'w',17:'w',18:'wh',19:'wh',20:'wh'};
+function arcCur(L){
+  if(ARC_TWO[L]){ var b=ARC_CUR[L-13], o={}, k; for(k in b) o[k]=b[k]; o.lh=ARC_TWO[L]; return o; }
+  return L<ARC_CUR.length ? ARC_CUR[L] : {top:8,pat:'qwhes',step:Math.min(7,2+Math.ceil((L-10)*5/15)),maxE:3};
+}
+function arcTwo(L){ return !!ARC_TWO[L] && pr.inst!=='guitar'; }
+/* tangan kanan dibaca di kunci F hanya bila pemain memilih kunci F DAN bukan level 2 tangan */
+function arcBass(L){ return pr.clef==='bass' && pr.inst!=='guitar' && !arcTwo(L); }
+/* Tangan kiri 2 tangan: nada C3 / F3 / G3 (akor I / IV / V, semuanya di dalam paranada kunci F) dipilih menurut not tangan
+   kanan yang berbunyi di birama / setengah birama itu (paling lama termasuk nada akor). Birama pertama & akhir lagu = C. */
+var ARC_LHM={C:48,F:53,G:55}, ARC_LHC={C:[0,2,4],F:[3,5,0],G:[4,6,1]};
+function arcChord(rh,t0,t1,fix){
+  if(fix) return 'C';
+  var w={C:0.2,F:0,G:0}, t=0, k, best='C';
+  rh.forEach(function(n){ var a=Math.max(t,t0), b=Math.min(t+n.d,t1);
+    if(b>a && n.m!=null){ var dg=((diaOf(n)%7)+7)%7; for(k in ARC_LHC) if(ARC_LHC[k].indexOf(dg)>=0) w[k]+=b-a; }
+    t+=n.d; });
+  for(k in w){ w[k]+=Math.random()*0.3; if(w[k]>w[best]) best=k; }
+  return best;
+}
+function arcLeft(rh,c,f){
+  var tot=0; rh.forEach(function(n){ tot+=n.d; });
+  var nb=Math.max(1,Math.round(tot/4)), out=[], b;
+  /* S–U: minim di tangan kiri; stage 1–3 lebih sering, dan minimal satu birama selalu berisi minim */
+  var force = c.lh==='wh' ? Math.floor(Math.random()*nb) : -1, pH = f>=1 ? 0.7 : (f>0 ? 0.5 : 0.35);
+  for(b=0;b<nb;b++){
+    if(c.lh==='wh' && (b===force || Math.random()<pH)){
+      [0,2].forEach(function(h){ var t0=b*4+h; out.push({m:ARC_LHM[arcChord(rh,t0,t0+2,(b===0&&h===0)||(b===nb-1&&h===2))],d:2,a:''}); });
+    } else out.push({m:ARC_LHM[arcChord(rh,b*4,b*4+4,b===0||b===nb-1)],d:4,a:''});
+  }
+  return out;
+}
 /* keterangan level (menu Latihan) */
 function arcInfo(L,sub){
   var c=arcCur(L), nt={5:'not 1–5',6:'not 1–6',7:'not 1–7',8:'not 1–7 & 1 tinggi'}[c.top];
   var rh=[]; if(c.pat.indexOf('q')>=0) rh.push('1/4'); if(c.pat.indexOf('h')>=0) rh.push('1/2'); if(c.pat.indexOf('w')>=0) rh.push('penuh');
   if(c.pat.indexOf('e')>=0) rh.push('1/8 bergandeng'); if(c.pat.indexOf('s')>=0) rh.push('1/4 bertitik + 1/8'+(c.sPer?' ('+c.sPer+' per birama)':''));
-  return 'Level '+ARC_LETTERS[L]+sub+' • '+arcadeMeasures(L)+' birama • '+nt+' • '+rh.join(', ')+' • '+(c.step<=1?'melangkah':(c.step===2?'lompat lewati 1 not':'lompatan s.d. '+c.step+' langkah'));
+  return 'Level '+ARC_LETTERS[L]+sub+' • '+arcadeMeasures(L)+' birama • '+(arcTwo(L)?'2 tangan • kanan: ':'')+nt+' • '+rh.join(', ')+' • '+(c.step<=1?'melangkah':(c.step===2?'lompat lewati 1 not':'lompatan s.d. '+c.step+' langkah'))+
+    (arcTwo(L) ? ' • kiri: '+(c.lh==='wh'?'not penuh & 1/2':'not penuh') : '');
 }
 function arcFocus(sub){ return sub<=3 ? 1 : (sub<=6 ? 0.5 : 0); }
 /* Ritme satu birama 4/4 dari pola utuh (posisi selalu di ketukan, jadi 1/8 selalu sepasang dalam satu ketukan).
@@ -4882,13 +4933,13 @@ function genArcade(letterIdx,subLv){
   return best;
 }
 function arcFocusCount(notes,c,L){
-  var bass=pr.clef==='bass' && pr.inst!=='guitar', top=midiFromDia((bass?21:28)+c.top-1), k=0, i;
+  var bass=arcBass(L), top=midiFromDia((bass?21:28)+c.top-1), k=0, i;
   if(c.fn) notes.forEach(function(n,i){ if(n.m===top && i<notes.length-1) k++; });
   if(c.fl) for(i=1;i<notes.length;i++){ if(Math.abs(diaOf(notes[i])-diaOf(notes[i-1]))===2) k++; }
   return (c.fn||c.fl) ? k : 99;
 }
 function genArcadeOnce(letterIdx,c,f){
-  var n=arcadeMeasures(letterIdx), bass=pr.clef==='bass' && pr.inst!=='guitar';
+  var n=arcadeMeasures(letterIdx), bass=arcBass(letterIdx);
   var lo=bass?21:28, hi=lo+c.top-1;   /* "1" = C4 (kunci F piano: C3); gitar ditulis C4 (bunyi C3) */
   var durs=[], b, j, notes=[];
   for(b=0;b<n;b++) durs=durs.concat(arcRhythm(c,b===n-1,f));
@@ -5010,7 +5061,10 @@ function newRound(keep){
   clearTimeout(autoT); hideGrade(); hideHill(); tempoStop();
   if(!keep){
     if(pr.src==='score') pr.score=curScoreCopy();
-    else if(pr.src==='arcade') pr.score={title:'',ts:[4,4],clef:(pr.clef==='bass'&&pr.inst!=='guitar')?'bass':'treble',key:0,notes:genArcade(pr.arcLetter,pr.arcSub)};
+    else if(pr.src==='arcade'){
+      pr.score={title:'',ts:[4,4],clef:arcBass(pr.arcLetter)?'bass':'treble',key:0,notes:genArcade(pr.arcLetter,pr.arcSub)};
+      if(arcTwo(pr.arcLetter)){ pr.score.grand=true; pr.score.lhAbc=true; pr.score.lh=arcLeft(pr.score.notes,arcCur(pr.arcLetter),arcFocus(pr.arcSub)); }
+    }
     else if(pr.src==='custom') pr.score={title:'',ts:[4,4],clef:pr.clef,key:pr.key,notes:genCustom()};
     else pr.score={title:'',ts:[4,4],clef:pr.clef,key:pr.key,notes:genRandom()};
   }
@@ -5849,8 +5903,29 @@ var ARC_INTRO={
      s:[[0,'Ingat.'],[0.97,'Taa, ti!'],[2.74,'Panjang, lalu pendek.'],[4.49,'Ayo main! 🎮']]}
   ]}
 };
+/* Materi 2 tangan (N, S; diminta Ferdi, Des 2026): TANPA rekaman suara (vo:null) — subtitle + animasi saja; vo [0,detik] = lama adegan.
+   two:1 = hanya untuk Piano (gitar tetap satu tangan, materi ini dilewati). */
+ARC_INTRO[13]={title:'Main dengan 2 tangan', vo:null, two:1, scenes:[
+  {t:'hook',vo:[0,5],ic:'🙌',big:'Sekarang main dua tangan!',
+   s:[[0,'Mulai level N, <b>tangan kiri</b> ikut main.'],[2.5,'Tangan kanan tetap main melodi seperti biasa. 😊']]},
+  {t:'grand',vo:[0,9],rh:[[60,1],[62,1],[64,1],[65,1],[67,1],[65,1],[64,1],[62,1],[60,4]],lh:[[48,4],[55,4],[48,4]],hands:[3,6],
+   s:[[0,'Partitur piano punya <b>dua baris</b> yang digandeng.'],[3,'Baris atas = <b>tangan kanan</b> (kunci G).'],[6,'Baris bawah = <b>tangan kiri</b> (kunci F).']]},
+  {t:'abc',vo:[0,10],at:3.4,
+   s:[[0,'Di <b>not angka</b>, tangan kiri ditulis dengan <b>huruf</b>.'],[3.4,'C = do, D = re, E = mi, F = fa, G = sol, A = la, B = si.'],[8,'Titik sesudah huruf tetap <b>tambah satu ketuk</b>.']]},
+  {t:'tip',vo:[0,7],items:[['✋','<b>Tangan kanan</b> → baca melodi seperti biasa',0.3],['🤚','<b>Tangan kiri</b> → tekan bersamaan, lalu <b>tahan 4 ketuk</b>',2.2]],go:4.8,
+   s:[[0,'Ingat ya.'],[4.8,'Siap? Ayo main! 🎮']]}
+]};
+ARC_INTRO[18]={title:'Tangan kiri: not 1/2', vo:null, two:1, scenes:[
+  {t:'hook',vo:[0,6],ic:'🎶',big:'Tangan kiri: not 1/2!',gl:[['h',1.2,'Not 1/2',1]],
+   s:[[0,'Sekarang tangan kiri juga main <b>not setengah</b>.'],[3,'Tahan <b>dua ketuk</b>, lalu pindah.']]},
+  {t:'grand',vo:[0,4],rh:[[60,1],[62,1],[64,1],[65,1],[67,2],[64,2],[60,4]],lh:[[48,4],[55,2],[48,2],[48,4]],
+   s:[[0,'Lihat tangan kiri: <b>G · C ·</b> = dua not setengah.']]},
+  {t:'tip',vo:[0,4.5],items:[['h','<b>Not 1/2 tangan kiri</b> → tahan 2 ketuk',0.3]],go:2.5,
+   s:[[0,'Ingat ya.'],[2.5,'Ayo main! 🎮']]}
+]};
+function arcIntroOk(k){ var I=ARC_INTRO[k]; return !!I && (!I.two || arcTwo(k)); }
 /* huruf materi terakhir yang sudah sampai (untuk tombol 📖 Materi) */
-function arcIntroAt(L){ for(var k=L;k>=0;k--) if(ARC_INTRO[k]) return k; return 0; }
+function arcIntroAt(L){ for(var k=L;k>=0;k--) if(arcIntroOk(k)) return k; return 0; }
 var ai={T:[],gain:null,src:null,steps:[],i:0,done:null,letter:0,buf:null,seq:0};
 var aiVo={};
 function aiClear(){
@@ -6153,6 +6228,45 @@ var MG={
     at(sc.a,function(){ mg.querySelector('.a').classList.add('cur'); mgPress(A.c,A.g,67,A.c.currentTime,.4,.3); });
     at(sc.b,function(){ mg.querySelector('.a').classList.remove('cur'); mg.querySelector('.b').classList.add('cur'); mgPress(A.c,A.g,67,A.c.currentTime,.4,.3); });
   },
+  /* piano 2 tangan: contoh not balok (kiri) + not angka dengan huruf tangan kiri (kanan); sesudahnya diputar 2x dengan metronom */
+  grand:function(sc,mg,at,A){
+    var N=function(a){ return a.map(function(n){ return {m:n[0],d:n[1],a:''}; }); };
+    var sco={title:'',ts:[4,4],clef:'treble',key:0,grand:true,lhAbc:true,notes:N(sc.rh),lh:N(sc.lh)};
+    mg.innerHTML='<div class="mgGr"><div class="mgCard"><small>Not balok</small><div class="mgMini"></div></div><div class="mgCard"><small>Not angka · kiri = huruf</small><div class="mgMini"></div></div></div>'+
+      '<div class="mgHands"><span>✋ Kanan · kunci G (atas)</span><span>🤚 Kiri · kunci F (bawah)</span></div>';
+    var hs=mg.querySelectorAll('.mgMini'), none=function(){ return ''; };
+    try{ drawFit(hs[0],sco,none,'staff'); drawFit(hs[1],sco,none,'num'); }catch(e){}
+    var sp=mg.querySelectorAll('.mgHands span');
+    if(sc.hands){ at(sc.hands[0],function(){ mgShow(sp[0]); }); at(sc.hands[1],function(){ mgShow(sp[1]); }); }
+    else { mgShow(sp[0]); mgShow(sp[1]); }
+    var mark=function(ids){ mg.querySelectorAll('.mgMini g[data-i]').forEach(function(gg){ var cl=ids.indexOf(+gg.getAttribute('data-i'))>=0 ? 'n st-cur' : 'n'; if(gg.getAttribute('class')!==cl) gg.setAttribute('class',cl); }); };
+    return {after:function(next){
+      var c=ac(), g=ai.gain||c.destination, beat=60/76, gap=1.0, lead=0.5, now=c.currentTime, tot=0, ev=[], p;
+      sc.rh.forEach(function(n){ tot+=n[1]; });
+      var nb=Math.ceil(tot/1-1e-6), tm=function(ms,fn){ ai.T.push(setTimeout(fn,Math.max(0,ms))); };
+      [sc.rh,sc.lh].forEach(function(arr,h){ var t=0; arr.forEach(function(n,i){ ev.push({t:t,id:h?i+LH_OFF:i,m:n[0],d:n[1]}); t+=n[1]; }); });
+      for(p=0;p<2;p++) (function(p){
+        var t0=now+lead+p*(nb*beat+gap), off=(t0-now)*1000;
+        tm(off-450,function(){ mark([]); aiCap(p===0 ? 'Dengarkan: dua tangan berbunyi bersamaan… 👂' : 'Sekali lagi, perhatikan tangan kiri ditahan 🤚'); });
+        for(var bb=0;bb<nb;bb++) metClick(t0+bb*beat,bb%4===0,g);
+        ev.forEach(function(e){ mgPress(c,g,e.m,t0+e.t*beat,e.d*beat*.95,e.id>=LH_OFF?.45:.6); });
+        var starts={}; ev.forEach(function(e){ (starts[e.t]=starts[e.t]||[]); });
+        Object.keys(starts).forEach(function(t){ tm(off+(+t)*beat*1000,function(){
+          var now2=+t; mark(ev.filter(function(e){ return e.t<=now2+1e-6 && e.t+e.d>now2+1e-6; }).map(function(e){ return e.id; })); }); });
+        tm(off+nb*beat*1000,function(){ mark([]); });
+      })(p);
+      tm((lead+2*(nb*beat+gap))*1000+300,next);
+    }};
+  },
+  /* tangan kiri di not angka = huruf: kartu C–B (1 do … 7 si) muncul satu per satu sambil dibunyikan (oktaf kunci F) */
+  abc:function(sc,mg,at,A){
+    var L=['C','D','E','F','G','A','B'], S=['do','re','mi','fa','sol','la','si'], M=[48,50,52,53,55,57,59];
+    mg.innerHTML='<div class="mgAbc">'+L.map(function(x,i){ return '<div><b>'+x+'</b><small>'+(i+1)+' '+S[i]+'</small></div>'; }).join('')+'</div>'+
+      '<div class="mgAbcEx"><span>C</span><i>·</i><i>·</i><i>·</i><em>= not penuh, tahan 4 ketuk</em></div>';
+    var cs=mg.querySelectorAll('.mgAbc div'), ex=mg.querySelector('.mgAbcEx');
+    L.forEach(function(x,i){ at(sc.at+i*0.6,function(){ mgShow(cs[i]); mgPress(A.c,A.g,M[i],A.c.currentTime,.45,.45); }); });
+    at(sc.at+4.8,function(){ mgShow(ex); mgPress(A.c,A.g,48,A.c.currentTime,1.6,.45); });
+  },
   tip:function(sc,mg,at,A){
     var h='<h2 class="mgBig sm">Ingat! 💡</h2><ul class="mgTips">';
     sc.items.forEach(function(it){ h+='<li><span aria-hidden="true">'+(/^[a-z0-9]+$/.test(it[0])?mgGl(it[0]):it[0])+'</span><p>'+it[1]+'</p></li>'; });
@@ -6164,7 +6278,7 @@ var MG={
 };
 /* Dipanggil saat soal Arcade baru siap: huruf dengan materi baru yang belum pernah dilihat pemain ini -> perkenalan dulu */
 function arcMaybeIntro(){
-  if(pr.src!=='arcade' || !pr.playing || aiOpen() || !ARC_INTRO[pr.arcLetter]) return false;
+  if(pr.src!=='arcade' || !pr.playing || aiOpen() || !arcIntroOk(pr.arcLetter)) return false;
   var p=activePlayer(), seen=(p && p.intro) || [];
   if(seen.indexOf(pr.arcLetter)>=0) return false;
   arcSetPl({intro:seen.concat([pr.arcLetter])});
