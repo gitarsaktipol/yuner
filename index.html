@@ -4852,25 +4852,27 @@ function arcTwo(L){ return !!ARC_TWO[L] && pr.inst!=='guitar'; }
 /* tangan kanan dibaca di kunci F hanya bila pemain memilih kunci F DAN bukan level 2 tangan */
 function arcBass(L){ return pr.clef==='bass' && pr.inst!=='guitar' && !arcTwo(L); }
 /* Tangan kiri 2 tangan (aturan Ferdi, 6 Des 2026): HANYA akor C, F, G (C3/F3/G3, di dalam paranada kunci F); akor PERTAMA &
-   TERAKHIR = C, di tengah boleh C lagi; selalu BERGANTI (tidak sama dengan akor sebelumnya; sebelum C terakhir = F/G).
+   TERAKHIR = C, di tengah boleh C lagi; akor sama boleh berturut-turut MAKS 3x (termasuk C terakhir).
    Pilihan ditimbang menurut not tangan kanan di birama / setengah birama itu (C = do mi sol, F = fa la do, G = sol si re) + acak. */
 var ARC_LHM={C:48,F:53,G:55}, ARC_LHC={C:[0,2,4],F:[3,5,0],G:[4,6,1]};
-function arcChord(rh,t0,t1,fix,prev,noC){
+function arcChord(rh,t0,t1,fix,st,beforeLast){
   if(fix) return 'C';
-  var w={C:0,F:0,G:0}, t=0, k, best=null;
-  if(noC) delete w.C;
+  var w={C:0,F:0,G:0}, t=0, k, best=null, runOf=function(x){ return x===st.prev ? st.run+1 : 1; };
+  for(k in w) if(runOf(k)>3 || (beforeLast && k==='C' && runOf(k)+1>3)) delete w[k];
   rh.forEach(function(n){ var a=Math.max(t,t0), b=Math.min(t+n.d,t1);
     if(b>a && n.m!=null){ var dg=((diaOf(n)%7)+7)%7; for(k in ARC_LHC) if(ARC_LHC[k].indexOf(dg)>=0) w[k]+=(b-a)/(t1-t0); }
     t+=n.d; });
-  for(k in w){ if(k===prev) continue; w[k]+=Math.random()*0.8; if(best===null || w[k]>w[best]) best=k; }
+  /* boleh mengulang, tapi tetap condong berganti (diminta Ferdi: akor ganti-ganti) */
+  for(k in w){ w[k]+=Math.random()*0.8-(k===st.prev?0.35*st.run:0); if(best===null || w[k]>w[best]) best=k; }
   return best;
 }
 function arcLeft(rh,c,f){
   var tot=0; rh.forEach(function(n){ tot+=n.d; });
   var nb=Math.max(1,Math.round(tot/4)), out=[], b;
   /* S–U: minim di tangan kiri; stage 1–3 lebih sering, dan minimal satu birama selalu berisi minim */
-  var force = c.lh==='wh' ? Math.floor(Math.random()*nb) : -1, pH = f>=1 ? 0.7 : (f>0 ? 0.5 : 0.35), prev='C';
-  var add=function(t0,len,fix,noC){ var ch=arcChord(rh,t0,t0+len,fix,prev,noC); prev=ch; out.push({m:ARC_LHM[ch],d:len,a:''}); };
+  var force = c.lh==='wh' ? Math.floor(Math.random()*nb) : -1, pH = f>=1 ? 0.7 : (f>0 ? 0.5 : 0.35);
+  var st={prev:null,run:0};
+  var add=function(t0,len,fix,bl){ var ch=arcChord(rh,t0,t0+len,fix,st,bl); st.run = ch===st.prev ? st.run+1 : 1; st.prev=ch; out.push({m:ARC_LHM[ch],d:len,a:''}); };
   for(b=0;b<nb;b++){
     var lastBar=b===nb-1;
     if(c.lh==='wh' && (b===force || Math.random()<pH)){ add(b*4,2,b===0,lastBar); add(b*4+2,2,lastBar,b===nb-2); }
