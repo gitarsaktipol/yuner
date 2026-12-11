@@ -294,6 +294,12 @@ Semua warna didefinisikan sebagai CSS custom properties di `:root` — kalau mau
 - **Karakter pendaki** (`charBody`): ransel, tongkat, sepatu, dua mata + pipi; lengan berayun saat berjalan (`.harm1/.harm2`).
 - Uji: scratch `harness.js` (piano MIDI tiruan + akun Premium tiruan), `d2.js` (dunia), `d3.js` (tahan), `d4.js` (materi), `d5.js` (skor per karakter).
 
+## Mute, Tangga nada partitur, Playlist, bug rehat (Des 2026, diminta Ferdi)
+- **Mute** (Ferdi mengajar di PC yang sama, suara FerTune ikut ke speaker): `ac()` membuat `masterOut` (GainNode) dan mengganti `actx.destination` dengan itu (`Object.defineProperty`) → SEMUA bunyi lewat satu saklar (putar, metronome, synth, piano layar, efek, suara Materi); jam AudioContext tetap jalan (Tempo/penilaian tidak berubah). `muted`/`setMute`/`syncMute`, disimpan `yg.mute`. Tombol melayang `#muteBtn`: PC dengan menu kapsul di atas = tepat di kanan kapsul (`muteFit`, dipanggil saat resize/ganti kelas body), layar berlatih/Arcade/PC sempit = kanan bawah, HP = hanya tampil saat MATI (kanan atas). Pilihan juga di Pengaturan › Tampilan (`#muteSet`).
+- **Tangga nada partitur**: `#skey` di isian info lagu (`buildScoreKey`, `setScoreKey` mengeja ulang `a` semua not lewat `spellIn`); tuts hitam ditulis ♭ bila `s.key<0`; ringkasan info menyebut "nada dasar X".
+- **Playlist** (tanpa tabel baru: disimpan di JSON partitur `s.pl` = {nama: nomor urut}, ikut cloud; `cleanScore` merapikan): baris chip `#libPl` di Partitur Saya (Semua / tiap playlist / ＋ Playlist baru), tampilan playlist = urutan nomor + ▲ ▼ ➖ Keluarkan, ✏️ Ganti nama / 🗑 Hapus playlist (partitur tidak ikut terhapus); tombol 🎵 Playlist di tiap kartu. Dialog `#plOv` (`plOpen` mode song/new/ren/del, `plSave`). Pilihan terakhir `yg.libPl`.
+- **Bug rehat tertimpa** (Maju otomatis NYALA): rehat yang baru disisipkan di ujung lagu terpilih sebagai `sel`, lalu aturan "kursor di rehat + not baru = rehat diganti" di `fillOrInsert` menimpanya. Sekarang aturan itu dilewati bila rehat itu = item yang baru saja disisipkan (`prevIns`).
+
 ## Gaya kerja & preferensi Ferdi
 
 - Selalu jelaskan perubahan dalam bahasa yang mudah dipahami orang non-teknis (Ferdi bukan programmer, belajar sambil jalan).

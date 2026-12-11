@@ -366,6 +366,14 @@ body.in-play .webOnly, body:not(.in-play) .playOnly{display:none !important}
 .lockCard{text-align:center;padding:22px 16px}
 .lockCard h2{margin:6px 0 6px;font-size:20px}
 .lockCard p{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.5}
+.muteBtn{position:fixed;right:14px;bottom:14px;z-index:2700;width:44px;height:44px;border-radius:50%;border:2px solid var(--pLilac);background:var(--panel);color:var(--ink);font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 var(--dLilac);cursor:pointer;padding:0;opacity:.9}
+.muteBtn:hover{opacity:1}
+.muteBtn.on{background:var(--bad,#e5484d);border-color:var(--bad,#e5484d);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.25);opacity:1}
+body.mob .muteBtn{width:36px;height:36px;font-size:17px;bottom:auto;top:calc(env(safe-area-inset-top,0px) + 8px);right:8px}
+body.mob .muteBtn:not(.on){display:none}   /* HP: cukup tombol volume HP + pilihan di Pengaturan > Tampilan; tombol melayang hanya tampil saat suara MATI (supaya bisa dinyalakan lagi) */
+.muteSet{width:100%;justify-content:center}
+.muteSet[aria-pressed="true"]{background:var(--bad,#e5484d);color:#fff;border-color:var(--bad,#e5484d)}
+body.lg-on .muteBtn{visibility:hidden}
 .pwOv{position:fixed;inset:0;z-index:100000;background:rgba(20,16,40,.55);display:flex;align-items:center;justify-content:center;padding:18px}
 .pwBox{background:var(--surf);color:var(--ink);border-radius:26px;padding:20px 20px 16px;max-width:360px;width:100%;text-align:center;box-shadow:0 14px 44px rgba(0,0,0,.35);animation:popIn .3s var(--bounce)}
 .pwBox h2{margin:2px 0 6px;font-size:20px}
@@ -433,6 +441,18 @@ body.in-play .webOnly, body:not(.in-play) .playOnly{display:none !important}
 .libSearch{margin-top:12px}
 .libInfo{font-size:13px;color:var(--muted);text-align:center;margin:10px 0 4px}
 .libList{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.libPl{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.libPl .chip{margin:0;flex:none;width:auto}
+.libPl .chip[aria-pressed="true"]{background:var(--brass);color:#fff;border-color:var(--brassDeep)}
+.libPlHead{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0}
+.libPlHead .chip{flex:none;width:auto;margin:0}
+.libPlHead b{font-size:17px;margin-right:auto}
+.libNo{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:13px;background:var(--pLilac);color:var(--ink);font-weight:800;font-size:13px;margin-right:6px;flex:none}
+.plBox{max-width:460px;width:100%}
+.plName{display:flex;flex-direction:column;gap:4px;font-weight:700;margin:6px 0 10px}
+.plChecks{display:flex;flex-direction:column;gap:4px;max-height:min(46vh,360px);overflow:auto;margin:0 0 10px;padding:2px}
+.plChecks label{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--surf,var(--panel));border:2px solid var(--line);font-weight:600;cursor:pointer}
+.plChecks input{width:20px;height:20px;flex:none;accent-color:var(--brass)}
 .libCard{padding:12px 14px}
 .libCard.cur{outline:3px solid var(--brass);outline-offset:-3px}
 .libHead{display:flex;gap:10px;align-items:center}
@@ -1181,7 +1201,9 @@ body:not(.mob) .sqbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;mar
   #tab-lib .libTop .start{box-shadow:0 4px 0 var(--brassDeep),0 8px 18px rgba(255,111,168,.28)}
   #tab-lib .libSearch{grid-row:2;grid-column:1;margin:0;max-width:560px;padding:12px 16px;font-size:16px;border-radius:18px}
   #tab-lib .libInfo{grid-row:2;grid-column:2;margin:0;text-align:right}
-  #tab-lib .libList{grid-row:3;grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;margin-top:16px;align-content:start;align-items:start}
+  body.on-lib #tab-lib{align-content:start}
+  #tab-lib .libPl{grid-row:3;grid-column:1/-1;margin-top:12px;align-self:start;align-items:flex-start}
+  #tab-lib .libList{grid-row:4;grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;margin-top:16px;align-content:start;align-items:start}
   #tab-lib .libCard{margin:0;padding:14px 16px;border-radius:22px;animation:sIn .45s var(--bounce) both;transition:transform .25s var(--bounce),box-shadow .25s ease,border-color .25s ease}
   #tab-lib .libCard:nth-child(2){animation-delay:.04s} #tab-lib .libCard:nth-child(3){animation-delay:.08s}
   #tab-lib .libCard:nth-child(4){animation-delay:.12s} #tab-lib .libCard:nth-child(5){animation-delay:.16s}
@@ -1254,7 +1276,7 @@ body:not(.mob) .sqbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;mar
   body.on-score #tab-score .spanel > .row > *{padding:8px 5px;font-size:12.5px}
   body.on-score #tab-score .spanel #sprac{padding:10px 6px;font-size:14px}
   /* Partitur Saya: daftar menggulir di dalam, halaman diam */
-  body.on-lib #tab-lib{height:calc(100vh - 24px);grid-template-rows:auto auto minmax(0,1fr);align-items:stretch}
+  body.on-lib #tab-lib{height:calc(100vh - 24px);grid-template-rows:auto auto auto minmax(0,1fr);align-items:stretch}
   body.on-lib #tab-lib .libSearch,body.on-lib #tab-lib .libInfo{align-self:center}
   body.on-lib #tab-lib .libList{overflow:auto;padding:4px 6px 20px;margin:12px -6px 0;scrollbar-width:thin;scrollbar-color:var(--dLilac) transparent}
 }
@@ -2531,9 +2553,23 @@ body.mob #snewOv .instList b{font-size:20px}
   </div>
   <input class="txt libSearch" id="libSearch" type="search" placeholder="🔍 Cari judul partitur…" autocomplete="off">
   <p class="libInfo" id="libInfo"></p>
+  <div class="libPl" id="libPl" aria-label="Playlist"></div>
   <div class="libList" id="libList"></div>
   <div class="libUndo" id="libUndo" hidden role="status"><span id="libUndoTxt"></span><button class="chip" type="button" id="libUndoBtn">↶ Batalkan</button></div>
 </section>
+
+<div class="pwOv" id="plOv" hidden role="dialog" aria-modal="true" aria-labelledby="plT">
+  <div class="pwBox plBox">
+    <h2 id="plT">Playlist</h2>
+    <p id="plTxt"></p>
+    <label class="plName" id="plNameW"><span id="plNameL">Nama playlist</span>
+      <input class="txt" id="plName" type="text" maxlength="40" autocomplete="off" placeholder="mis. Gitar Pop RMS">
+    </label>
+    <div class="plChecks" id="plChecks"></div>
+    <p class="pstatus bad" id="plErr" hidden></p>
+    <div class="row"><button class="sound" id="plNo" type="button">Batal</button><button class="start" id="plYes" type="button">✓ Simpan</button></div>
+  </div>
+</div>
 
 <div class="pwOv" id="libDelOv" hidden role="dialog" aria-modal="true" aria-labelledby="libDelT">
   <div class="pwBox">
@@ -2593,6 +2629,9 @@ body.mob #snewOv .instList b{font-size:20px}
       </label>
       <label>Kunci
         <select id="sclef"><option value="treble">Kunci G</option><option value="bass">Kunci F</option><option value="grand">Piano 2 tangan (G + F)</option></select>
+      </label>
+      <label>Tangga nada
+        <select id="skey"></select>
       </label>
     </div>
     <div class="fields fields2">
@@ -2886,6 +2925,9 @@ body.mob #snewOv .instList b{font-size:20px}
       <button type="button" class="themeopt" data-theme="dark" aria-pressed="false"><span class="sw"><i style="background:#15162A"></i><i style="background:#1F2138"></i><i style="background:#FF7FA1"></i><i style="background:#3FE0A0"></i></span>Dark</button>
       <button type="button" class="themeopt" data-theme="laut" aria-pressed="false"><span class="sw"><i style="background:#EAF6FB"></i><i style="background:#CDF5EC"></i><i style="background:#86B9EE"></i><i style="background:#1E9BD7"></i></span>Biru Laut</button>
     </div>
+    <h2 class="sh" style="margin-top:14px">Suara</h2>
+    <button type="button" class="chip muteSet" id="muteSet" aria-pressed="false">🔊 Suara FerTune: NYALA</button>
+    <p class="muted" style="font-size:13px;margin:6px 2px 0">Mati = semua bunyi FerTune (putar partitur, metronome, efek, synth) diam. Pilihan ini tersimpan di perangkat ini. Di PC juga ada tombol 🔊 di samping menu.</p>
   </div>
 
   <div class="card" data-sp="help">
@@ -3206,6 +3248,7 @@ body.mob #snewOv .instList b{font-size:20px}
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Pengaturan
   </button>
 </div></nav>
+<button type="button" id="muteBtn" class="muteBtn" aria-pressed="false" aria-label="Matikan semua suara FerTune" title="Matikan semua suara FerTune">🔊</button>
 
 <script>
 (function(){
@@ -3537,13 +3580,58 @@ function syncAudStat(){
 function micToggle(){ mic.active ? micStop() : micStart(); }
 
 /* Suara: nada acuan dan pemutar partitur (satu AudioContext bersama) */
-var actx=null;
+var actx=null, masterOut=null;
+/* Tombol Mute (diminta Ferdi, Des 2026: suara FerTune ikut keluar di speaker saat ia mengajar di PC yang sama).
+   Semua bunyi aplikasi lewat ac(); "destination" AudioContext itu diganti satu penguat utama (masterOut),
+   jadi satu saklar membungkam pemutaran partitur, metronom, synth MIDI, piano di layar, efek & suara Materi.
+   Jam AudioContext tetap berjalan, jadi Tempo/metronom/penilaian tidak berubah. Tersimpan di yg.mute. */
+var muted=false;
+try{ muted=localStorage.getItem('yg.mute')==='1'; }catch(e){}
 function ac(){
   var AC=window.AudioContext||window.webkitAudioContext;
-  actx=actx||new AC();
+  if(!actx){
+    actx=new AC();
+    try{
+      masterOut=actx.createGain(); masterOut.gain.value=muted?0:1; masterOut.connect(actx.destination);
+      Object.defineProperty(actx,'destination',{value:masterOut,configurable:true});
+    }catch(e){ masterOut=null; }
+  }
   if(actx.state==='suspended' && actx.resume) actx.resume();
   return actx;
 }
+function setMute(on){
+  muted=!!on;
+  try{ localStorage.setItem('yg.mute',muted?'1':'0'); }catch(e){}
+  if(masterOut && actx){ try{ masterOut.gain.cancelScheduledValues(actx.currentTime); masterOut.gain.setTargetAtTime(muted?0:1,actx.currentTime,0.015); }catch(e){ masterOut.gain.value=muted?0:1; } }
+  syncMute();
+}
+function syncMute(){
+  var b=document.getElementById('muteBtn'); if(!b) return;
+  b.setAttribute('aria-pressed',muted?'true':'false');
+  b.classList.toggle('on',muted);
+  b.textContent=muted?'🔇':'🔊';
+  b.title=muted?'Suara FerTune mati — ketuk untuk menyalakan':'Matikan semua suara FerTune';
+  b.setAttribute('aria-label',b.title);
+  var c=document.getElementById('muteSet'); if(c){ c.setAttribute('aria-pressed',muted?'true':'false'); c.textContent=muted?'🔇 Suara FerTune: MATI (ketuk untuk menyalakan)':'🔊 Suara FerTune: NYALA'; }
+  muteFit();
+}
+/* Letak tombol Mute: di PC lebar (menu utama = kapsul di atas) tombol ditaruh tepat di kanan kapsul menu,
+   supaya tidak menutupi tombol lain; selain itu memakai posisi CSS (PC: kanan bawah, HP: kanan atas). */
+function muteFit(){
+  var b=document.getElementById('muteBtn'), t=document.querySelector('.tabs'); if(!b) return;
+  b.style.left=''; b.style.top=''; b.style.right=''; b.style.bottom='';
+  var pp=document.getElementById('pplay');
+  if(!t || document.body.classList.contains('mob') || document.body.classList.contains('on-arcade') || (pp && !pp.hidden)) return;
+  var r=t.getBoundingClientRect();
+  if(r.width>0 && r.top<120 && r.bottom<160){
+    b.style.left=Math.round(r.right+10)+'px'; b.style.top=Math.round(r.top+(r.height-44)/2)+'px';
+    b.style.right='auto'; b.style.bottom='auto';
+  }
+}
+window.addEventListener('resize',function(){ setTimeout(muteFit,60); });
+window.addEventListener('load',function(){ setTimeout(muteFit,300); setTimeout(muteFit,1200); });
+try{ document.fonts.ready.then(function(){ setTimeout(muteFit,100); }); }catch(e){}
+(function(){ var lastC=null; try{ new MutationObserver(function(){ var c=document.body.className; if(c===lastC) return; lastC=c; muteFit(); setTimeout(muteFit,450); }).observe(document.body,{attributes:true,attributeFilter:['class']}); }catch(e){} })();
 function pluck(m,when,dur,dest,vol){
   var c=ac(), f=freqOf(m);
   var o1=c.createOscillator(), o2=c.createOscillator(), g=c.createGain(), g2=c.createGain();
@@ -7291,6 +7379,12 @@ function cleanScore(s){
   if(s.title!==undefined && typeof s.title!=='string') s.title=String(s.title==null?'':s.title);
   ['sub','comp','tempoTxt'].forEach(function(k){ if(s[k]!==undefined && typeof s[k]!=='string') delete s[k]; });
   if(s.key!==undefined && typeof s.key!=='number') s.key=0;
+  /* playlist: {nama: urutan} — nama teks biasa maks 40 huruf, urutan angka */
+  if(s.pl!==undefined){
+    var pl={};
+    if(s.pl && typeof s.pl==='object' && !Array.isArray(s.pl)) Object.keys(s.pl).forEach(function(k){ var v=s.pl[k], nm=String(k).replace(/[<>]/g,'').trim().slice(0,40); if(nm && typeof v==='number' && isFinite(v)) pl[nm]=v; });
+    if(Object.keys(pl).length) s.pl=pl; else delete s.pl;
+  }
   return s;
 }
 function loadScores(){
@@ -8118,7 +8212,7 @@ function chooseNewInst(inst){
 /* ringkasan info lagu (judul · instrumen · birama · tempo) */
 function syncInfoSum(){
   var s=curScore(), el=$('#sinfoSum'); if(!el) return;
-  var parts=[(INST[s.inst]&&INST[s.inst].name)||'', s.ts[0]+'/'+s.ts[1], 'tempo '+(s.bpm||90), s.tempoTxt||''].filter(Boolean);
+  var parts=[(INST[s.inst]&&INST[s.inst].name)||'', s.ts[0]+'/'+s.ts[1], s.key?'nada dasar '+KEY_NAMES[String(s.key)]:'', 'tempo '+(s.bpm||90), s.tempoTxt||''].filter(Boolean);
   el.innerHTML='<b></b><br><span></span>';
   el.querySelector('b').textContent=s.title||'Tanpa judul';
   el.querySelector('span').textContent=parts.join(' · ');
@@ -8132,13 +8226,32 @@ function syncScoreFields(){
   syncInfoSum();
   $('#stitle').value=s.title||''; $('#sbpm').value=s.bpm; $('#sts').value=s.ts[0]+'/'+s.ts[1]; $('#sclef').value=s.grand?'grand':s.clef;
   $('#sinst').value=s.inst||'';
+  buildScoreKey(s);
   /* gitar: selalu 1 paranada kunci G; piano: selalu 2 paranada; vokal: kunci G atau F */
   $('#sclef').querySelector('option[value="grand"]').disabled = s.inst==='vocal' || s.inst==='guitar';
   syncHandUI(); syncSpd();
   $('#ssub').value=s.sub||''; $('#scomp').value=s.comp||''; $('#stempo').value=s.tempoTxt||'';
   var ok=canEditNow();
   $('#stitle').disabled=!ok; $('#sbpm').disabled=!ok; $('#sclef').disabled=!ok || s.inst==='guitar' || s.inst==='piano'; $('#sinst').disabled=!ok; $('#sts').disabled=!ok || curIsTrial();
-  $('#ssub').disabled=!ok; $('#scomp').disabled=!ok; $('#stempo').disabled=!ok;
+  $('#ssub').disabled=!ok; $('#scomp').disabled=!ok; $('#stempo').disabled=!ok; $('#skey').disabled=!ok;
+}
+/* Tangga nada partitur (Des 2026, saat menulis lagu dari buku Gitar Pop RMS: dulu tidak bisa memilih tanda kunci,
+   hanya ikut dari impor). Mengubahnya memasang tanda kunci di awal tiap baris & mengeja ulang nada hitam (F♯/G♭),
+   nada yang ditulis TIDAK berubah. */
+function buildScoreKey(s){
+  var el=$('#skey'), h='';
+  [0,1,2,3,4,5,6,7,-1,-2,-3,-4,-5,-6,-7].forEach(function(k){
+    var nm=KEY_NAMES[String(k)];
+    h+='<option value="'+k+'">'+nm+(k===0?' (tanpa ♯/♭)':' ('+Math.abs(k)+(k>0?'♯':'♭')+')')+'</option>';
+  });
+  if(el.innerHTML!==h) el.innerHTML=h;
+  el.value=String(s.key||0);
+}
+function setScoreKey(s,k){
+  k=clamp(parseInt(k,10)||0,-7,7);
+  s.key=k;
+  function sp(N){ (N||[]).forEach(function(n){ if(n.m===null||n.m===undefined) return; n.a=spellIn(n.m,k); if(n.x) n.x.forEach(function(p){ p.a=spellIn(p.m,k); }); }); }
+  sp(s.notes); sp(s.lh);
 }
 /* Partitur di editor: di layar lebar not diperbesar (sampai 1,9x); kalau lagunya makin panjang dan partitur lebih
    tinggi dari ±70% layar, otomatis diperkecil bertahap (lebih banyak birama per baris) sampai ukuran normal
@@ -8490,7 +8603,7 @@ function trialFull(s,item,bb){
 function fillOrInsert(item,before){
   selUser=false;
   pitchSel=0;
-  var ins=advOn(), wasSel=(editing && sel>=0), s=edScore(), bb=s.ts[0]*4/s.ts[1], N=s.notes, k;
+  var ins=advOn(), wasSel=(editing && sel>=0), s=edScore(), bb=s.ts[0]*4/s.ts[1], N=s.notes, k, prevIns=lastIns;
   lastIns=item;
   /* after: disisipkan di BELAKANG item terpilih apa pun modenya (dipakai tombol Rehat); not yang bersambung tie dilewati */
   if(wasSel && N[sel] && (before || ins)){   /* NYALA: juga saat rehat/kosong yang disorot (garis merah = tempat masuk) */
@@ -8502,8 +8615,10 @@ function fillOrInsert(item,before){
     saveScores(); renderScoreView(); return;
   }
   editing=!ins;
-  /* 1) kursor di rehat (slot kosong): not menggantikan rehat itu, sisa ketuknya tetap rehat */
-  if(sel>=0 && N[sel] && N[sel].m===null){
+  /* 1) kursor di rehat (slot kosong): not menggantikan rehat itu, sisa ketuknya tetap rehat.
+     KECUALI Maju otomatis NYALA dan rehat itu baru saja ditulis (Des 2026: saat menulis lagu dari buku, rehat yang baru
+     ditambahkan di ujung lagu selalu tertimpa not/rehat berikutnya, mis. "D5h rq rq" jadi "D5h rq"). */
+  if(sel>=0 && N[sel] && N[sel].m===null && !(ins && prevIns && N[sel]===prevIns)){
     var r=N[sel], repl=null, cnt=1;
     if(item.d<=r.d+1e-6){
       repl=[item]; splitDur(r.d-item.d).forEach(function(d){ repl.push({m:null,d:d,a:''}); });
@@ -8898,7 +9013,7 @@ function replacePitch(i,m,a){
 function addNote(m,silent,fromMidi){
   if(!guardEdit()) return;
   var s=edScore(), N=s.notes;
-  var a = isBlack(m) ? (inp.flat?'b':'#') : '';
+  var a = isBlack(m) ? ((inp.flat || (s.key||0)<0)?'b':'#') : '';
   /* Maju otomatis MATI + not terpilih: tetap di not itu */
   if(!advOn() && editing && sel>=0 && N[sel] && N[sel].m!==null){
     if(selUser || fromMidi){
@@ -9341,22 +9456,126 @@ function openScoreById(id){
   if(mob.on){ mob.rec=false; mobScGo('edit'); }
 }
 function libCount(sc){ return buildMeasures(sc.notes||[],sc.ts[0]*4/sc.ts[1]).length; }
+/* ---------- Playlist (diminta Ferdi, Des 2026: "Gitar Pop RMS" = kumpulan lagu satu buku) ----------
+   Disimpan DI DALAM partitur: s.pl = {namaPlaylist: urutan}. Jadi playlist ikut tersimpan & tersinkron ke akun
+   bersama partiturnya (tanpa tabel baru), dan partitur yang dihapus otomatis keluar dari playlist. */
+var libPl=store.get('yg.libPl','');
+function plXe(t){ return String(t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function plNames(){
+  var o={}; scores.forEach(function(s){ if(s.pl) Object.keys(s.pl).forEach(function(k){ o[k]=(o[k]||0)+1; }); });
+  return Object.keys(o).sort(function(a,b){ return a.localeCompare(b,'id'); }).map(function(k){ return {name:k,n:o[k]}; });
+}
+function plSongs(name){
+  return scores.filter(function(s){ return s.pl && s.pl[name]!==undefined; }).sort(function(a,b){ return a.pl[name]-b.pl[name]; });
+}
+function plRenumber(name){ plSongs(name).forEach(function(s,i){ s.pl[name]=i+1; }); }
+function plAdd(s,name){
+  if(!s.pl) s.pl={};
+  if(s.pl[name]!==undefined) return;
+  var mx=0; plSongs(name).forEach(function(x){ mx=Math.max(mx,x.pl[name]); });
+  s.pl[name]=mx+1;
+}
+function plRemove(s,name){ if(s.pl && s.pl[name]!==undefined){ delete s.pl[name]; if(!Object.keys(s.pl).length) delete s.pl; plRenumber(name); } }
+function plMove(id,name,dir){
+  var arr=plSongs(name), i=-1; arr.forEach(function(s,k){ if(s.id===id) i=k; });
+  var j=i+dir; if(i<0 || j<0 || j>=arr.length) return;
+  var t=arr[i]; arr[i]=arr[j]; arr[j]=t;
+  arr.forEach(function(s,k){ s.pl[name]=k+1; });
+  saveScores(); renderLib();
+}
+function plSetView(name){ libPl=name||''; store.set('yg.libPl',libPl); renderLib(); }
+function renderPlBar(){
+  var bar=$('#libPl'), names=plNames();
+  if(libPl && !names.some(function(p){ return p.name===libPl; })) libPl='';
+  var h='<button class="chip" type="button" data-pl="" aria-pressed="'+(!libPl)+'">📚 Semua partitur</button>';
+  names.forEach(function(p){ h+='<button class="chip" type="button" data-pl="'+plXe(p.name)+'" aria-pressed="'+(libPl===p.name)+'">🎵 '+plXe(p.name)+' ('+p.n+')</button>'; });
+  h+='<button class="chip" type="button" data-pl-new="1">＋ Playlist baru</button>';
+  bar.innerHTML=h;
+}
+var plDlg={mode:'',id:'',name:''};
+function plOpen(mode,arg){
+  plDlg={mode:mode,id:mode==='song'?arg:'',name:(mode==='ren'||mode==='del')?arg:''};
+  var nm=$('#plName'), ch=$('#plChecks'), h='', names=plNames();
+  $('#plErr').hidden=true; nm.value='';
+  $('#plNameW').hidden = mode==='del';
+  ch.hidden = mode==='ren' || mode==='del';
+  if(mode==='song'){
+    var sc=scores.filter(function(x){ return x.id===arg; })[0]; if(!sc) return;
+    $('#plT').textContent='🎵 Masukkan ke playlist';
+    $('#plTxt').textContent='Pilih playlist untuk "'+(sc.title||'Tanpa judul')+'", atau tulis nama playlist baru.';
+    $('#plNameL').textContent='Playlist baru (boleh dikosongkan)';
+    names.forEach(function(p){ h+='<label><input type="checkbox" value="'+plXe(p.name)+'"'+(sc.pl&&sc.pl[p.name]!==undefined?' checked':'')+'> 🎵 '+plXe(p.name)+'</label>'; });
+    if(!names.length) h='<p class="libInfo">Belum ada playlist. Tulis nama di atas untuk membuat yang pertama.</p>';
+  } else if(mode==='new'){
+    $('#plT').textContent='＋ Playlist baru';
+    $('#plTxt').textContent='Beri nama, lalu centang partitur yang mau dimasukkan (urutannya mengikuti urutan centang).';
+    $('#plNameL').textContent='Nama playlist';
+    var arr=scores.slice().sort(function(a,b){ return (a.title||'').localeCompare(b.title||'','id'); });
+    arr.forEach(function(x){ h+='<label><input type="checkbox" value="'+plXe(x.id)+'"> '+plXe(x.title||'Tanpa judul')+'</label>'; });
+  } else if(mode==='ren'){
+    $('#plT').textContent='✏️ Ganti nama playlist';
+    $('#plTxt').textContent='Nama baru untuk playlist "'+arg+'".';
+    $('#plNameL').textContent='Nama baru'; nm.value=arg;
+  } else {
+    $('#plT').textContent='🗑 Hapus playlist?';
+    $('#plTxt').textContent='Playlist "'+arg+'" dihapus. Partitur di dalamnya TIDAK ikut terhapus.';
+  }
+  ch.innerHTML=h; plDlg.order=[];
+  $('#plYes').textContent = mode==='del' ? '🗑 Ya, hapus playlist' : '✓ Simpan';
+  $('#plOv').hidden=false;
+  if(mode!=='del' && mode!=='song') setTimeout(function(){ try{ nm.focus(); }catch(e){} },50);
+}
+function plErr(t){ var e=$('#plErr'); e.textContent=t; e.hidden=false; }
+function plSave(){
+  var d=plDlg, nm=($('#plName').value||'').replace(/[<>]/g,'').trim().slice(0,40);
+  if(d.mode==='song'){
+    var sc=scores.filter(function(x){ return x.id===d.id; })[0]; if(!sc) return;
+    $$('#plChecks input').forEach(function(c){ if(c.checked) plAdd(sc,c.value); else plRemove(sc,c.value); });
+    if(nm){ plAdd(sc,nm); }
+  } else if(d.mode==='new'){
+    if(!nm){ plErr('Tulis nama playlist dulu.'); return; }
+    var ids=d.order.filter(function(id){ var c=$$('#plChecks input').filter(function(x){ return x.value===id; })[0]; return c && c.checked; });
+    $$('#plChecks input').forEach(function(c){ if(c.checked && ids.indexOf(c.value)<0) ids.push(c.value); });
+    if(!ids.length){ plErr('Centang minimal satu partitur.'); return; }
+    ids.forEach(function(id){ var sc=scores.filter(function(x){ return x.id===id; })[0]; if(sc) plAdd(sc,nm); });
+    libPl=nm; store.set('yg.libPl',libPl);
+  } else if(d.mode==='ren'){
+    if(!nm){ plErr('Nama tidak boleh kosong.'); return; }
+    if(nm!==d.name){ plSongs(d.name).forEach(function(sc){ var v=sc.pl[d.name]; delete sc.pl[d.name]; if(sc.pl[nm]===undefined) sc.pl[nm]=v; }); plRenumber(nm); }
+    libPl=nm; store.set('yg.libPl',libPl);
+  } else if(d.mode==='del'){
+    plSongs(d.name).forEach(function(sc){ plRemove(sc,d.name); });
+    libPl=''; store.set('yg.libPl','');
+  }
+  $('#plOv').hidden=true; saveScores(); renderLib();
+}
 function renderLib(){
   var list=$('#libList'), q=($('#libSearch').value||'').trim().toLowerCase();
-  var arr=scores.slice().sort(function(a,b){ return (b.updatedAt||0)-(a.updatedAt||0); });
+  renderPlBar();
+  var inPl=!!libPl;
+  var arr=inPl ? plSongs(libPl) : scores.slice().sort(function(a,b){ return (b.updatedAt||0)-(a.updatedAt||0); });
   var shown=arr.filter(function(sc){ return !q || (sc.title||'').toLowerCase().indexOf(q)>=0; });
-  $('#libInfo').textContent = scores.length+' partitur'+(q ? ' · '+shown.length+' cocok dengan "'+q+'"' : '')+' · yang terakhir diubah di paling atas';
+  $('#libInfo').textContent = inPl ? ('Playlist "'+libPl+'" · '+arr.length+' lagu'+(q ? ' · '+shown.length+' cocok' : '')+' · sesuai urutan playlist')
+    : (scores.length+' partitur'+(q ? ' · '+shown.length+' cocok dengan "'+q+'"' : '')+' · yang terakhir diubah di paling atas');
   list.innerHTML='';
-  if(!shown.length){ list.innerHTML='<p class="libInfo">Tidak ada partitur yang cocok.</p>'; return; }
-  var xe=function(t){ return String(t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
-  shown.forEach(function(sc){
+  if(inPl){
+    var hd=document.createElement('div'); hd.className='libPlHead';
+    hd.innerHTML='<b>🎵 '+plXe(libPl)+'</b><button class="chip" type="button" data-pla="ren">✏️ Ganti nama</button><button class="chip" type="button" data-pla="del">🗑 Hapus playlist</button>';
+    list.appendChild(hd);
+  }
+  if(!shown.length){ list.insertAdjacentHTML('beforeend','<p class="libInfo">Tidak ada partitur yang cocok.</p>'); return; }
+  var xe=plXe;
+  shown.forEach(function(sc,ix){
     var ic = sc.inst==='piano' || sc.grand ? '🎹' : sc.inst==='guitar' ? '🎸' : sc.inst==='vocal' ? '🎤' : '🎼';
     var meta=[(INST[sc.inst]&&INST[sc.inst].name)||(sc.grand?'Piano':'Bebas'), sc.ts[0]+'/'+sc.ts[1], 'tempo '+(sc.bpm||90), libCount(sc)+' birama'].join(' · ');
     var when = sc.updatedAt ? 'Diubah '+new Date(sc.updatedAt).toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '';
     var c=document.createElement('div'); c.className='card libCard'+(sc.id===curId?' cur':''); c.setAttribute('data-id',sc.id);
-    c.innerHTML='<div class="libHead"><div class="libIc" aria-hidden="true">'+ic+'</div><div class="libMain"><b>'+xe(sc.title||'Tanpa judul')+(sc.id===curId?'<span class="libTag">sedang dibuka</span>':'')+'</b><small>'+xe(meta)+'</small>'+(when?'<small>'+when+'</small>':'')+'</div></div>'
+    c.innerHTML='<div class="libHead"><div class="libIc" aria-hidden="true">'+ic+'</div><div class="libMain"><b>'+(inPl?'<span class="libNo">'+sc.pl[libPl]+'</span>':'')+xe(sc.title||'Tanpa judul')+(sc.id===curId?'<span class="libTag">sedang dibuka</span>':'')+'</b><small>'+xe(meta)+'</small>'+(when?'<small>'+when+'</small>':'')+'</div></div>'
       +'<div class="libThumb" data-act="open" title="Buka partitur"></div>'
-      +'<div class="libBtns"><button class="chip" type="button" data-act="open">✏️ Buka</button><button class="chip" type="button" data-act="prac">▶ Latih</button><button class="chip" type="button" data-act="del">🗑 Hapus</button></div>';
+      +'<div class="libBtns"><button class="chip" type="button" data-act="open">✏️ Buka</button><button class="chip" type="button" data-act="prac">▶ Latih</button>'
+      +(inPl ? '<button class="chip" type="button" data-act="up" title="Naikkan urutan"'+(ix===0||q?' disabled':'')+'>▲</button><button class="chip" type="button" data-act="down" title="Turunkan urutan"'+(ix===shown.length-1||q?' disabled':'')+'>▼</button><button class="chip" type="button" data-act="plout">➖ Keluarkan</button>'
+              : '<button class="chip" type="button" data-act="pl">🎵 Playlist</button><button class="chip" type="button" data-act="del">🗑 Hapus</button>')
+      +'</div>';
     list.appendChild(c);
     var th=c.querySelector('.libThumb');
     if((sc.notes||[]).length || (sc.grand && (sc.lh||[]).length)){ drawScore.force=0.72; try{ drawScore(th,previewScore(sc),app.mode); }catch(e){ th.remove(); } finally{ drawScore.force=0; } }
@@ -9400,11 +9619,30 @@ function bindLib(){
     var id=card.getAttribute('data-id'), act=b.getAttribute('data-act');
     if(act==='open') openScoreById(id);
     else if(act==='del') libAsk(id);
+    else if(act==='pl') plOpen('song',id);
+    else if(act==='up' || act==='down') plMove(id,libPl,act==='up'?-1:1);
+    else if(act==='plout'){ var sc=scores.filter(function(x){ return x.id===id; })[0]; if(sc){ plRemove(sc,libPl); saveScores(); renderLib(); } }
     else if(act==='prac'){
       if(!isPremium()){ showPaywall('score'); return; }
       openScoreById(id); stopPlay(); pr.src='score'; syncPracticeOpts(); goTab('latih'); newRound();
     }
   });
+  $('#libList').addEventListener('click',function(e){
+    var b=e.target.closest('[data-pla]'); if(!b) return;
+    plOpen(b.getAttribute('data-pla'),libPl);
+  });
+  $('#libPl').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    if(b.hasAttribute('data-pl-new')) plOpen('new'); else plSetView(b.getAttribute('data-pl'));
+  });
+  $('#plChecks').addEventListener('change',function(e){
+    var c=e.target; if(plDlg.mode!=='new' || !c || c.type!=='checkbox') return;
+    plDlg.order=plDlg.order.filter(function(id){ return id!==c.value; }); if(c.checked) plDlg.order.push(c.value);
+  });
+  $('#plYes').addEventListener('click',plSave);
+  $('#plNo').addEventListener('click',function(){ $('#plOv').hidden=true; });
+  $('#plOv').addEventListener('click',function(e){ if(e.target===e.currentTarget) $('#plOv').hidden=true; });
+  $('#plName').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); plSave(); } });
   $('#libDelYes').addEventListener('click',libDelete);
   $('#libDelNo').addEventListener('click',function(){ libDelId=null; $('#libDelOv').hidden=true; });
   $('#libDelOv').addEventListener('click',function(e){ if(e.target===e.currentTarget) $('#libDelNo').click(); });
@@ -9429,6 +9667,10 @@ function bindScore(){
   $$('#sdyn button').forEach(function(b){ b.addEventListener('click',function(){ setDyn(b.getAttribute('data-dyn'),b.getAttribute('data-hp')); }); });
   $$('#sbarl button, #sbarr button').forEach(function(b){ b.addEventListener('click',function(){ setBarLine(b.getAttribute('data-bl')); }); });
   $$('#ssec button').forEach(function(b){ b.addEventListener('click',function(){ setSection(b.getAttribute('data-sec')); }); });
+  $('#skey').addEventListener('change',function(e){
+    if(!guardEdit()) return;
+    setScoreKey(curScore(),e.target.value); saveScores(); renderScoreView();
+  });
   $('#sts').addEventListener('change',function(e){
     var s=curScore(), p=e.target.value.split('/'); s.ts=[parseInt(p[0],10),parseInt(p[1],10)];
     if(s.notes.every(function(n){ return n.m===null; })){ s.notes=[]; sel=-1; }
@@ -11752,6 +11994,7 @@ bindPracticeOpts(); syncPracticeOpts();
 loadScores(); buildScoreList(); syncScoreFields(); buildKeyboard(); bindScore(); bindAcct(); initCloud();
 bindMidi();
 bindSettings();
+(function(){ var b=document.getElementById('muteBtn'); if(b){ b.addEventListener('click',function(){ setMute(!muted); }); } var c=document.getElementById('muteSet'); if(c) c.addEventListener('click',function(){ setMute(!muted); }); syncMute(); })();
 bindMetro();
 bindPremium();
 bindPlayBilling();
