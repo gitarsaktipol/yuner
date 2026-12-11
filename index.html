@@ -1698,6 +1698,12 @@ body.on-arcade .tabs,body.on-arcade .instCard{display:none!important}   /* seper
 .agTip{font-weight:700;color:var(--ink);font-size:clamp(13px,4.2vmin,17px)}
 @media (prefers-reduced-motion: reduce){ .arcGame::before,.agNotes i,.agHeroSvg svg,.agPlay,.agPress{animation:none} }
 /* Pemberitahuan sambungan MIDI (diminta Ferdi, Okt 2026) */
+.vxLoad{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3100;max-width:min(92vw,460px);padding:8px 14px;border-radius:999px;background:var(--panel);color:var(--ink);border:2px solid var(--pLilac);box-shadow:0 6px 18px rgba(0,0,0,.14);font-size:13.5px;font-weight:700;pointer-events:none;text-align:center}
+.vxLoad.bad{border-color:var(--bad)}
+.vxRow select,#voiceDef{flex:1;min-width:0;width:100%;padding:9px 12px;font-size:14.5px;font-weight:700;color:var(--ink);background:var(--panel);border:2px solid var(--pLilac);border-radius:14px;box-shadow:0 3px 0 var(--pLilac);font-family:inherit}
+@media (max-width:440px){ .vxRow{flex-direction:row !important;align-items:center !important} .vxRow .lbl{flex:none} }
+.vxRow .vxSt{flex:none;font-size:12px;color:var(--muted);min-width:0}
+.vxRow .vxSt:empty{display:none}
 .midiToast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));z-index:3000;transform:translateX(-50%);display:flex;align-items:center;gap:10px;max-width:min(92vw,520px);
   padding:12px 18px;border-radius:20px;font-weight:800;font-size:15px;color:var(--ink);background:var(--pMint);box-shadow:0 6px 0 var(--dMint),0 10px 30px rgba(0,0,0,.18);animation:mtIn .5s var(--bounce)}
 .midiToast[hidden]{display:none}
@@ -2406,6 +2412,7 @@ body.mob #snewOv .instList b{font-size:20px}
 </section>
 
 <!-- ================= LAYAR BERLATIH (layar penuh, landscape) ================= -->
+<div class="vxLoad" id="vxLoad" hidden role="status" aria-live="polite"></div>
 <div class="midiToast" id="midiToast" hidden role="status" aria-live="polite"><span class="mtI" id="mtI">🎹</span><div><span id="mtT"></span><small id="mtD"></small></div><button class="mtX" id="mtX" type="button" aria-label="Tutup">✕</button></div>
 <div class="aintro" id="aintro" hidden role="dialog" aria-label="Materi baru">
   <div class="aiTop"><span class="aiTag" id="aiTag">📖 Materi baru</span><button class="sound aiSkip" id="aiSkip" type="button">Lewati ⏭</button></div>
@@ -2812,6 +2819,8 @@ body.mob #snewOv .instList b{font-size:20px}
       <button class="sound" id="srec" type="button">⏺ Rekam</button>
     </div>
     <div class="chips" style="margin-top:10px"><button class="chip" type="button" id="splay0" style="flex:1">⏮ Putar dari awal</button><button class="chip" type="button" id="smet" style="flex:1" aria-pressed="true">🥁 Metronom: ON</button></div>
+    <div class="srecSet vxRow"><span class="lbl" id="svoiceLbl">🎵 Suara</span><select id="svoice" aria-label="Suara instrumen partitur ini"></select><small class="vxSt" data-vxst=""></small></div>
+    <div class="srecSet vxRow" id="svoice2Row" hidden><span class="lbl" id="svoice2Lbl">🎵 Suara tangan kiri</span><select id="svoice2" aria-label="Suara bagian kedua"></select></div>
     <div class="chips" id="ssolo" role="group" aria-label="Bagian yang diputar dan dilatih" style="margin-top:8px" hidden><button class="chip" type="button" data-solo="" aria-pressed="true" style="flex:1">Semua</button><button class="chip" type="button" data-solo="rh" aria-pressed="false" style="flex:1">Gitar 1</button><button class="chip" type="button" data-solo="lh" aria-pressed="false" style="flex:1">Gitar 2</button></div>
     <div class="srecSet" id="srecHandRow" hidden>
       <span class="lbl">Tulis &amp; rekam ke</span>
@@ -2938,6 +2947,8 @@ body.mob #snewOv .instList b{font-size:20px}
     </div>
     <h2 class="sh" style="margin-top:14px">Suara</h2>
     <button type="button" class="chip muteSet" id="muteSet" aria-pressed="false">🔊 Suara FerTune: NYALA</button>
+    <label class="vxDefL" style="display:block;margin-top:12px"><span style="display:block;font-weight:700;margin-bottom:6px">🎵 Suara instrumen bawaan</span><select id="voiceDef" aria-label="Suara instrumen bawaan"></select></label>
+    <p class="muted" style="font-size:13px;margin:6px 2px 0">Dipakai partitur baru dan menu lain. Tiap partitur bisa memilih suaranya sendiri di kartu Putar. Suara instrumen asli diunduh sekali (±0,5 MB per instrumen), sesudah itu jalan tanpa internet. Sampel: FluidR3 GM soundfont (Frank Wen, CC BY 3.0).</p>
     <p class="muted" style="font-size:13px;margin:6px 2px 0">Mati = semua bunyi FerTune (putar partitur, metronome, efek, synth) diam. Pilihan ini tersimpan di perangkat ini. Di PC juga ada tombol 🔊 di samping menu.</p>
   </div>
 
@@ -3656,6 +3667,133 @@ function pluck(m,when,dur,dest,vol){
   o1.start(when); o2.start(when); o1.stop(when+len+0.05); o2.stop(when+len+0.05);
 }
 
+/* ===== Suara instrumen asli (Voice, diminta Ferdi, Des 2026: "suaranya piano semua, pianonya pun tidak seperti piano") =====
+   Sampel rekaman instrumen dari soundfont FluidR3_GM (CC BY 3.0, lihat vendor/voices/LICENSE.txt), disimpan sendiri di repo
+   (tanpa server pihak ketiga): vendor/voices/<id>/<midi>.mp3, satu sampel tiap 3 semitone (nada di antaranya = sampel terdekat
+   yang dinaikkan/diturunkan, playbackRate), mono 64 kbps, puncak disamakan 0,89. Dimuat HANYA saat dibutuhkan (voiceLoad),
+   service worker menyimpannya sehingga tetap jalan offline sesudah pernah dimuat. Belum siap / gagal dimuat = suara lama
+   (pluck/synth sintetis) supaya tidak hening. Efek (ting, tepuk tangan, bunyi menang/kalah) TETAP sintetis.
+   Pilihan: per partitur s.voice (bagian 2 / tangan kiri: s.voice2), bawaan di Pengaturan (yg.voice, awal 'nylon'). */
+var VOICES={
+  nylon:{name:'Gitar nylon (klasik)',ic:'🎸',lo:36,hi:90,rel:0.22},
+  steel:{name:'Gitar akustik (steel)',ic:'🪕',lo:36,hi:90,rel:0.22},
+  elec:{name:'Gitar elektrik clean',ic:'🎸',lo:36,hi:90,rel:0.18},
+  piano:{name:'Piano',ic:'🎹',lo:21,hi:105,rel:0.14},
+  string:{name:'String (biola, cello)',ic:'🎻',lo:24,hi:99,rel:0.3,loop:[1.2,2.9]},
+  synth:{name:'Suara lama (sintetis)',ic:'🔔'}
+};
+var VOICE_ORDER=['nylon','steel','elec','piano','string','synth'];
+var vx={buf:{},st:{},p:{},n:{},tot:{}};
+function voiceOk(v){ return typeof v==='string' && !!VOICES[v]; }
+function voiceDef(){ var v=store.get('yg.voice','nylon'); return voiceOk(v) ? v : 'nylon'; }
+function voiceName(v){ return voiceOk(v) ? VOICES[v].name : ''; }
+function voiceGuitar(){ var v=voiceDef(); return /^(nylon|steel|elec)$/.test(v) ? v : 'nylon'; }
+/* partitur: bagian 0 = partitur / tangan kanan / Gitar 1, bagian 1 = tangan kiri / Gitar 2 */
+function scoreVoice(s,part){
+  if(!s) return voiceDef();
+  var v=part ? (s.voice2||s.voice) : s.voice;
+  if(voiceOk(v)) return v;
+  return s.inst==='piano' ? 'piano' : voiceDef();
+}
+function practiceVoice(){
+  if(pr.src==='score' && pr.score && voiceOk(pr.score.voice)) return pr.score.voice;
+  return pr.inst==='piano' ? 'piano' : voiceGuitar();
+}
+function curVoice(){
+  if(app.tab==='score' || app.tab==='lib') return scoreVoice(curScore(), (curScore().grand && hand==='lh') ? 1 : 0);
+  if(app.tab==='latih' || app.tab==='arcade') return practiceVoice();
+  return voiceDef();
+}
+function voiceReady(v){ return vx.st[v]==='ok'; }
+/* Memuat semua sampel satu suara (paralel). Satu sampel gagal = dilewati (nada lain memakai sampel terdekat);
+   semua gagal (mis. offline & belum pernah dimuat) = 'fail' -> suara lama, dicoba lagi paling cepat 20 dtk kemudian. */
+function voiceLoad(v){
+  if(!voiceOk(v) || v==='synth') return Promise.resolve(false);
+  if(vx.st[v]==='ok') return Promise.resolve(true);
+  if(vx.p[v]) return vx.p[v];
+  if(vx.st[v]==='fail' && Date.now()-(vx.failT||0)<20000) return Promise.resolve(false);
+  var V=VOICES[v], c=ac(), ms=[], m;
+  for(m=V.lo;m<=V.hi;m+=3) ms.push(m);
+  vx.st[v]='loading'; vx.buf[v]=vx.buf[v]||{}; vx.n[v]=0; vx.tot[v]=ms.length;
+  voiceUI();
+  vx.p[v]=Promise.all(ms.map(function(m){
+    return fetch('vendor/voices/'+v+'/'+m+'.mp3').then(function(r){ if(!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(function(ab){ return new Promise(function(ok,no){ var p=c.decodeAudioData(ab,ok,no); if(p && p.then) p.then(ok,no); }); })
+      .then(function(b){ vx.buf[v][m]=b; vx.n[v]++; voiceUI(); return 1; })
+      .catch(function(){ vx.n[v]++; voiceUI(); return 0; });
+  })).then(function(r){
+    var got=r.filter(Boolean).length;
+    vx.p[v]=null;
+    vx.st[v] = got>=Math.ceil(ms.length*0.5) ? 'ok' : 'fail';
+    if(vx.st[v]==='fail'){ vx.failT=Date.now(); vx.failV=v; vx.failShow=Date.now(); }
+    voiceUI();
+    return vx.st[v]==='ok';
+  });
+  return vx.p[v];
+}
+/* tanda kecil saat sampel dimuat / gagal (#vxLoad) */
+var vxHideT=0;
+function voiceUI(){
+  var el=document.getElementById('vxLoad'); if(!el) return;
+  var ld=Object.keys(vx.st).filter(function(k){ return vx.st[k]==='loading'; })[0];
+  clearTimeout(vxHideT);
+  if(ld){
+    el.className='vxLoad'; el.hidden=false;
+    el.textContent='⏳ Memuat suara '+VOICES[ld].name+'… '+Math.round(100*(vx.n[ld]||0)/(vx.tot[ld]||1))+'%';
+  } else if(vx.failV && Date.now()-(vx.failShow||0)<4000){
+    el.className='vxLoad bad'; el.hidden=false;
+    el.textContent='⚠️ Suara '+VOICES[vx.failV].name+' belum bisa dimuat (cek internet). Sementara memakai suara lama.';
+    vxHideT=setTimeout(function(){ el.hidden=true; },4000);
+  } else el.hidden=true;
+  var vs=document.querySelectorAll('[data-vxst]');
+  for(var i=0;i<vs.length;i++){ var k=vs[i].getAttribute('data-vxst'); vs[i].textContent = vx.st[k]==='ok' ? '✓ siap' : vx.st[k]==='loading' ? '⏳' : ''; }
+}
+/* sampel terdekat yang sudah termuat */
+function voicePick(v,m){
+  var V=VOICES[v], B=vx.buf[v]; if(!B) return null;
+  var base=clamp(V.lo+Math.round((m-V.lo)/3)*3,V.lo,V.hi);
+  for(var k=0;k<=V.hi-V.lo;k+=3){ if(B[base+k]) return {b:B[base+k],m:base+k}; if(B[base-k]) return {b:B[base-k],m:base-k}; }
+  return null;
+}
+/* Bunyikan satu nada dengan sampel. Kembali {g,o:[src]} (untuk dilepas synthOff) atau null bila belum siap. */
+function sampStart(v,m,when,gain,dest){
+  if(!voiceReady(v)) return null;
+  var sp=voicePick(v,m); if(!sp) return null;
+  var c=ac(), V=VOICES[v], src=c.createBufferSource(), g=c.createGain();
+  src.buffer=sp.b; src.playbackRate.value=Math.pow(2,(m-sp.m)/12);
+  if(V.loop && sp.b.duration>V.loop[1]){ src.loop=true; src.loopStart=V.loop[0]; src.loopEnd=V.loop[1]; }
+  g.gain.setValueAtTime(0.0001,when);
+  g.gain.linearRampToValueAtTime(gain,when+0.004);
+  src.connect(g); g.connect(dest||c.destination);
+  src.start(when);
+  return {g:g,o:[src],v:v};
+}
+/* Pengganti pluck() untuk NADA MUSIK (putar partitur, ketuk not, tuts layar, materi, nada acuan tuner).
+   dur = lama not (detik); sesudahnya diredam (release) seperti tuts/senar dilepas. */
+function notePlay(m,when,dur,dest,vol,v){
+  v=v||curVoice();
+  if(v!=='synth' && !voiceReady(v)) voiceLoad(v);
+  var h=(v==='synth') ? null : sampStart(v,m,when,0.44*(vol||1),dest);
+  if(!h){ pluck(m,when,dur,dest,vol); return; }
+  var V=VOICES[v], end=when+Math.max(0.25,Math.min(dur,V.loop?16:6));
+  h.g.gain.setValueAtTime(0.44*(vol||1),end);
+  h.g.gain.exponentialRampToValueAtTime(0.0001,end+V.rel);
+  try{ h.o[0].stop(end+V.rel+0.03); }catch(e){}
+}
+/* muat suara yang akan dipakai di layar ini sebelum not pertama dibunyikan */
+function voicePrep(){
+  try{
+    var vs=[curVoice()];
+    if(app.tab==='score'){ var s=curScore(); vs=[scoreVoice(s,0)]; if(s.grand) vs.push(scoreVoice(s,1)); }
+    vs.forEach(function(v){ if(v!=='synth') voiceLoad(v); });
+  }catch(e){}
+}
+function voiceOpts(sel,withDef){
+  var h=withDef ? '<option value="">'+withDef+'</option>' : '';
+  VOICE_ORDER.forEach(function(k){ h+='<option value="'+k+'">'+VOICES[k].ic+' '+VOICES[k].name+'</option>'; });
+  if(sel.innerHTML!==h) sel.innerHTML=h;
+}
+
 /* Bunyi "ting" seperti lonceng kecil: nada dasar + nada atas tak-harmonis (khas lonceng), cepat meredup. */
 function ting(m,when,vol){
   var c=ac(), t=when||c.currentTime, f=freqOf(m), out=c.createGain();
@@ -3853,6 +3991,13 @@ function midiNoteOff(n){
 function synthOn(n,v){
   synthOff(n,true);
   var c=ac(), t=c.currentTime, f=freqOf(n), vel=0.14+0.32*(v/127);   /* dinaikkan (Nov 2026) supaya setara bunyi akhir permainan */
+  /* suara instrumen asli (Voice) bila sudah termuat; ditahan selama tuts/pedal ditekan, dilepas lewat synthOff */
+  var vc=curVoice();
+  if(vc!=='synth'){
+    var sh=sampStart(vc,n,t,vel*1.25);
+    if(sh){ midi.voices[n]=sh; return; }
+    voiceLoad(vc);
+  }
   var o1=c.createOscillator(), o2=c.createOscillator(), g=c.createGain(), g2=c.createGain();
   o1.type='triangle'; o1.frequency.value=f;
   o2.type='sine'; o2.frequency.value=f*2; g2.gain.value=0.25;
@@ -3868,7 +4013,7 @@ function synthOff(n,fast){
   var vc=midi.voices[n]; if(!vc) return;
   delete midi.voices[n];
   try{
-    var c=ac(), t=c.currentTime, rel=fast?0.02:0.18, gn=vc.g.gain;
+    var c=ac(), t=c.currentTime, rel=fast?0.02:(vc.v && VOICES[vc.v] ? VOICES[vc.v].rel : 0.18), gn=vc.g.gain;
     if(gn.cancelAndHoldAtTime) gn.cancelAndHoldAtTime(t); else { gn.cancelScheduledValues(t); gn.setValueAtTime(gn.value,t); }
     gn.linearRampToValueAtTime(0.0001,t+rel);
     vc.o.forEach(function(o){ try{ o.stop(t+rel+0.02); }catch(e){} });
@@ -4117,7 +4262,7 @@ function refreshTuner(){ if(!mic.active){ reading=null; hist.length=0; liveIdx=n
 
 function playTunerTone(){
   if(tn.locked===null) return;
-  pluck(tn.tuning.midi[tn.locked],ac().currentTime,2.2);
+  notePlay(tn.tuning.midi[tn.locked],ac().currentTime,2.2,null,1,voiceGuitar());
   toneUntil=performance.now()+2500;
   hist.length=0; reading=null;
 }
@@ -5208,14 +5353,15 @@ function spellIn(m,key){
 function curScoreCopy(){
   var s=curScore();
   function cp(N){ return N.map(function(n){ var o={m:n.m,d:n.d,a:n.a||''}; if(n.x) o.x=n.x.map(function(p){ return {m:p.m,a:p.a}; }); if(n.tie) o.tie=true; if(n.e) o.e=true; if(n.bl) o.bl=n.bl; if(n.rs) o.rs=true; if(n.sec) o.sec=n.sec; if(n.ly) o.ly=n.ly; if(n.str) o.str=n.str.slice(); if(n.ch) o.ch=n.ch; if(n.tp) o.tp=3; if(n.tsc) o.tsc=n.tsc.slice(); return o; }); }
-  var o={title:s.title,ts:s.ts.slice(),clef:s.clef,key:s.key||0,notes:cp(s.notes)};
+  var o={title:s.title,ts:s.ts.slice(),clef:s.clef,key:s.key||0,notes:cp(s.notes),voice:scoreVoice(s,0)};
+  if(s.grand) o.voice2=scoreVoice(s,1);
   /* gitar: tablatur ikut tampil di Latihan */
   if(s.inst==='guitar'){ o.inst='guitar'; if(s.tab===false) o.tab=false; }
   /* piano 2 tangan: latihan memakai kedua tangan */
   if(s.grand && s.lh && s.lh.some(function(n){ return n.m!==null; })){ o.grand=true; o.lh=cp(s.lh); if(s.duo) o.duo=true; }
   /* latih satu bagian saja (pilihan #ssolo): bagian itu jadi partitur satu paranada */
   if(o.grand && soloPart){
-    if(soloPart==='lh'){ o.notes=o.lh; if(!s.duo) o.clef='bass'; }
+    if(soloPart==='lh'){ o.notes=o.lh; if(!s.duo) o.clef='bass'; o.voice=o.voice2; }
     delete o.grand; delete o.lh; delete o.duo;
   }
   return o;
@@ -6200,7 +6346,7 @@ function mgNum(k){
     dq1:'5<span class="ov">'+lo+'</span>',dqe:'5<span class="ov">'+lo+'5</span>'}[k]||'5')+'</span>';
 }
 function mgCardGl(k,lab){ return '<div class="mgGc">'+mgGl(k)+mgNum(k)+(lab?'<small>'+lab+'</small>':'')+'</div>'; }
-function mgPress(c,g,m,t,d,vol){ try{ pluck(m-instShift(),t,d,g,vol||.6); }catch(e){} }
+function mgPress(c,g,m,t,d,vol){ try{ notePlay(m-instShift(),t,d,g,vol||.6,practiceVoice()); }catch(e){} }
 function mgShow(el,on){ if(el) el.classList.toggle('in',on!==false); }
 
 /* ---------- blok contoh: not balok + not angka + bilah nilai + kotak ketukan; diputar dengan metronom ---------- */
@@ -7026,6 +7172,7 @@ function goLandscape(){
 function startPractice(){
   if(pr.playing) return;
   pr.playing=true; tp.first=true; document.body.classList.add('playing'); $('#pdock').hidden=true;
+  voicePrep();
   if(pr.src!=='arcade') store.set('yg.latDone','1');
   $('#pstage').appendChild($('#pboard'));
   $('#pplay').hidden=false;
@@ -7326,7 +7473,7 @@ function buildCustGrid(){
     var t=e.target.closest && e.target.closest('g[data-i]'); if(!t) return;
     var id=parseInt(t.getAttribute('data-i'),10), lh=id>=LH_OFF, N=lh?(pr.pv.lh||[]):pr.pv.notes, n=N[lh?id-LH_OFF:id];
     if(!n || n.m===null) return;
-    try{ var c=ac(); pitchList(n).forEach(function(q){ pluck(q.m-instShift(),c.currentTime,0.6); }); }catch(er){}
+    try{ var c=ac(); pitchList(n).forEach(function(q){ notePlay(q.m-instShift(),c.currentTime,0.6); }); }catch(er){}
     t.classList.add('pvHit'); setTimeout(function(){ t.classList.remove('pvHit'); },350);
   });
   g.addEventListener('click',function(e){
@@ -7334,7 +7481,7 @@ function buildCustGrid(){
     var m=parseInt(b.getAttribute('data-note'),10), i=pr.custNotes.indexOf(m);
     if(i>=0) pr.custNotes.splice(i,1); else pr.custNotes.push(m);
     /* nada yang dipilih langsung berbunyi (diminta Ferdi, Okt 2026: yang belum bisa membaca not tetap tahu bunyinya) */
-    if(i<0){ try{ pluck(m-instShift(),ac().currentTime,0.6); }catch(er){} }
+    if(i<0){ try{ notePlay(m-instShift(),ac().currentTime,0.6); }catch(er){} }
     store.set('yg.custNotes',JSON.stringify(pr.custNotes));
     syncPracticeOpts();
     if(pr.custNotes.length>=2) newRound();
@@ -7469,6 +7616,8 @@ function cleanScore(s){
   ['sub','comp','tempoTxt'].forEach(function(k){ if(s[k]!==undefined && typeof s[k]!=='string') delete s[k]; });
   if(s.key!==undefined && typeof s.key!=='number') s.key=0;
   if(s.duo!==undefined && !(s.duo===true && s.grand)) delete s.duo;
+  if(s.voice!==undefined && !voiceOk(s.voice)) delete s.voice;
+  if(s.voice2!==undefined && !voiceOk(s.voice2)) delete s.voice2;
   /* playlist: {nama: urutan} — nama teks biasa maks 40 huruf, urutan angka */
   if(s.pl!==undefined){
     var pl={};
@@ -8261,6 +8410,7 @@ function syncHandUI(){
   var sr=$('#ssolo'); if(sr){ sr.hidden=!s.grand; if(!s.grand) soloPart=''; so.forEach(function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-solo')===soloPart?'true':'false'); }); }
   $$('#shand button, #srecHand button').forEach(function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-hand')===hand?'true':'false'); });
   var hr=$('#srecHandRow'); if(hr){ hr.hidden=!s.grand; }
+  syncVoiceUI();
 }
 function startTrial(inst){
   stopPlay();
@@ -8306,9 +8456,27 @@ function chooseNewInst(inst){
   if(mob.on) mobScGo('form','home');
 }
 /* ringkasan info lagu (judul · instrumen · birama · tempo) */
+/* Pilihan Voice partitur (#svoice = partitur / tangan kanan / Gitar 1, #svoice2 = tangan kiri / Gitar 2) */
+function syncVoiceUI(){
+  var a=$('#svoice'), b=$('#svoice2'); if(!a) return;
+  var s=curScore(); voiceOpts(a); voiceOpts(b);
+  a.value=scoreVoice(s,0); b.value=scoreVoice(s,1);
+  $('#svoiceLbl').textContent = s.grand ? (s.duo ? '🎵 Suara Gitar 1' : '🎵 Suara tangan kanan') : '🎵 Suara';
+  $('#svoice2Lbl').textContent = s.duo ? '🎵 Suara Gitar 2' : '🎵 Suara tangan kiri';
+  $('#svoice2Row').hidden=!s.grand;
+  var st=a.parentNode.querySelector('[data-vxst]'); if(st){ st.setAttribute('data-vxst',a.value); }
+  voiceUI();
+}
+function setScoreVoice(part,v){
+  if(!voiceOk(v)) return;
+  var s=curScore();
+  if(part) s.voice2=v; else s.voice=v;   /* bagian 2 tanpa pilihan sendiri ikut bagian 1 */
+  saveScores(); syncVoiceUI(); syncInfoSum();
+  voiceLoad(v).then(function(ok){ if(ok){ try{ notePlay(part && s.duo ? 64 : part ? 48 : 64, ac().currentTime+0.02, 0.8, null, 0.8, v); }catch(e){} } });
+}
 function syncInfoSum(){
   var s=curScore(), el=$('#sinfoSum'); if(!el) return;
-  var parts=[(INST[s.inst]&&INST[s.inst].name)||'', s.ts[0]+'/'+s.ts[1], s.key?'nada dasar '+KEY_NAMES[String(s.key)]:'', 'tempo '+(s.bpm||90), s.tempoTxt||''].filter(Boolean);
+  var parts=[(INST[s.inst]&&INST[s.inst].name)||'', '🎵 '+voiceName(scoreVoice(s,0))+(s.grand && scoreVoice(s,1)!==scoreVoice(s,0) ? ' + '+voiceName(scoreVoice(s,1)) : ''), s.ts[0]+'/'+s.ts[1], s.key?'nada dasar '+KEY_NAMES[String(s.key)]:'', 'tempo '+(s.bpm||90), s.tempoTxt||''].filter(Boolean);
   el.innerHTML='<b></b><br><span></span>';
   el.querySelector('b').textContent=s.title||'Tanpa judul';
   el.querySelector('span').textContent=parts.join(' · ');
@@ -8327,7 +8495,8 @@ function syncScoreFields(){
   $('#sclef').querySelector('option[value="grand"]').disabled = s.inst==='vocal' || s.inst==='guitar';
   $('#sclef').querySelector('option[value="duo"]').disabled = s.inst==='vocal' || s.inst==='piano';
   $('#sclef').querySelector('option[value="bass"]').disabled = s.inst==='guitar';
-  syncHandUI(); syncSpd();
+  syncHandUI(); syncSpd(); syncVoiceUI();
+  if(app.tab==='score') voicePrep();
   $('#ssub').value=s.sub||''; $('#scomp').value=s.comp||''; $('#stempo').value=s.tempoTxt||'';
   var ok=canEditNow();
   $('#stitle').disabled=!ok; $('#sbpm').disabled=!ok; $('#sclef').disabled=!ok || s.inst==='piano'; $('#sinst').disabled=!ok; $('#sts').disabled=!ok || curIsTrial();
@@ -9048,7 +9217,7 @@ function selectAt(i,ext){
   var n=s.notes[i];
   pitchSel = n.m!==null ? pitchList(n).length-1 : 0;
   syncInputFromNote(n);
-  if(n.m!==null){ try{ pitchList(n).forEach(function(q){ pluck(q.m,ac().currentTime,0.5); }); }catch(e){} }
+  if(n.m!==null){ try{ pitchList(n).forEach(function(q){ notePlay(q.m,ac().currentTime,0.5); }); }catch(e){} }
   renderScoreView();
 }
 /* Dinamika (pp..ff) & crescendo/diminuendo pada not terpilih. Disimpan di not: n.dyn ('pp'..'ff'), n.hp ('<' / '>'). */
@@ -9142,7 +9311,7 @@ function pitchMove(dir){
   if(!(editing && sel>=0 && n && n.m!==null) || playing) return;
   var pl=pitchList(n);
   pitchSel=clamp(pitchSel+dir,0,pl.length-1);
-  try{ pluck(pl[pitchSel].m,ac().currentTime,0.5); }catch(e){}
+  try{ notePlay(pl[pitchSel].m,ac().currentTime,0.5); }catch(e){}
   syncInputFromNote(n); renderScoreView();
 }
 /* Not yang dipilih sendiri (diketuk / panah ◀ ▶) lalu ditekan tutsnya: nadanya DIGANTI (bukan ditambah jadi akor,
@@ -9167,12 +9336,12 @@ function addNote(m,silent,fromMidi){
       replacePitch(sel,m,a); lastIns=N[sel];
       if(!fromMidi) selUser=false;
     } else toggleChordPitch(sel,m,a);   /* tuts layar pada not yang baru ditulis: akor */
-    if(!silent) pluck(m,ac().currentTime,0.7);
+    if(!silent) notePlay(m,ac().currentTime,0.7);
     return;
   }
   /* kursor ketik, atau Maju otomatis NYALA: tulis / sisipkan not baru */
   fillOrInsert(newItem(m,a));
-  if(!silent) pluck(m,ac().currentTime,0.7);
+  if(!silent) notePlay(m,ac().currentTime,0.7);
 }
 /* Dari keyboard MIDI: tuts yang ditekan hampir bersamaan (<160 ms) jadi satu akor pada not yang baru ditulis/diganti;
    jeda lebih lama: Maju otomatis MATI = ganti nada not terpilih (tetap di tempat), NYALA = not baru (disisipkan). */
@@ -9182,7 +9351,7 @@ function midiScoreNote(m,silent){
   if(quick && lastIns && lastIns.m!==null && N.indexOf(lastIns)>=0){
     var a=isBlack(m)?(inp.flat?'b':'#'):'';
     if(!pitchList(lastIns).some(function(p){ return p.m===m; })) toggleChordPitch(N.indexOf(lastIns),m,a);
-    if(!silent) pluck(m,ac().currentTime,0.7);
+    if(!silent) notePlay(m,ac().currentTime,0.7);
     return;
   }
   addNote(m,silent,true);
@@ -9365,7 +9534,7 @@ function playScore(fromStart){
   while(startIdx>0 && tieFrom(EN,startIdx)) startIdx--;
   for(k=0;k<startIdx;k++) startB+=EN[k].d;
   playing=true;
-  var bb=s.ts[0]*4/s.ts[1], segs=playSegs(s,parts,bb,startB), end=0;
+  var bb=s.ts[0]*4/s.ts[1], segs=playSegs(s,parts,bb,startB), end=0, pv=[scoreVoice(s,0),scoreVoice(s,1)];
   parts.forEach(function(N,p){
     var vol=1, acc=0, info=[];   /* dinamika terakhir sebelum titik mulai tetap berlaku (tiap tangan punya dinamikanya sendiri) */
     N.forEach(function(n,i){ if(n.dyn) vol=DYN_VOL[n.dyn]||vol; info.push({b:acc,vol:vol}); acc+=n.d; });
@@ -9375,7 +9544,7 @@ function playScore(fromStart){
         var b=info[i].b;
         if(b<sg.a-1e-6 || b>=sg.b-1e-6) return;
         var at=(sg.off+b-sg.a)*spb;
-        if(n.m!==null && !tieFrom(N,i) && !(soloPart && s.grand && soloPart!==(p?'lh':'rh'))) pitchList(n).forEach(function(pp){ pluck(pp.m,t+at,tieLen(N,i)*spb,playGain,info[i].vol); });
+        if(n.m!==null && !tieFrom(N,i) && !(soloPart && s.grand && soloPart!==(p?'lh':'rh'))) pitchList(n).forEach(function(pp){ notePlay(pp.m,t+at,tieLen(N,i)*spb,playGain,info[i].vol,pv[p]); });
         playTimers.push(setTimeout(function(){ if(p) playIdxL=i; else playIdx=i; renderScoreView(); },150+at*1000));
         end=Math.max(end,sg.off+Math.min(b+n.d,sg.b)-sg.a);
       });
@@ -9574,6 +9743,7 @@ function newScore(inst){
   var ts=[4,4];
   var s={id:'s'+Date.now(),title:'Partitur baru',ts:ts,bpm:90,clef:'treble',notes:[]};
   if(inst){ s.inst=inst; if(inst==='piano'){ s.grand=true; s.lh=[]; } }
+  s.voice = inst==='piano' ? 'piano' : voiceDef();
   hand='rh'; inp.oct=4; buildKeyboard(); setInfoOpen(true);
   scores.push(s); curId=s.id; sel=-1; editing=false; saveScores();
   buildScoreList(); syncScoreFields(); renderScoreView();
@@ -9816,6 +9986,8 @@ function bindScore(){
   $$('#sbarl button, #sbarr button').forEach(function(b){ b.addEventListener('click',function(){ setBarLine(b.getAttribute('data-bl')); }); });
   $$('#stsc button').forEach(function(b){ b.addEventListener('click',function(){ setMeter(b.getAttribute('data-ts')); }); });
   $$('#ssec button').forEach(function(b){ b.addEventListener('click',function(){ setSection(b.getAttribute('data-sec')); }); });
+  $('#svoice').addEventListener('change',function(e){ setScoreVoice(0,e.target.value); });
+  $('#svoice2').addEventListener('change',function(e){ setScoreVoice(1,e.target.value); });
   $('#skey').addEventListener('change',function(e){
     if(!guardEdit()) return;
     setScoreKey(curScore(),e.target.value); saveScores(); renderScoreView(); syncInfoSum();
@@ -10244,13 +10416,13 @@ function recStart(){
      (tanpa saklar; diminta Ferdi, Okt 2026) */
   rec.gain=null;
   if(s.grand){
-    var other = hand==='lh' ? s.notes : (s.lh||[]), acc=0, vol=1;
+    var other = hand==='lh' ? s.notes : (s.lh||[]), acc=0, vol=1, ov=scoreVoice(s,hand==='lh'?0:1);
     rec.gain=c.createGain(); rec.gain.gain.value=0.9; rec.gain.connect(c.destination);
     other.forEach(function(n,i){
       if(n.dyn) vol=DYN_VOL[n.dyn]||vol;
       if(acc>=rec.at-1e-6 && n.m!==null && !tieFrom(other,i)){
         var when=rec.t0+(acc-rec.at)*rec.spb;
-        pitchList(n).forEach(function(pp){ pluck(pp.m,when,tieLen(other,i)*rec.spb,rec.gain,vol); });
+        pitchList(n).forEach(function(pp){ notePlay(pp.m,when,tieLen(other,i)*rec.spb,rec.gain,vol,ov); });
       }
       acc+=n.d;
     });
@@ -11889,6 +12061,7 @@ function showTab(name){
   if(name==='set' && prevTab!=='set'){ var sw=setWant; setWant=null; setPg='home'; $('#tab-set').setAttribute('data-sp','home'); if(sw) setTimeout(function(){ setGo(sw); },0); }
   app.tab=name; document.body.classList.toggle('on-latih',name==='latih'); document.body.classList.toggle('on-score',name==='score'); document.body.classList.toggle('on-lib',name==='lib'); document.body.classList.toggle('on-tuner',name==='tuner'); document.body.classList.toggle('on-set',name==='set');
   var dk=$('#pdock'); if(dk) dk.hidden = !(name==='latih' && !pr.playing);
+  if(name==='score') setTimeout(voicePrep,0);
   $$('.tab').forEach(function(t){ t.hidden = (t.id!=='tab-'+name); });
   var activeTab=$('#tab-'+name);
   if(activeTab){ activeTab.classList.remove('tabIn'); void activeTab.offsetWidth; activeTab.classList.add('tabIn'); }
@@ -12160,6 +12333,9 @@ bindPracticeOpts(); syncPracticeOpts();
 loadScores(); buildScoreList(); syncScoreFields(); buildKeyboard(); bindScore(); bindAcct(); initCloud();
 bindMidi();
 bindSettings();
+(function(){ var d=document.getElementById('voiceDef'); if(!d) return; voiceOpts(d); d.value=voiceDef();
+  d.addEventListener('change',function(){ if(!voiceOk(d.value)) return; store.set('yg.voice',d.value); try{ syncVoiceUI(); syncInfoSum(); }catch(e){} var v=d.value; voiceLoad(v).then(function(ok){ if(ok) try{ notePlay(60,ac().currentTime+0.02,0.8,null,0.8,v); }catch(e){} }); });
+})();
 (function(){ var b=document.getElementById('muteBtn'); if(b){ b.addEventListener('click',function(){ setMute(!muted); }); } var c=document.getElementById('muteSet'); if(c) c.addEventListener('click',function(){ setMute(!muted); }); syncMute(); })();
 bindMetro();
 bindPremium();

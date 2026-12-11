@@ -1,0 +1,9 @@
+Suara instrumen FerTune (vendor/voices/*)
+
+Sampel diambil dari FluidR3_GM soundfont oleh Frank Wen, melalui konversi MIDI.js
+(https://github.com/gleitz/midi-js-soundfonts, folder FluidR3_GM), lalu diubah:
+satu sampel tiap 3 semitone, mono, 64 kbps MP3, volume puncak disamakan.
+
+Lisensi: Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/)
+Instrumen: acoustic_guitar_nylon (nylon), acoustic_guitar_steel (steel),
+electric_guitar_clean (elec), acoustic_grand_piano (piano), string_ensemble_1 (string).
