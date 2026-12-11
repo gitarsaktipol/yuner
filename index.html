@@ -6992,7 +6992,7 @@ function renderPractice(){
     /* Partitur yang sama di ukuran layar yang sama: cukup ganti warna/sorotan not (class), tidak digambar ulang.
        Menggambar ulang (drawFit bisa mencoba belasan ukuran) tiap not benar membuat HP tersendat. */
     var dk=pr.drawn, w=host.clientWidth, h=host.clientHeight;
-    if(dk && dk.sc===sc && dk.w===w && dk.h===h && dk.mode===app.mode && host.firstChild && host.firstChild.nodeName.toLowerCase()==='svg'){
+    if(dk && dk.sc===sc && dk.w===w && dk.h===h && dk.mode===app.mode && host.querySelector(':scope > svg')){   /* lapisan bonus tahan .hbX.hbBk ada di DEPAN svg: jangan dianggap partitur hilang (dulu partitur digambar ulang terus selama bonus tampil → efek tahan not berikutnya terhapus) */
       host.querySelectorAll('g[data-i]').forEach(function(g){
         var c=stFn(parseInt(g.getAttribute('data-i'),10));
         c='n'+(c ? ' '+c.split(' ').filter(Boolean).map(function(x){ return 'st-'+x; }).join(' ') : '');
