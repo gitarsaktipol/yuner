@@ -6757,9 +6757,10 @@ function bindPlayers(){
     if(loadPlayers().length>=5) return;
     newLook=0; $('#pnewName').value=CHARS[0].name; arc.sub='new'; renderArcade();
   });
-  $('#pNewNo').addEventListener('click',function(){ arc.sub=null; renderArcade(); });
+  $('#pNewNo').addEventListener('click',navStep(function(){ arc.sub=null; renderArcade(); }));
   $('#pNewOk').addEventListener('click',function(){
     var l=loadPlayers(); if(l.length>=5) return;
+    nav.wantBack=true;
     var id=1; l.forEach(function(x){ if(x.id>=id) id=x.id+1; });
     l.push({id:id,name:($('#pnewName').value||'').trim()||CHARS[newLook].name,look:newLook,letter:0,sub:1,res:{}});
     savePlayers(l); store.set('yg.arcActive',String(id));
@@ -7176,7 +7177,7 @@ function startPractice(){
   if(pr.src!=='arcade') store.set('yg.latDone','1');
   $('#pstage').appendChild($('#pboard'));
   $('#pplay').hidden=false;
-  try{ history.pushState({tab:app.tab,play:1},''); }catch(e){}
+  navPlayPush();
   goLandscape();
   newRound(!!(pr.score && pr.idx));   /* belum ada soal (mis. baru keluar dari Arcade) -> buat soal baru, jangan galat */
 }
@@ -7288,7 +7289,7 @@ function closePractice(fromPop){
   var wasArc=(pr.src==='arcade');
   try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){}
   try{ if(screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); }catch(e){}
-  if(!fromPop){ try{ if(history.state && history.state.play) history.back(); }catch(e){} }
+  if(!fromPop){ try{ if(history.state && history.state.play){ nav.fromPlay=true; history.back(); } }catch(e){ nav.fromPlay=false; } }
   pr.lastMsg=null;
   if(wasArc){ pr.src=pr.prevSrc||'random'; pr.score=null; syncPracticeOpts(); arc.step=4; arc.sub=null; if(app.tab==='arcade'){ goLandscape(); renderArcade(); } return; }
   renderPractice();
@@ -9929,7 +9930,7 @@ function libUndoDel(){
 }
 function bindLib(){
   $('#slibGo').addEventListener('click',function(){ goTab('lib'); });
-  $('#libBack').addEventListener('click',function(){ goTab('score'); });
+  $('#libBack').addEventListener('click',function(){ navBack(function(){ goTab('score'); }); });
   $('#libNew').addEventListener('click',openNewDialog);
   $('#libSearch').addEventListener('input',renderLib);
   $('#libList').addEventListener('click',function(e){
@@ -11658,36 +11659,170 @@ async function readWithAI(){
 /* =====================================================================
    Navigasi, mode notasi, dan mulai
    ===================================================================== */
-/* Tombol "kembali" Android: dari Latihan/Partitur kembali ke Tuner dulu, baru keluar aplikasi. */
+/* =====================================================================
+   Navigasi: SATU sistem untuk tombol Kembali (Des 2026, diminta Ferdi:
+   "Partitur dari Playlist → Back malah ke Tuner. Betulkan sistem semua back.")
+   - Tiap layar = satu entri riwayat browser {nav:{i,d}}; d = deskripsi layar (navCur): menu + langkah/halaman di dalamnya.
+   - Pindah layar apa pun (menu bawah, langkah Latihan/Arcade, halaman Partitur/Pengaturan, Partitur Saya, Buka partitur)
+     cukup memanggil navSync(): perubahan dalam satu ketukan digabung (microtask) jadi SATU entri baru.
+     Layar baru = layar sebelumnya di tumpukan → history.back() (tombol kembali di layar tidak menumpuk riwayat).
+   - Kembali (tombol HP, geser, tombol di layar lewat navBack) = layar sebelumnya persis (navApply), termasuk posisi gulir.
+     Pop-up/dialog/menu yang terbuka ditutup dulu; layar berlatih = jeda (disengaja).
+   ===================================================================== */
+var nav={i:0,stk:[],skip:0,pend:false,apply:false,fromPlay:false,y:0,ly:0,wantBack:false};
+/* posisi gulir layar yang sedang tampil (dicatat terus; saat pindah layar disimpan di entri layar itu) */
+window.addEventListener('scroll',function(e){
+  var t=e.target;
+  if(t===document || t===document.documentElement || t===window) nav.y=window.scrollY||0;
+  else if(t && t.id==='libList') nav.ly=t.scrollTop;
+},true);
+try{ nav.stk=JSON.parse(sessionStorage.getItem('ft.nav')||'[]')||[]; }catch(e){ nav.stk=[]; }
+function navSave(){ try{ sessionStorage.setItem('ft.nav',JSON.stringify(nav.stk.slice(0,nav.i+1))); }catch(e){} }
+function navCur(){
+  var d={tab:app.tab||'tuner'};
+  if(d.tab==='latih' && mob.on) d.lst=mob.lst;
+  if(d.tab==='score' && mob.on){ d.ph=mob.ph; if(mob.ph==='form') d.ff=mob.formFrom; }
+  if(d.tab==='set') d.sp=setPg;
+  if(d.tab==='arcade'){ d.st=arc.step; if(arc.sub) d.as=arc.sub; }
+  return d;
+}
+function navKey(d){ return d ? [d.tab,d.lst||'',d.ph||'',d.ff||'',d.sp||'',d.st||'',d.as||''].join('|') : ''; }
+function navEntry(){ var s=history.state; return s && s.nav ? s.nav : null; }
+/* simpan posisi gulir layar sekarang di entrinya (dipulihkan saat kembali ke layar ini) */
+function navMarkScroll(){
+  var en=navEntry(); if(!en) return;
+  var st={}; for(var k in history.state) st[k]=history.state[k];
+  st.nav={i:en.i,d:en.d,y:nav.y,ly:nav.ly};
+  try{ history.replaceState(st,''); }catch(e){}
+}
+function navSync(){
+  if(nav.apply || nav.pend) return;
+  nav.pend=true;
+  Promise.resolve().then(navCommit);
+}
+function navCommit(){
+  nav.pend=false;
+  var wb=nav.wantBack; nav.wantBack=false;
+  if(nav.apply) return;
+  var hs=history.state;
+  if(hs && hs.play){                           /* layar berlatih di atas: diurus closePractice */
+    if(pr.playing || nav.fromPlay) return;
+    /* berlatih ditutup tanpa Kembali (mis. pindah menu paksa): entri layar berlatih dipakai untuk layar sekarang */
+    var pe=navEntry(), pd=navCur(); nav.i=(pe?pe.i:0)+1; nav.stk.length=nav.i; nav.stk[nav.i]=pd; navSave();
+    try{ history.replaceState({nav:{i:nav.i,d:pd}},''); }catch(e){}
+    return;
+  }
+  var d=navCur(), en=navEntry(), ovOpen=navOvOpen();
+  if(hs && hs.ov && !ovOpen){                  /* pop-up ditutup lewat tombolnya sendiri */
+    nav.ovTop=false;
+    if(en && navKey(en.d)===navKey(d)){ nav.skip++; try{ history.back(); }catch(e){ nav.skip--; } return; }
+    /* pop-up tertutup sekaligus pindah layar (mis. pilih instrumen → editor): entri pop-up jadi layar baru */
+    nav.i=(en?en.i:0)+1; nav.stk.length=nav.i; nav.stk[nav.i]=d; navSave();
+    try{ history.replaceState({nav:{i:nav.i,d:d}},''); }catch(e){}
+    return;
+  }
+  if(!(en && navKey(en.d)===navKey(d))){
+    var prev=nav.stk[nav.i-1];
+    if(wb && en && !(hs && hs.ov) && nav.i>0 && prev && navKey(prev)===navKey(d)){   /* tombol mundur di layar = layar sebelumnya: buang entri, jangan menumpuk */
+      nav.skip++; nav.i--; navSave();
+      try{ history.back(); }catch(e){ nav.skip--; }
+      return;
+    }
+    navMarkScroll();
+    nav.i = en ? en.i+1 : 0; nav.stk.length=nav.i; nav.stk[nav.i]=d; navSave();
+    try{ if(en) history.pushState({nav:{i:nav.i,d:d}},''); else history.replaceState({nav:{i:nav.i,d:d}},''); }catch(e){}
+    en=navEntry(); hs=history.state;
+  }
+  /* pop-up / menu baru terbuka: satu entri riwayat supaya Kembali menutupnya dulu (juga di layar pertama) */
+  if(ovOpen && en && !(hs && hs.ov) && !pr.playing){
+    nav.ovTop=true;
+    try{ history.pushState({nav:{i:en.i,d:en.d},ov:1},''); }catch(e){}
+  }
+}
+/* tampilkan layar d (dari riwayat) */
+function navApply(en){
+  var d=en.d||{tab:'tuner'};
+  nav.apply=true;
+  try{
+    if(d.tab!==app.tab){ showTab(d.tab); }
+    if(d.tab==='latih' && mob.on && d.lst && d.lst!==mob.lst) mobLatGo(d.lst);
+    if(d.tab==='score' && mob.on && d.ph && (d.ph!==mob.ph || (d.ph==='form' && d.ff!==mob.formFrom))) mobScGo(d.ph,d.ff);
+    if(d.tab==='set' && (d.sp||'home')!==setPg) setGo(d.sp||'home');
+    if(d.tab==='arcade' && (d.st!==arc.step || (d.as||null)!==arc.sub)){ arc.step=d.st||1; arc.sub=d.as||null; renderArcade(); }
+  }catch(e){ console.warn(e); }
+  nav.apply=false; nav.pend=false;
+  var y=en.y||0, ly=en.ly||0;
+  nav.y=y; nav.ly=ly;
+  var rs=function(){ if(y) window.scrollTo(0,y); var ll=$('#libList'); if(ll && ly && app.tab==='lib') ll.scrollTop=ly; };
+  rs(); requestAnimationFrame(function(){ rs(); requestAnimationFrame(rs); });
+  /* layar yang tampil bisa sedikit berbeda (mis. tampilan HP ↔ PC berubah): sesuaikan entri ini tanpa menambah riwayat */
+  var cur=navCur(); if(navKey(cur)!==navKey(d)){ nav.stk[nav.i]=cur; navSave(); var st={}; for(var k in history.state) st[k]=history.state[k]; st.nav={i:nav.i,d:cur}; try{ history.replaceState(st,''); }catch(e){} }
+}
+/* layar berlatih (overlay) = satu entri di atas layarnya; Kembali di sana = jeda */
+function navPlayPush(){ var en=navEntry()||{i:nav.i,d:navCur()}; try{ history.pushState({tab:app.tab,play:1,nav:{i:en.i,d:en.d}},''); }catch(e){} }
+/* tombol "mundur" di layar yang mengubah langkah sendiri (Arcade ◀, OK, Batal): kalau hasilnya = layar sebelumnya, entri dibuang */
+function navStep(fn){ return function(){ nav.wantBack=true; fn.apply(this,arguments); }; }
+/* tombol kembali di dalam aplikasi: sama dengan tombol Kembali HP; tanpa riwayat (layar pertama) → fb() */
+function navBack(fb){
+  var en=navEntry();
+  if(en && en.i>0){ try{ history.back(); return; }catch(e){} }
+  if(fb){ nav.wantBack=true; fb(); }
+}
 function goTab(name){
   if(name===app.tab) return;
-  /* Partitur Saya = halaman di dalam Partitur: Kembali → Partitur (dulu langsung ke Tuner) */
-  if(name==='lib' && app.tab==='score'){ try{ history.pushState({tab:'lib',sub:1},''); }catch(e){} showTab(name); return; }
-  if(history.state && history.state.sub){ mob.leave=name; try{ history.back(); return; }catch(e){ mob.leave=null; } }
-  try{
-    if(name==='tuner'){ if(history.state && history.state.tab) { history.back(); return; } }
-    else if(history.state && history.state.tab) history.replaceState({tab:name},'');
-    else history.pushState({tab:name},'');
-  }catch(e){}
   showTab(name);
 }
-/* state riwayat terakhir (untuk dikembalikan saat Kembali hanya menutup dialog) */
-var hsCur=history.state;
-['pushState','replaceState'].forEach(function(k){ var f=history[k]; history[k]=function(st){ hsCur=st; return f.apply(history,arguments); }; });
-window.addEventListener('popstate',function(e){
-  var prevHS=hsCur; hsCur=e.state;
-  if(e.state && e.state.oaRoot){ try{ history.go(-e.state.oaRoot); }catch(x){} return; }   /* lewati halaman Google (oaGuard) */
-  if(mob.skipPop){ mob.skipPop=false; return; }
-  if(pr.playing){ try{ history.pushState({tab:app.tab,play:1},''); }catch(e){} askQuit(); return; }
-  /* dialog terbuka: Kembali = tutup dialognya saja, tetap di halaman yang sama (dulu dialog tertinggal di atas Tuner) */
+/* pop-up / menu yang terbuka (Kembali menutupnya lebih dulu) */
+function navOvOpen(){
+  return !!(document.querySelector('.csMenu:not(.out)') || $$('.pwOv').some(function(o){ return !o.hidden; }) || aiOpen() ||
+    !$('#pconnSheet').hidden || (typeof ord==='object' && ord.on) || (mob.on && app.tab==='score' && mob.more));
+}
+/* tutup yang paling atas; true = ada yang ditutup */
+function navCloseTop(){
+  var cs=document.querySelector('.csMenu:not(.out)');
+  if(cs){ document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})); if(document.querySelector('.csMenu:not(.out)')) cs.remove(); return true; }
   var ov=$$('.pwOv').filter(function(o){ return !o.hidden; });
-  if(ov.length){ ov[ov.length-1].dispatchEvent(new MouseEvent('click',{bubbles:true})); try{ history.pushState(prevHS,''); }catch(x){} return; }
-  if(mob.leave){ var nx=mob.leave; mob.leave=null; goTab(nx); return; }
-  /* HP: Kembali = langkah / halaman sebelumnya di menu yang sama */
-  if((mob.on || app.tab==='set' || app.tab==='arcade') && e.state && e.state.tab===app.tab && !e.state.sub && mobDepth()>0){ mobBack(); if(mobDepth()>0) mobSubPush(); return; }
-  mob.toHome=false;
-  showTab((e.state && e.state.tab) || 'tuner');
+  if(ov.length){ ov[ov.length-1].dispatchEvent(new MouseEvent('click',{bubbles:true})); return true; }
+  if(aiOpen()){ aiEnd(); return true; }
+  var cn=$('#pconnSheet'); if(cn && !cn.hidden){ cn.hidden=true; return true; }
+  if(typeof ord==='object' && ord.on){ ordStop(); return true; }
+  if(mob.on && app.tab==='score' && mob.more){ mob.more=false; mobScRender(); return true; }
+  return false;
+}
+window.addEventListener('popstate',function(e){
+  var st=e.state;
+  if(st && st.oaRoot){ try{ history.go(-st.oaRoot); }catch(x){} return; }   /* lewati halaman Google (oaGuard) */
+  var en=st && st.nav;
+  if(nav.skip>0){ nav.skip--; if(en){ nav.i=en.i; nav.stk[nav.i]=en.d; } return; }
+  if(nav.fromPlay){ nav.fromPlay=false; if(en){ nav.i=en.i; nav.stk[nav.i]=en.d; } navCommit(); return; }
+  if(pr.playing){   /* layar berlatih: Kembali = tutup lembar yang terbuka, atau JEDA (disengaja) */
+    navPlayPush();
+    if(!navCloseTop()) askQuit();
+    return;
+  }
+  if(nav.ovTop){ nav.ovTop=false; if(en){ nav.i=en.i; } navCloseTop(); navSync(); return; }
+  if(navCloseTop()){ nav.skip++; try{ history.go(1); }catch(x){ nav.skip--; } return; }
+  if(!en){ en={i:0,d:{tab:'tuner'}}; }
+  nav.i=en.i; nav.stk[nav.i]=en.d; navSave();
+  navApply(en);
 });
+/* pantau pop-up yang dibuka/ditutup (dialog, daftar pilihan, Materi, lembar sambung alat, mode urutan birama, Alat lainnya) */
+function navWatch(){
+  var mo=new MutationObserver(function(){ navSync(); });
+  $$('.pwOv').concat([$('#aintro'),$('#pconnSheet')]).forEach(function(el){ if(el) mo.observe(el,{attributes:true,attributeFilter:['hidden']}); });
+  mo.observe(document.body,{childList:true,attributes:true,attributeFilter:['class']});
+  var ts=$('#tab-score'); if(ts) mo.observe(ts,{attributes:true,attributeFilter:['class']});
+}
+/* layar pertama: entri dasar = Tuner (atau layar yang tersimpan saat halaman dimuat ulang) */
+function navInit(qTab){
+  var en=navEntry();
+  if(en && !qTab){ nav.i=en.i; nav.stk[nav.i]=en.d; if(history.state.ov){ try{ history.replaceState({nav:en},''); }catch(e){} } navApply(en); navWatch(); return; }
+  nav.i=0; nav.stk=[{tab:'tuner'}];
+  try{ history.replaceState({nav:{i:0,d:{tab:'tuner'}}},'',location.pathname); }catch(e){}
+  navSave();
+  if(qTab && qTab!=='tuner') goTab(qTab);
+  navWatch();
+}
 
 /* ===== Menu Arcade: pilih karakter -> alat musik -> jenis not -> PLAY ===== */
 var arc={step:1,sub:null};
@@ -11773,13 +11908,8 @@ function arcLeave(){
 }
 function arcGo(n){ arc.step=n; renderArcade(); }
 /* Tombol Kembali Android di Arcade: langkah >1 / halaman pemain = satu state {tab:'arcade',sub:1} (seperti Latihan HP);
-   kembali ke langkah 1 lewat tombol di layar → state itu dibuang diam-diam (mob.skipPop) */
-function arcHist(){
-  if(typeof mob!=='object' || app.tab!=='arcade' || pr.playing || mob.skipPop) return;
-  var hs=history.state||{}; if(hs.play) return;
-  if(mobDepth()>0){ if(!hs.sub) mobSubPush(); }
-  else if(hs.sub && hs.tab==='arcade'){ mob.skipPop=true; try{ history.back(); }catch(e){ mob.skipPop=false; } }
-}
+   (sekarang lewat sistem navigasi navSync) */
+function arcHist(){ if(typeof nav==='object' && app.tab==='arcade' && !pr.playing) navSync(); }
 function startArcade(){
   var a=activePlayer();
   if(!freeLetterOk(a.letter)){ showPaywall('arcade'); arcGo(5); return; }
@@ -11789,13 +11919,13 @@ function startArcade(){
 }
 function bindArcade(){
   $('#arcNext1').addEventListener('click',function(){ arcGo(2); });
-  $('#arcBack2').addEventListener('click',function(){ arcGo(1); });
-  $('#arcBack3').addEventListener('click',function(){ arcGo(2); });
-  $('#arcBack4').addEventListener('click',function(){ arcGo(3); });
+  $('#arcBack2').addEventListener('click',navStep(function(){ arcGo(1); }));
+  $('#arcBack3').addEventListener('click',navStep(function(){ arcGo(2); }));
+  $('#arcBack4').addEventListener('click',navStep(function(){ arcGo(3); }));
   $('#agLvBtn').addEventListener('click',function(){ arcGo(5); });
-  $('#agLvOk').addEventListener('click',function(){ arcGo(4); });
+  $('#agLvOk').addEventListener('click',navStep(function(){ arcGo(4); }));
   $('#agRen').addEventListener('click',function(){ arc.sub='ren'; renderArcade(); setTimeout(function(){ try{ $('#pcharName').focus(); }catch(e){} },50); });
-  $('#agRenOk').addEventListener('click',function(){ arc.sub=null; renderArcade(); });
+  $('#agRenOk').addEventListener('click',navStep(function(){ arc.sub=null; renderArcade(); }));
   $('#agHome').addEventListener('click',function(){ goTab('tuner'); });
   $$('[data-ainst]').forEach(function(b){ b.addEventListener('click',function(){
     /* hanya memilih; pindah halaman lewat tombol Lanjut (diminta Ferdi, Okt 2026) */
@@ -12004,10 +12134,10 @@ function applyTheme(t){
    #tab-set[data-sp] = halaman: home (daftar menu) | plan | acct | perm | theme | help.
    Halaman selain home memasang satu state history {tab:'set',sub:1} supaya tombol Kembali Android = kembali ke daftar menu. */
 var setPg='home', setWant=null, SET_PAGES={plan:1,acct:1,perm:1,theme:1,help:1};
-function setGo(pg,noHist){
+function setGo(pg){
   if(!SET_PAGES[pg]) pg='home';
   var t=$('#tab-set'), from=setPg; setPg=pg; t.setAttribute('data-sp',pg);
-  if(pg!=='home' && !noHist){ try{ if(!(history.state && history.state.sub)) history.pushState({tab:'set',sub:1},''); }catch(e){} }
+  navSync();
   if(pg==='perm') refreshPerm();
   if(pg==='acct' && !sbUser && $('#acctForm').hidden) $('#acctBtn').click();
   if(pg!=='help') $$('#tab-set .helpitem[open]').forEach(function(d){ d.open=false; });
@@ -12029,7 +12159,7 @@ function setMenuSync(){
 }
 function bindSetMenu(){
   $$('#tab-set [data-go]').forEach(function(b){ b.addEventListener('click',function(){ setGo(b.getAttribute('data-go')); }); });
-  $('#setBack').addEventListener('click',mobBackBtn);
+  $('#setBack').addEventListener('click',function(){ navBack(function(){ setGo('home'); }); });
   /* Bantuan: satu topik terbuka sekaligus, topik yang dibuka digulir ke atas */
   $$('#tab-set .helpitem').forEach(function(d){ d.addEventListener('toggle',function(){
     if(!d.open) return;
@@ -12039,8 +12169,7 @@ function bindSetMenu(){
   /* menu bawah "Pengaturan" saat sudah di halaman dalam = kembali ke daftar menu */
   var tb=$('.tabs button[data-tab="set"]'); if(tb) tb.addEventListener('click',function(){
     if(app.tab!=='set' || setPg==='home') return;
-    if(history.state && history.state.sub){ try{ history.back(); return; }catch(e){} }
-    setGo('home',true);
+    setGo('home');
   });
 }
 function bindSettings(){
@@ -12058,7 +12187,8 @@ function showTab(name){
   if(name!=='score'){ stopPlay(); recStop(); }
   if(name!=='tuner') metStop();
   if(name==='set') refreshPerm();
-  if(name==='set' && prevTab!=='set'){ var sw=setWant; setWant=null; setPg='home'; $('#tab-set').setAttribute('data-sp','home'); if(sw) setTimeout(function(){ setGo(sw); },0); }
+  var sw=null;
+  if(name==='set' && prevTab!=='set'){ sw=setWant; setWant=null; setPg='home'; $('#tab-set').setAttribute('data-sp','home'); }
   app.tab=name; document.body.classList.toggle('on-latih',name==='latih'); document.body.classList.toggle('on-score',name==='score'); document.body.classList.toggle('on-lib',name==='lib'); document.body.classList.toggle('on-tuner',name==='tuner'); document.body.classList.toggle('on-set',name==='set');
   var dk=$('#pdock'); if(dk) dk.hidden = !(name==='latih' && !pr.playing);
   if(name==='score') setTimeout(voicePrep,0);
@@ -12077,6 +12207,8 @@ function showTab(name){
   if(name==='arcade'){ if(prevTab!=='arcade'){ arc.step=1; arc.sub=null; arcEnter(); } renderArcade(); }
   else if(prevTab==='arcade') arcLeave();
   mobOnTab(name,prevTab); mobEditNav(); mobMeasure();
+  if(sw) setGo(sw);   /* langsung halaman yang diminta (satu langkah Kembali = layar sebelumnya) */
+  navSync();
 }
 function setMode(m){
   app.mode=m; store.set('yg.mode',m);
@@ -12154,28 +12286,26 @@ function mobApply(){
   if(app.tab==='score') renderScoreView();
 }
 function mobDepth(){ return app.tab==='arcade' ? ((arc.sub||arc.step>1)?1:0) : app.tab==='set' ? (setPg==='home'?0:1) : !mob.on ? 0 : app.tab==='latih' ? mob.lst-1 : (app.tab==='score' ? (mob.ph==='home'?0:1) : 0); }
-function mobSubPush(){ if(!mob.on && app.tab!=='arcade') return; try{ if(!(history.state && history.state.sub)) history.pushState({tab:app.tab,sub:1},''); }catch(e){} }
 function mobBack(){
-  if(app.tab==='set'){ setGo('home',true); return; }
+  if(app.tab==='set'){ setGo('home'); return; }
   if(app.tab==='arcade'){ if(arc.sub) arc.sub=null; else if(arc.step===5) arc.step=4; else if(arc.step>1) arc.step--; renderArcade(); return; }
-  if(app.tab==='latih'){ if(mob.lst>1) mobLatGo(mob.lst-1,true); }
+  if(app.tab==='latih'){ if(mob.lst>1) mobLatGo(mob.lst-1); }
   else if(app.tab==='score'){
-    if(mob.toHome){ mob.toHome=false; mobScGo('home',null,true); }
-    else if(mob.ph==='form' && mob.formFrom==='edit') mobScGo('edit',null,true);
-    else if(mob.ph!=='home') mobScGo('home',null,true);
+    if(mob.ph==='form' && mob.formFrom==='edit') mobScGo('edit');
+    else if(mob.ph!=='home') mobScGo('home');
   }
 }
-/* tombol Kembali di layar: lewat history supaya tombol Kembali Android tetap sejalan */
-function mobBackBtn(){ if(history.state && history.state.sub){ try{ history.back(); return; }catch(e){} } mobBack(); }
+/* tombol Kembali di layar = tombol Kembali HP (layar sebelumnya); layar pertama → langkah sebelumnya di menu ini */
+function mobBackBtn(){ navBack(mobBack); }
 function mobOnTab(name,prev){
   if(name==='latih' && prev!=='latih') mob.lst = (pr.src==='score' && (prev==='score'||prev==='lib')) ? 5 : 1;
   if(name==='score' && prev!=='score' && prev!=='lib'){ mob.ph='home'; mob.more=false; }
   mobLatRender(); mobScRender();
 }
 /* ---- Latihan ---- */
-function mobLatGo(n,noPush){
+function mobLatGo(n){
   mob.lst=clamp(n,1,5); mobLatRender(); window.scrollTo(0,0);
-  if(mob.lst>1 && !noPush) mobSubPush();
+  navSync();
   if(mob.lst===5 && pr.score && !pr.playing) renderPractice();
 }
 function mobLatRender(){
@@ -12201,11 +12331,11 @@ function mobLatRender(){
   if(!curIsTrial()) ss.value=curId;
 }
 /* ---- Partitur ---- */
-function mobScGo(ph,from,noPush){
+function mobScGo(ph,from){
   if(ph==='form'){ mob.formFrom=from||'home'; setInfoOpen(true); }
   else setInfoOpen(false);
   mob.ph=ph; mobScRender(); window.scrollTo(0,0);
-  if(ph!=='home' && !noPush) mobSubPush();
+  navSync();
   if(ph==='edit' && app.tab==='score') renderScoreView();
 }
 /* Editor Partitur di HP: menu bawah disembunyikan supaya tuts piano & tombol nilai not tidak tertutup */
@@ -12281,8 +12411,7 @@ function bindMobile(){
   /* Menu bawah "Partitur" saat sudah di Partitur = kembali ke halaman awal Partitur */
   $('.tabs button[data-tab="score"]').addEventListener('click',function(){
     if(!mob.on || app.tab!=='score' || mob.ph==='home') return;
-    if(history.state && history.state.sub){ mob.toHome=true; try{ history.back(); return; }catch(e){ mob.toHome=false; } }
-    mobScGo('home',null,true);
+    mobScGo('home');
   });
   window.addEventListener('resize',mobApply);
   if(window.visualViewport) visualViewport.addEventListener('resize',mobMeasure);
@@ -12345,8 +12474,7 @@ bindMobile(); mobApply();
 try{
   /* Pintasan dari ikon (tekan lama ikon FerTune): ?tab=latih / ?tab=score */
   var qTab=(location.search.match(/[?&]tab=(tuner|latih|arcade|score|set)/)||[])[1];
-  if(qTab && qTab!=='tuner'){ history.replaceState(null,'',location.pathname); goTab(qTab); }
-  else if(history.state && history.state.tab && history.state.tab!=='tuner') showTab(history.state.tab);
+  navInit(qTab);
 }catch(e){}
 initAI();
 window.FT_booted=true;
