@@ -2060,6 +2060,13 @@ body.mob #pcfg>*:not(summary){margin-top:10px}
 body.mob #pcfg>:nth-child(2),body.mob #pcfg>:nth-child(3){margin-top:0}
 body.mob #tab-latih[data-lst="4"] #pcfg .tempoCard{display:none}
 body.mob #tab-latih[data-lst="5"] #pcfg>*:not(.tempoCard){display:none}
+/* HP miring: kartu Tempo langkah 5 dibuat berjajar supaya baris "Kalau salah" (Des 2026) tetap muat */
+@media (orientation:landscape) and (max-height:600px){
+  body.mob #tab-latih[data-lst="5"] .tempoCard{flex-direction:row;flex-wrap:wrap;gap:2px 16px;align-items:center;padding-top:6px;padding-bottom:6px}
+  body.mob #tab-latih[data-lst="5"] .tempoCard label:not(.chk){flex-direction:row;align-items:center;gap:8px}
+  body.mob #tab-latih[data-lst="5"] .tempoCard label.chk{padding:2px 0}
+  body.mob #tab-latih[data-lst="5"] .tempoCard label:not(.chk){order:2}   /* Kecepatan & Kalau salah sebaris di bawah centang */
+}
 body.mob #tab-latih[data-lst="5"] #pcfg{padding:4px;border:0;background:none;box-shadow:none}
 body.mob #tab-latih[data-lst="5"] #pcfg .tempoCard{margin-top:0}
 body.mob #tab-latih:not([data-src="random"]) :is(.pclefLbl,#pclefSeg,#pcfg>.grid){display:none}
@@ -2368,7 +2375,7 @@ body.mob #snewOv .instList b{font-size:20px}
     <label>Tangga nada
       <select id="pkey"></select>
     </label>
-    <div class="card tempoCard"><label class="chk"><input type="checkbox" class="tpOn"> 🎵 Tempo: garis berjalan, not harus dibunyikan saat garis lewat</label><label>Kecepatan<select class="tpBpm" aria-label="Kecepatan tempo"></select></label><label class="chk pkOpt"><input type="checkbox" class="pkOn"> 🎹 Tuts petunjuk: tuts piano yang harus ditekan menyala</label><label class="chk tabOpt" hidden><input type="checkbox" class="ptOn"> 🎸 TAB gitar: angka fret (senar &amp; fret) di bawah not</label></div>
+    <div class="card tempoCard"><label class="chk"><input type="checkbox" class="tpOn"> 🎵 Tempo: garis berjalan, not harus dibunyikan saat garis lewat</label><label>Kecepatan<select class="tpBpm" aria-label="Kecepatan tempo"></select></label><label class="chk pkOpt"><input type="checkbox" class="pkOn"> 🎹 Tuts petunjuk: tuts piano yang harus ditekan menyala</label><label class="chk tabOpt" hidden><input type="checkbox" class="ptOn"> 🎸 TAB gitar: angka fret (senar &amp; fret) di bawah not</label><label>Kalau salah<select class="lpMiss" aria-label="Kalau salah"><option value="go">➡️ Tetap lanjut</option><option value="restart">🔁 Wajib ulang (−5 tiap ulang)</option></select></label></div>
     
     <label class="pclefLbl">Kunci</label>
     <div class="clefSeg" id="pclefSeg" role="group" aria-label="Kunci">
@@ -2529,7 +2536,7 @@ body.mob #snewOv .instList b{font-size:20px}
     <div class="agReady">
       <div class="agHero"><div class="agHeroSvg" id="agHero"></div><div class="card asum" id="arcSum"></div><button class="sound agIntroBtn" id="agIntro" type="button">📖 Materi</button></div>
       <div class="agOpts">
-        <div class="card tempoCard"><label class="chk"><input type="checkbox" class="tpOn"> 🎵 Tempo (garis berjalan)</label><label>Kecepatan<select class="tpBpm" aria-label="Kecepatan tempo"></select></label><label class="chk pkOpt"><input type="checkbox" class="pkOn"> 🎹 Tuts petunjuk</label><label class="chk tabOpt" hidden><input type="checkbox" class="ptOn"> 🎸 TAB gitar</label><label>Kalau salah<select class="tpMiss" aria-label="Kalau salah"><option value="go">➡️ Lanjut, nilai berkurang</option><option value="restart">🔁 Ulang dari awal</option></select></label><label class="chk"><input type="checkbox" class="sfxOff"> 🔇 Matikan efek suara</label></div>
+        <div class="card tempoCard"><label class="chk"><input type="checkbox" class="tpOn"> 🎵 Tempo (garis berjalan)</label><label>Kecepatan<select class="tpBpm" aria-label="Kecepatan tempo"></select></label><label class="chk pkOpt"><input type="checkbox" class="pkOn"> 🎹 Tuts petunjuk</label><label class="chk tabOpt" hidden><input type="checkbox" class="ptOn"> 🎸 TAB gitar</label><label>Kalau salah<select class="tpMiss" aria-label="Kalau salah"><option value="go">➡️ Lanjut, nilai berkurang</option><option value="restart">🔁 Ulang dari awal (−5 tiap ulang)</option></select></label><label class="chk"><input type="checkbox" class="sfxOff"> 🔇 Matikan efek suara</label></div>
         <div class="agRow">
           <button class="sound agBack" id="arcBack4" type="button">◀ Kembali</button>
           <button class="sound" id="agLvBtn" type="button">🎯 Ganti level</button>
@@ -5072,6 +5079,7 @@ var pr = { got:{}, grp:{}, playing:false, inst: store.get('yg.inst','piano')==='
            score:null, idx:[], pos:0, marks:{}, tries:0, wrong:0, t0:0, done:false, mute:0, missStreak:0,
            lastAdvanceT:0, fast:false, paused:false,
            missMode: store.get('yg.arcMiss','go')==='restart'?'restart':'go', retry:1,
+           latMiss: store.get('yg.latMiss','go')==='restart'?'restart':'go',
            sfxOff: store.get('yg.arcSfxOff','0')==='1',
            tempoOn: store.get('yg.tempoOn','0')==='1', bpm: clamp(parseInt(store.get('yg.bpm','70'),10)||70,30,160),
            keysOn: store.get('yg.pkeys','1')==='1', tabOn: store.get('yg.ptab','1')==='1', flash:null };
@@ -5648,6 +5656,7 @@ function bindTempoUI(){
   $$('.tpOn').forEach(function(c){ c.addEventListener('change',function(e){ pr.tempoOn=e.target.checked; store.set('yg.tempoOn',pr.tempoOn?'1':'0'); sync(); }); });
   $$('.tpBpm').forEach(function(s){ s.addEventListener('change',function(e){ pr.bpm=clamp(parseInt(e.target.value,10)||70,30,160); store.set('yg.bpm',String(pr.bpm)); sync(); }); });
   $$('.tpMiss').forEach(function(s){ s.value=pr.missMode; s.addEventListener('change',function(e){ pr.missMode=e.target.value==='restart'?'restart':'go'; store.set('yg.arcMiss',pr.missMode); $$('.tpMiss').forEach(function(x){ x.value=pr.missMode; }); }); });
+  $$('.lpMiss').forEach(function(s){ s.value=pr.latMiss; s.addEventListener('change',function(e){ pr.latMiss=e.target.value==='restart'?'restart':'go'; store.set('yg.latMiss',pr.latMiss); $$('.lpMiss').forEach(function(x){ x.value=pr.latMiss; }); }); });
   $$('.sfxOff').forEach(function(c){ c.checked=pr.sfxOff; c.addEventListener('change',function(e){ pr.sfxOff=e.target.checked; store.set('yg.arcSfxOff',pr.sfxOff?'1':'0'); $$('.sfxOff').forEach(function(x){ x.checked=pr.sfxOff; }); }); });
   $$('.ptOn').forEach(function(c){ c.checked=pr.tabOn; c.addEventListener('change',function(e){ pr.tabOn=e.target.checked; store.set('yg.ptab',pr.tabOn?'1':'0'); $$('.ptOn').forEach(function(x){ x.checked=pr.tabOn; }); if(pr.score){ prTab(pr.score); pr.drawn=null; renderPractice(); } }); });
   $$('.pkOn').forEach(function(c){ c.checked=pr.keysOn; c.addEventListener('change',function(e){ pr.keysOn=e.target.checked; store.set('yg.pkeys',pr.keysOn?'1':'0'); $$('.pkOn').forEach(function(x){ x.checked=pr.keysOn; }); renderPkeys(); }); });
@@ -7100,9 +7109,12 @@ function finishRound(){
      Nilai dihitung dari not yang benar. Mode biasa: not salah diulang, jadi percobaan bertambah. */
   var good=pr.tempoOn ? Math.max(0,pr.idx.length-pr.wrong) : pr.idx.length;
   var pct=pr.tempoOn ? Math.round(100*good/Math.max(1,pr.idx.length)) : Math.round(100*pr.idx.length/Math.max(1,pr.tries));
+  var ulang=arcStrict() ? (pr.retry||1)-1 : -1;   /* Latihan & Arcade (diminta Ferdi, 15 Des 2026: di Arcade nilai dulu selalu 100) */
+  if(ulang>=0) pct=Math.max(0,100-LAT_RETRY_PEN*ulang);   /* wajib ulang: langsung benar = 100, tiap pengulangan −5 */
   pr.lastPct=pct;
-  $('#psumT').textContent='Selesai! Ketepatan '+pct+'%';
-  $('#psumD').textContent= pr.tempoOn ? good+' not benar dari '+pr.idx.length+' not, waktu '+secs+' detik.' : pr.idx.length+' not benar dari '+pr.tries+' percobaan, waktu '+secs+' detik.';
+  $('#psumT').textContent= ulang>=0 ? 'Selesai! Nilai '+pct : 'Selesai! Ketepatan '+pct+'%';
+  $('#psumD').textContent= ulang>=0 ? (ulang ? 'Benar semua setelah '+ulang+'x mengulang (100 − '+LAT_RETRY_PEN+' × '+ulang+'), waktu '+secs+' detik.' : 'Langsung benar tanpa mengulang, waktu '+secs+' detik.')
+    : pr.tempoOn ? good+' not benar dari '+pr.idx.length+' not, waktu '+secs+' detik.' : pr.idx.length+' not benar dari '+pr.tries+' percobaan, waktu '+secs+' detik.';
   $('#psum').hidden=false;
   var played=pr.arcLetter*9+pr.arcSub-1;
   var perf={perfect:false,newBonus:false};
@@ -7188,7 +7200,11 @@ function startPractice(){
    atau not panjang MIDI dilepas terlalu cepat) -> bunyi nada jatuh tajam + layar gempa + getar, lalu soal YANG SAMA diulang
    dari not pertama (newRound(true); Tempo: "Siap? 4 3 2 1" lagi). Jadi soal hanya selesai kalau dimainkan tanpa salah (100).
    Mode "➡️ Lanjut, nilai berkurang" (bawaan) = perilaku lama. Pilihan di kartu Tempo Arcade (.tpMiss, yg.arcMiss). ===== */
-function arcStrict(){ return pr.src==='arcade' && pr.missMode==='restart'; }
+/* Latihan (bukan Arcade) punya pilihan sendiri (.lpMiss, yg.latMiss, diminta Ferdi Des 2026): "Wajib ulang dari awal" memakai
+   mesin yang sama, tetapi nilainya = 100 − 5 × jumlah pengulangan (latStrict, LAT_RETRY_PEN). */
+var LAT_RETRY_PEN=5;
+function latStrict(){ return pr.src!=='arcade' && pr.latMiss==='restart'; }
+function arcStrict(){ return pr.src==='arcade' ? pr.missMode==='restart' : pr.latMiss==='restart'; }
 function failSound(){
   if(sfxMuted()) return;
   try{
@@ -7213,7 +7229,7 @@ function arcFail(){
   setTimeout(whenPlaying(function(){
     if(!pr.playing || !pr.failing) return;
     pr.failing=false; newRound(true);
-    pr.lastMsg={t:'Percobaan ke-'+pr.retry+' — mulai dari awal',c:''}; renderPractice();
+    pr.lastMsg={t:'Percobaan ke-'+pr.retry+' — mulai dari awal'+(arcStrict()?' (nilai maks '+Math.max(0,100-LAT_RETRY_PEN*(pr.retry-1))+')':''),c:''}; renderPractice();
   }),1500);
 }
 /* ===== Percikan api saat not dimainkan benar (diminta Ferdi, Nov 2026): not menyala kuning keemasan + sinar,
