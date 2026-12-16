@@ -2715,6 +2715,10 @@ body.mob #snewOv .instList b{font-size:20px}
       <button class="chip" type="button" data-bl="rs" style="flex:1" title="Tanda ulang awal (‖:) di AWAL birama terpilih">‖: Awal ulang</button>
       <button class="chip" type="button" data-bl="re" style="flex:1" title="Tanda ulang akhir (:‖) di AKHIR birama terpilih: kembali ke ‖: (atau ke awal lagu)">:‖ Akhir ulang</button>
     </div>
+    <div class="chips" id="svolta" role="group" aria-label="Kamar 1 dan kamar 2 (volta)" style="margin-top:6px">
+      <button class="chip" type="button" data-bl="v1" style="flex:1" title="Kamar 1 (volta 1.): dimainkan di putaran pertama, dilewati saat diulang">⌐1. Kamar 1</button>
+      <button class="chip" type="button" data-bl="v2" style="flex:1" title="Kamar 2 (volta 2.): dimainkan di putaran kedua, sesudah melompati kamar 1">⌐2. Kamar 2</button>
+    </div>
     <div class="chips" id="stsc" role="group" aria-label="Ganti birama mulai birama terpilih" style="margin-top:6px">
       <span class="lbl" style="align-self:center;margin-right:4px">Ganti birama:</span>
       <button class="chip" type="button" data-ts="2/4">2/4</button>
@@ -4640,6 +4644,9 @@ function drawScore(host,score,mode,stateFn,cursorAfter,editor){
   /* nama bagian lagu (Intro, Verse, Reff, ...) digambar di atas sistem; garis birama ganda/akhir per birama */
   var hasSec = parts.some(function(P){ return P.notes.some(function(n){ return !!n.sec; }); }), secs=[];
   function barRS(mIdx){ return parts.some(function(P){ var m=P.ms[mIdx]; return m && m.length && P.notes[m[0]].rs; }); }
+  /* kamar / volta (1. 2.): n.vt di not pertama birama, bagian mana pun */
+  var hasVt = parts.some(function(P){ return P.notes.some(function(n){ return !!n.vt; }); });
+  function barVT(mIdx){ var v=0; parts.forEach(function(P){ var m=P.ms[mIdx]; if(!v && m && m.length && P.notes[m[0]].vt) v=P.notes[m[0]].vt; }); return v; }
   function barRE(mIdx){ return barMark(mIdx)==='re'; }
   function barMark(mIdx){ var t=''; parts.forEach(function(P){ (P.ms[mIdx]||[]).forEach(function(i){ var b=P.notes[i].bl; if(b==='end' || (b && !t)) t=b; }); }); return t; }
   var maxMs = Math.max.apply(null,parts.map(function(P){ return P.ms.length; }));
@@ -4672,6 +4679,7 @@ function drawScore(host,score,mode,stateFn,cursorAfter,editor){
     P.hasCh = notes.some(function(n){ return !n.e && !!n.ch; });
     if(P.hasCh) P.topM += 24;
     if(p===0 && hasSec) P.topM += 26;
+    if(p===0 && hasVt) P.topM += 24;
     P.pos={};
   });
   var nM = Math.max.apply(null,parts.map(function(P){ return P.ms.length; }));
@@ -4919,7 +4927,7 @@ function drawScore(host,score,mode,stateFn,cursorAfter,editor){
           /* angka fret TAB di dalam grup not yang sama */
           if(P.tab && P.tab[ni]) ns=ns.slice(0,-4)+tabSvg(P.tab[ni],noteCX,y0+staffH+P.tabY,tieFrom(notes,ni))+'</g>';
           /* cord di atas not (di dalam grup not: bisa diketuk) */
-          if(n.ch && !n.e) ns=ns.slice(0,-4)+'<text class="chd" x="'+(noteCX-7)+'" y="'+(y0-P.topM+((p===0&&hasSec)?26:0)+18)+'" font-size="16" font-weight="800">'+String(n.ch).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; })+'</text></g>';
+          if(n.ch && !n.e) ns=ns.slice(0,-4)+'<text class="chd" x="'+(noteCX-7)+'" y="'+(y0-P.topM+((p===0&&hasSec)?26:0)+((p===0&&hasVt)?24:0)+18)+'" font-size="16" font-weight="800">'+String(n.ch).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; })+'</text></g>';
           out+=ns;
           tx[j]=noteCX;
           if(grp[j]) grp[j].xs[j]=noteCX+(grp[j].up?5.4:-5.4);
@@ -4971,6 +4979,14 @@ function drawScore(host,score,mode,stateFn,cursorAfter,editor){
           if(lastM && lastFull && !bmk){
             out+='<line class="bar" x1="'+(bx+4)+'" x2="'+(bx+4)+'" y1="'+by1+'" y2="'+by2+'" style="stroke-width:3.2"/>';
           }
+        }
+        /* kamar 1 / kamar 2 (volta): kurung di atas sistem; birama berurutan dengan kamar sama = satu kurung */
+        var vtN = p===0 ? barVT(M.mIdx) : 0;
+        if(vtN){
+          var vy=yTop+(hasSec?32:6), pvt=(mi>0 ? barVT(M.mIdx-1) : 0), nvt=(mi<sys.ms.length-1 ? barVT(M.mIdx+1) : 0);
+          var vx1=x+(pvt===vtN ? 0 : 3), vx2=x+wk-(nvt===vtN ? 0 : 5);
+          out+='<path class="volta" d="'+(pvt===vtN ? 'M'+vx1+' '+vy : 'M'+vx1+' '+(vy+18)+' V'+vy)+' H'+vx2+((vtN===1 && nvt!==vtN) ? ' V'+(vy+18) : '')+'" fill="none" stroke="currentColor" stroke-width="1.6"/>';
+          if(pvt!==vtN) out+='<text class="vtxt" x="'+(vx1+5)+'" y="'+(vy+15)+'" font-size="14" font-weight="800">'+vtN+'.</text>';
         }
         /* tanda ganti birama di awal birama (not balok: angka di paranada; not angka: "2/4" di atas baris) */
         var tsN=barTsc(M.mIdx);
@@ -5360,7 +5376,7 @@ function spellIn(m,key){
 }
 function curScoreCopy(){
   var s=curScore();
-  function cp(N){ return N.map(function(n){ var o={m:n.m,d:n.d,a:n.a||''}; if(n.x) o.x=n.x.map(function(p){ return {m:p.m,a:p.a}; }); if(n.tie) o.tie=true; if(n.e) o.e=true; if(n.bl) o.bl=n.bl; if(n.rs) o.rs=true; if(n.sec) o.sec=n.sec; if(n.ly) o.ly=n.ly; if(n.str) o.str=n.str.slice(); if(n.ch) o.ch=n.ch; if(n.tp) o.tp=3; if(n.tsc) o.tsc=n.tsc.slice(); return o; }); }
+  function cp(N){ return N.map(function(n){ var o={m:n.m,d:n.d,a:n.a||''}; if(n.x) o.x=n.x.map(function(p){ return {m:p.m,a:p.a}; }); if(n.tie) o.tie=true; if(n.e) o.e=true; if(n.bl) o.bl=n.bl; if(n.rs) o.rs=true; if(n.vt) o.vt=n.vt; if(n.sec) o.sec=n.sec; if(n.ly) o.ly=n.ly; if(n.str) o.str=n.str.slice(); if(n.ch) o.ch=n.ch; if(n.tp) o.tp=3; if(n.tsc) o.tsc=n.tsc.slice(); return o; }); }
   var o={title:s.title,ts:s.ts.slice(),clef:s.clef,key:s.key||0,notes:cp(s.notes),voice:scoreVoice(s,0)};
   if(s.grand) o.voice2=scoreVoice(s,1);
   /* gitar: tablatur ikut tampil di Latihan */
@@ -7616,6 +7632,7 @@ function cleanNotes(a){
     if(n.ly!==undefined && typeof n.ly!=='string') delete n.ly;
     if(n.ch!==undefined && typeof n.ch!=='string') delete n.ch;
     if(n.tp!==undefined && n.tp!==3) delete n.tp;
+    if(n.vt!==undefined && n.vt!==1 && n.vt!==2) delete n.vt;
     if(n.tsc!==undefined && !(Array.isArray(n.tsc) && n.tsc.length===2 && [2,3,4,5,6,7,9,12].indexOf(n.tsc[0])>=0 && (n.tsc[1]===4 || n.tsc[1]===8))) delete n.tsc;
     if(n.sec!==undefined && typeof n.sec!=='string') delete n.sec;
     if(n.x!==undefined && !(Array.isArray(n.x) && n.x.every(function(q){ return q && typeof q==='object' && typeof q.m==='number'; }))) delete n.x;
@@ -9258,7 +9275,8 @@ function syncDynUI(){
   var blT=''; if(n){ var rr=measureRange(s.notes,sel,s.ts[0]*4/s.ts[1]); for(var q=rr[0];q<=rr[1];q++) if(s.notes[q].bl) blT=s.notes[q].bl; }
   var rsT=false, tsT=''; if(n){ var r3=measureRange(s.notes,sel,s.ts[0]*4/s.ts[1]); rsT=!!s.notes[r3[0]].rs; if(s.notes[r3[0]].tsc) tsT=s.notes[r3[0]].tsc.join('/'); }
   $$('#stsc button').forEach(function(b){ var d=b.getAttribute('data-ts'); b.setAttribute('aria-pressed', (d && d===tsT) ? 'true' : 'false'); });
-  $$('#sbarl button, #sbarr button').forEach(function(b){ var d=b.getAttribute('data-bl'); b.setAttribute('aria-pressed', (d==='rs' ? rsT : (blT && d===blT)) ? 'true' : 'false'); });
+  var vtT=0; if(n){ var r4=measureRange(s.notes,sel,s.ts[0]*4/s.ts[1]); vtT=s.notes[r4[0]].vt||0; }
+  $$('#sbarl button, #sbarr button, #svolta button').forEach(function(b){ var d=b.getAttribute('data-bl'); b.setAttribute('aria-pressed', (d==='rs' ? rsT : d==='v1' ? vtT===1 : d==='v2' ? vtT===2 : (blT && d===blT)) ? 'true' : 'false'); });
   var known=false;
   $$('#ssec button').forEach(function(b){ var d=b.getAttribute('data-sec'), on=!!n && !!n.sec && (d===n.sec); if(on) known=true; if(d==='*') return; b.setAttribute('aria-pressed',on?'true':'false'); });
   var cu=$('#sseccustom'); if(cu){ var cust=!!n && !!n.sec && !known; cu.setAttribute('aria-pressed',cust?'true':'false'); cu.textContent = cust ? '✏️ '+n.sec : '✏️ Lainnya…'; }
@@ -9430,12 +9448,13 @@ function delNote(){
   saveScores(); renderScoreView();
 }
 /* Garis birama ganda/akhir (n.bl di not terakhir birama) & nama bagian lagu (n.sec) ikut pindah kalau not/rehatnya dihapus */
-function keepMarks(from,to){ if(from.tp) to.tp=3; if(from.tsc) to.tsc=from.tsc.slice(); if(from.rs) to.rs=true; if(from.bl) to.bl=from.bl; if(from.sec) to.sec=from.sec; if(from.ch) to.ch=from.ch; return to; }
+function keepMarks(from,to){ if(from.tp) to.tp=3; if(from.tsc) to.tsc=from.tsc.slice(); if(from.rs) to.rs=true; if(from.vt) to.vt=from.vt; if(from.bl) to.bl=from.bl; if(from.sec) to.sec=from.sec; if(from.ch) to.ch=from.ch; return to; }
 function passMarks(N,at){
   var it=N[at]; if(!it) return;
   if(it.bl && at>0 && !N[at-1].bl) N[at-1].bl=it.bl;
   if(it.sec && N[at+1] && !N[at+1].sec) N[at+1].sec=it.sec;
   if(it.rs && N[at+1]) N[at+1].rs=true;
+  if(it.vt && N[at+1] && !N[at+1].vt) N[at+1].vt=it.vt;
   if(it.ch && N[at+1] && !N[at+1].ch) N[at+1].ch=it.ch;
   if(it.tsc && N[at+1] && !N[at+1].tsc) N[at+1].tsc=it.tsc;
 }
@@ -9452,6 +9471,12 @@ function setBarLine(t){
   var s=edScore(), N=s.notes;
   if(!(editing && sel>=0 && N[sel])){ showScoreAlert('Ketuk satu not di birama yang mau diberi garis, lalu pilih garisnya.'); return; }
   var bb=s.ts[0]*4/s.ts[1], r=measureRange(N,sel,bb), had=null, k;
+  if(t==='v1' || t==='v2'){
+    var v=t==='v1'?1:2, onV=N[r[0]].vt!==v; for(k=r[0];k<=r[1];k++) delete N[k].vt; if(onV) N[r[0]].vt=v;
+    saveScores(); renderScoreView();
+    if(onV) showScoreAlert(v===1 ? 'Kamar 1 dipasang di birama ini. Pasang juga :‖ Akhir ulang di birama terakhir kamar 1: saat diulang, kamar 1 dilewati. Ketuk lagi untuk melepas.' : 'Kamar 2 dipasang di birama ini: dimainkan di putaran kedua, sesudah kamar 1 dilewati. Ketuk lagi untuk melepas.',true);
+    return;
+  }
   if(t==='rs'){
     var on=!N[r[0]].rs; for(k=r[0];k<=r[1];k++) delete N[k].rs; if(on) N[r[0]].rs=true;
     saveScores(); renderScoreView();
@@ -9605,7 +9630,7 @@ function ordBars(N,bb){
   return bars;
 }
 function ordRestBar(bb){ return splitDur(bb).map(function(d){ return {m:null,d:d,a:''}; }); }
-function ordEmpty(bar){ return bar.every(function(n){ return n.m===null && !n.sec && !n.bl && !n.rs && !n.ch && !n.dyn; }); }
+function ordEmpty(bar){ return bar.every(function(n){ return n.m===null && !n.sec && !n.bl && !n.rs && !n.vt && !n.ch && !n.dyn; }); }
 function ordUntie(bar){ if(bar && bar.length) delete bar[bar.length-1].tie; }
 function ordStart(){
   if(!guardEdit()) return;
@@ -9727,27 +9752,35 @@ function bindOrder(){
 /* Urutan putar dengan tanda ulang (‖: = n.rs di not pertama birama, :‖ = n.bl 're' di birama): sampai :‖ kembali ke ‖:
    terdekat sebelumnya (atau awal lagu), tiap :‖ sekali saja. Hasil: potongan {a,b,off} dalam ketukan. Tanpa tanda = satu potongan. */
 function playSegs(s,parts,bb,startB){
-  var total=0, rs={}, re={};
+  var total=0, rs={}, re={}, vt={};
   parts.forEach(function(N){
     var acc=0;
     N.forEach(function(n){
       var bar=Math.floor((acc+1e-6)/bb);
       if(n.rs && Math.abs(acc-bar*bb)<1e-6) rs[bar]=1;
+      if(n.vt && Math.abs(acc-bar*bb)<1e-6 && !vt[bar]) vt[bar]=n.vt;
       if(n.bl==='re') re[Math.floor((acc+n.d-1e-6)/bb)]=1;
       acc+=n.d;
     });
     total=Math.max(total,acc);
   });
-  var nB=Math.ceil(total/bb-1e-6), segs=[], done={}, a=0, i=0, guard=0, off=0;
+  /* kamar 1 (vt 1) yang berakhir di :‖ dilewati di putaran kedua, lalu lanjut ke kamar 2 */
+  var nB=Math.ceil(total/bb-1e-6), segs=[], done={}, a=0, i=0, guard=0, off=0, skip=null;
   while(i<nB && guard++<10000){
+    if(skip && i===skip.f){
+      if(i*bb>a+1e-6) segs.push({a:a,b:i*bb});
+      a=(skip.t+1)*bb; i=skip.t+1; skip=null; continue;
+    }
     if(re[i] && !done[i]){
       done[i]=1; segs.push({a:a,b:(i+1)*bb});
       var j=i; while(j>0 && !rs[j]) j--;
+      if(vt[i]===1){ var f=i; while(f-1>j && vt[f-1]===1 && !re[f-1]) f--; skip={f:f,t:i}; }
       a=j*bb; i=j; continue;
     }
     i++;
   }
   segs.push({a:a,b:Math.max(total,a)});
+  segs=segs.filter(function(g,q){ return g.b>g.a+1e-6 || q===segs.length-1; });
   /* mulai dari not yang disorot: potongan pertama yang memuat titik itu */
   var k=0; while(k<segs.length && !(startB>=segs[k].a-1e-6 && startB<segs[k].b-1e-6)) k++;
   if(k>=segs.length) k=segs.length-1;
@@ -10000,7 +10033,7 @@ function bindScore(){
   $('#stitle').addEventListener('change',function(){ renderScoreView(); });
   /* Dinamika untuk not yang sedang dipilih: ketuk lagi untuk menghapus */
   $$('#sdyn button').forEach(function(b){ b.addEventListener('click',function(){ setDyn(b.getAttribute('data-dyn'),b.getAttribute('data-hp')); }); });
-  $$('#sbarl button, #sbarr button').forEach(function(b){ b.addEventListener('click',function(){ setBarLine(b.getAttribute('data-bl')); }); });
+  $$('#sbarl button, #sbarr button, #svolta button').forEach(function(b){ b.addEventListener('click',function(){ setBarLine(b.getAttribute('data-bl')); }); });
   $$('#stsc button').forEach(function(b){ b.addEventListener('click',function(){ setMeter(b.getAttribute('data-ts')); }); });
   $$('#ssec button').forEach(function(b){ b.addEventListener('click',function(){ setSection(b.getAttribute('data-sec')); }); });
   $('#svoice').addEventListener('change',function(e){ setScoreVoice(0,e.target.value); });
