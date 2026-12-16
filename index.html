@@ -431,6 +431,15 @@ body.lg-on .muteBtn{visibility:hidden}
 #smidiW{--c:var(--pLilac);--cd:var(--dLilac);font-size:15px}
 #smidiW[aria-pressed="true"]{--c:var(--pMint);--cd:var(--dMint)}
 .srecSet{display:flex;align-items:center;gap:10px;margin-top:8px}
+.sloop{margin-top:10px;padding-top:8px;border-top:1px dashed var(--pLilac)}
+.sloop #sloopStat{margin:8px 0 0;font-weight:700;color:var(--ink)}
+#sprogSet:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 8px}
+#sprogSet .srecSet{flex-direction:column;align-items:stretch;gap:4px}
+#sprogSet .srecSet .lbl{min-width:0;text-align:center}
+#sprogSet .stepper{min-width:0;gap:4px;padding:6px 6px}
+#sprogSet .stepper output{min-width:0;flex:1}
+#sprogSet .stepper .ctl{flex:none}
+.sloop #sloopStat.run{color:var(--brassDeep)}
 /* Halaman "Partitur Saya": daftar partitur (buka / latih / hapus) */
 .snewRow{gap:10px;align-items:stretch}
 .snewRow #slibGo{flex:1;--c:var(--pSky);--cd:var(--dSky)}
@@ -2830,6 +2839,17 @@ body.mob #snewOv .instList b{font-size:20px}
       <button class="sound" id="srec" type="button">⏺ Rekam</button>
     </div>
     <div class="chips" style="margin-top:10px"><button class="chip" type="button" id="splay0" style="flex:1">⏮ Putar dari awal</button><button class="chip" type="button" id="smet" style="flex:1" aria-pressed="true">🥁 Metronom: ON</button></div>
+    <!-- Ulang bagian sulit + tempo naik bertahap (diminta Ferdi, 16 Des 2026; seperti Speed Settings > Progressive Speed di Guitar Pro) -->
+    <div class="sloop" id="sloopCard">
+      <div class="chips"><button class="chip" type="button" id="sloop" aria-pressed="false" style="flex:1">🔁 Ulang bagian: OFF</button><button class="chip" type="button" id="sprog" aria-pressed="false" style="flex:1" hidden>📈 Tempo naik: OFF</button></div>
+      <div id="sprogSet" hidden>
+        <div class="srecSet"><span class="lbl">Mulai dari</span><div class="stepper"><button class="ctl" type="button" data-lp="from" data-dv="-5" aria-label="Kurangi">−</button><output id="slpFrom" style="flex:1">70%</output><button class="ctl" type="button" data-lp="from" data-dv="5" aria-label="Tambah">+</button></div></div>
+        <div class="srecSet"><span class="lbl">Sampai</span><div class="stepper"><button class="ctl" type="button" data-lp="to" data-dv="-5" aria-label="Kurangi">−</button><output id="slpTo" style="flex:1">100%</output><button class="ctl" type="button" data-lp="to" data-dv="5" aria-label="Tambah">+</button></div></div>
+        <div class="srecSet"><span class="lbl">Naik tiap langkah</span><div class="stepper"><button class="ctl" type="button" data-lp="step" data-dv="-1" aria-label="Kurangi">−</button><output id="slpStep" style="flex:1">+10%</output><button class="ctl" type="button" data-lp="step" data-dv="1" aria-label="Tambah">+</button></div></div>
+        <div class="srecSet"><span class="lbl">Naik setiap … ulang</span><div class="stepper"><button class="ctl" type="button" data-lp="rep" data-dv="-1" aria-label="Kurangi">−</button><output id="slpRep" style="flex:1">1x</output><button class="ctl" type="button" data-lp="rep" data-dv="1" aria-label="Tambah">+</button></div></div>
+      </div>
+      <p class="hint" id="sloopStat" hidden></p>
+    </div>
     <div class="srecSet vxRow"><span class="lbl" id="svoiceLbl">🎵 Suara</span><select id="svoice" aria-label="Suara instrumen partitur ini"></select><small class="vxSt" data-vxst=""></small></div>
     <div class="srecSet vxRow" id="svoice2Row" hidden><span class="lbl" id="svoice2Lbl">🎵 Suara tangan kiri</span><select id="svoice2" aria-label="Suara bagian kedua"></select></div>
     <div class="chips" id="ssolo" role="group" aria-label="Bagian yang diputar dan dilatih" style="margin-top:8px" hidden><button class="chip" type="button" data-solo="" aria-pressed="true" style="flex:1">Semua</button><button class="chip" type="button" data-solo="rh" aria-pressed="false" style="flex:1">Gitar 1</button><button class="chip" type="button" data-solo="lh" aria-pressed="false" style="flex:1">Gitar 2</button></div>
@@ -3018,6 +3038,7 @@ body.mob #snewOv .instList b{font-size:20px}
         <li><b>Maju otomatis NYALA</b> = <b>mengisi / menyisipkan</b>: setiap tuts menulis not baru dan kursor maju sendiri. Kalau ada not yang dipilih (ada <b style="color:var(--bad)">garis merah</b> di kanan sorotan), not baru disisipkan <b>di belakang (kanan)</b> not itu, sorotan pindah ke not baru, dan not-not sesudahnya ikut bergeser. Maju otomatis <b>MATI</b> = tanpa garis merah: not yang disorot yang <b>diganti</b>. Untuk menambah not (atau rehat 0) di <b>awal lagu</b>, tekan ◀ dari not pertama sampai kursor berada di depan not pertama.</li>
         <li><b>Garis birama ganda / akhir</b>: ketuk satu not di birama yang dimaksud, lalu tekan <b>‖ Garis ganda</b> (pergantian bagian lagu) atau <b>┃▌ Garis akhir</b> (ending / lagu selesai). Garis dipasang di ujung birama itu; ketuk lagi untuk melepas.</li>
         <li><b>Tanda ulang</b>: ketuk not di birama awal bagian yang diulang → <b>‖: Awal ulang</b>, lalu not di birama terakhirnya → <b>:‖ Akhir ulang</b>. ▶ Putar ikut mengulang.</li>
+        <li><b>🔁 Ulang bagian sulit</b> (kartu Putar): nyalakan <b>🔁 Ulang bagian</b>, blok bagian yang sulit (ketuk not awal, <b>Pilih banyak</b> / Shift, ketuk not akhir; di laptop bisa diseret mouse), lalu tekan <b>Putar</b>: bagian itu diputar berulang terus sampai ditekan <b>■ Berhenti</b>. Nyalakan <b>📈 Tempo naik</b> supaya kecepatannya naik pelan-pelan: <b>Mulai dari</b> (mis. 70%), <b>Sampai</b> (100%), <b>Naik tiap langkah</b> (+10%), <b>Naik setiap</b> berapa kali ulang.</li>
         <li><b>🔀 Edit urutan birama</b>: ketuk birama pertama lalu birama terakhir yang mau diblok, pilih <b>📋 Copy</b> atau <b>✂️ Pindah</b>, lalu ketuk <b>garis birama</b> tujuan (garis pink) — bagian itu masuk di antara garis itu. <b>🗑 Hapus</b> membuang birama yang diblok. Piano 2 tangan: kedua tangan ikut. Keliru? Tekan Urungkan.</li>
         <li><b>Bagian lagu</b> (Intro, Verse, Chorus, Reff, Bridge, Interlude, Outro, atau <b>✏️ Lainnya…</b> untuk tulisan sendiri): ketuk not atau 0 tempat bagian itu dimulai, lalu pilih namanya. Tulisannya muncul di atas partitur; ketuk lagi untuk menghapus.</li>
         <li><b>Hapus not</b>: tekan sekali = not jadi <b>0</b> (rehat, not lain tidak bergeser). Tekan lagi pada 0 = 0 itu <b>dibuang</b> dan not di kanannya <b>bergeser ke kiri</b> mengisi tempatnya. Kalau di birama itu ada not di kiri atau kanan 0, muncul pilihan: <b>Hanya di birama ini · Kiri</b> (not di kiri 0 diperpanjang), <b>Hanya di birama ini · Kanan</b> (not di kanan 0 maju ke kiri dan diperpanjang) — birama lain tidak bergeser — atau <b>Geser semua</b>. Bisa juga untuk banyak not sekaligus (blok dulu).</li>
@@ -8613,14 +8634,14 @@ function renderScoreView(){
     if(p ? i===playIdxL : i===playIdx) return 'cur';
     if((p||0)!==eP) return '';
     /* Maju otomatis NYALA: garis merah di kanan not yang disorot = not baru disisipkan di situ */
-    return flashIdx[i] ? 'bad' : ((!playing && editing && i===sel) ? 'sel blink'+((advOn() && EN[i] && !rec.on) ? ' ins' : '') : ((!playing && inRange(i)) ? 'sel' : ''));
+    return flashIdx[i] ? 'bad' : ((!playing && editing && i===sel) ? 'sel blink'+((advOn() && EN[i] && !rec.on) ? ' ins' : '') : (((!playing || lp.run) && inRange(i)) ? 'sel' : ''));
   }, (playing || editing || ord.on) ? null : sel, !playing);
   drawScore.ord=null; scKeepView=false;
   ordSync();
   $('#sempty').hidden = s.notes.length>0 || !!(s.grand && s.lh && s.lh.length);
   syncDynUI(); syncTabUI();
   if(playing) playFollow();
-  $('#splay').textContent = playing ? '■ Berhenti' : ((editing && sel>0) ? '▶ Putar dari sorotan' : '▶ Putar');
+  $('#splay').textContent = playing ? '■ Berhenti' : (lp.on ? '🔁 Putar ulang bagian' : ((editing && sel>0) ? '▶ Putar dari sorotan' : '▶ Putar'));
   $('#splay0').disabled = !hasPitch(s.notes) && !(s.grand && hasPitch(s.lh));
   $('#splay').disabled = !hasPitch(s.notes) && !(s.grand && hasPitch(s.lh)) && !playing;
   $('#sprac').disabled = !s.notes.some(function(n){return n.m!==null;});
@@ -9533,7 +9554,9 @@ function stopPlay(){
   playTimers.forEach(clearTimeout); playTimers=[];
   if(playGain){ try{playGain.disconnect();}catch(e){} playGain=null; }
   playMet=null;
+  var wasLoop=!!(lp && lp.run); if(lp) lp.run=false;
   playing=false; playIdx=-1; playIdxL=-1; renderScoreView();
+  if(wasLoop) loopStat();
 }
 /* Saat Putar: tampilan ikut not yang sedang dibunyikan (diminta Ferdi, Okt 2026: dulu tetap di awal lagu padahal yang diputar
    sudah sampai bawah). Hanya menggulir kalau not itu keluar dari daerah yang terlihat (layar, atau papan partitur studio PC). */
@@ -9548,6 +9571,8 @@ function playFollow(){
 }
 function playScore(fromStart){
   if(fromStart===true && playing) stopPlay();   /* ⏮ Dari awal saat sedang memutar: langsung mulai lagi dari awal */
+  if(playing && lp && lp.run){ stopPlay(); return; }   /* ulang bagian: berhenti, blok bagian sulit tetap terpilih */
+  if(!playing && lp && lp.on){ loopPlay(); return; }
   if(playing){
     /* dihentikan di tengah lagu: sorotan BERHENTI di not yang sedang dibunyikan (bukan kembali ke sorotan awal),
        supaya not yang salah langsung bisa dikoreksi; Putar lagi = mulai dari not itu */
@@ -9576,7 +9601,16 @@ function playScore(fromStart){
   while(startIdx>0 && tieFrom(EN,startIdx)) startIdx--;
   for(k=0;k<startIdx;k++) startB+=EN[k].d;
   playing=true;
-  var bb=s.ts[0]*4/s.ts[1], segs=playSegs(s,parts,bb,startB), end=0, pv=[scoreVoice(s,0),scoreVoice(s,1)];
+  var bb=s.ts[0]*4/s.ts[1], segs=playSegs(s,parts,bb,startB);
+  playMet=c.createGain(); playMet.gain.value=smet?1:0; playMet.connect(playGain);
+  var end=schedPass(s,parts,segs,spb,t,false);
+  playTimers.push(setTimeout(stopPlay,150+end*spb*1000+200));
+  renderScoreView();
+}
+/* Menjadwalkan satu kali putar (potongan segs, dalam ketukan) mulai jam audio t. clip = not yang melewati ujung potongan
+   dipotong (dipakai Ulang bagian, supaya bunyinya tidak menumpuk dengan putaran berikutnya). Hasil: panjang putar (ketuk). */
+function schedPass(s,parts,segs,spb,t,clip){
+  var c=ac(), end=0, pv=[scoreVoice(s,0),scoreVoice(s,1)], bb=s.ts[0]*4/s.ts[1];
   parts.forEach(function(N,p){
     var vol=1, acc=0, info=[];   /* dinamika terakhir sebelum titik mulai tetap berlaku (tiap tangan punya dinamikanya sendiri) */
     N.forEach(function(n,i){ if(n.dyn) vol=DYN_VOL[n.dyn]||vol; info.push({b:acc,vol:vol}); acc+=n.d; });
@@ -9586,21 +9620,114 @@ function playScore(fromStart){
         var b=info[i].b;
         if(b<sg.a-1e-6 || b>=sg.b-1e-6) return;
         var at=(sg.off+b-sg.a)*spb;
-        if(n.m!==null && !tieFrom(N,i) && !(soloPart && s.grand && soloPart!==(p?'lh':'rh'))) pitchList(n).forEach(function(pp){ notePlay(pp.m,t+at,tieLen(N,i)*spb,playGain,info[i].vol,pv[p]); });
-        playTimers.push(setTimeout(function(){ if(p) playIdxL=i; else playIdx=i; renderScoreView(); },150+at*1000));
+        var len=tieLen(N,i); if(clip) len=Math.min(len,sg.b-b);
+        if(n.m!==null && !tieFrom(N,i) && !(soloPart && s.grand && soloPart!==(p?'lh':'rh'))) pitchList(n).forEach(function(pp){ notePlay(pp.m,t+at,len*spb,playGain,info[i].vol,pv[p]); });
+        playTimers.push(setTimeout(function(){ if(p) playIdxL=i; else playIdx=i; renderScoreView(); },Math.max(0,(t+at-c.currentTime)*1000)));
         end=Math.max(end,sg.off+Math.min(b+n.d,sg.b)-sg.a);
       });
     });
   });
   /* metronom saat Putar (saklar #smet; bisa dinyalakan/dimatikan sambil memutar): klik tiap ketuk, ketuk pertama birama lebih tinggi */
   var bl = s.ts[1]>=8 ? 0.5 : 1, mStarts = hasTsc(parts[0]) ? barStarts(parts[0],bb) : null, mL=barStarts.L;
-  playMet=c.createGain(); playMet.gain.value=smet?1:0; playMet.connect(playGain);
+  var mEnd = clip ? segs[segs.length-1].off+segs[segs.length-1].b-segs[segs.length-1].a : end;
   segs.forEach(function(sg){
     var b0=Math.ceil(sg.a/bl-1e-6)*bl;
-    for(var bt=b0; bt<sg.b-1e-6 && sg.off+bt-sg.a<end-1e-6; bt+=bl) metClick(t+(sg.off+bt-sg.a)*spb, mStarts ? Math.abs(barAt(mStarts,mL,bt).a-bt)<1e-6 : Math.abs(bt/bb-Math.round(bt/bb))<1e-6, playMet);
+    for(var bt=b0; bt<sg.b-1e-6 && sg.off+bt-sg.a<mEnd-1e-6; bt+=bl) metClick(t+(sg.off+bt-sg.a)*spb, mStarts ? Math.abs(barAt(mStarts,mL,bt).a-bt)<1e-6 : Math.abs(bt/bb-Math.round(bt/bb))<1e-6, playMet);
   });
-  playTimers.push(setTimeout(stopPlay,150+end*spb*1000+200));
+  return end;
+}
+/* ===== Ulang bagian sulit + tempo naik bertahap (diminta Ferdi, 16 Des 2026; seperti Progressive Speed Guitar Pro) =====
+   🔁 Ulang bagian NYALA: ▶ Putar mengulang terus bagian yang diblok (Pilih banyak / seret / Shift+klik). Hanya satu not
+   disorot = birama not itu; tidak ada sorotan = seluruh lagu. Tanda ulang/kamar tidak dipakai (bagian diputar apa adanya).
+   📈 Tempo naik: mulai `from`%, tiap `rep` kali ulang naik `step`%, sampai `to`% (lalu tetap di situ). Mati = pakai Kecepatan putar.
+   Disimpan yg.sloop. lp.run = sedang mengulang; ■ Berhenti = berhenti, blok tetap terpilih. */
+var lp=(function(){
+  var d={on:false,prog:false,from:70,to:100,step:10,rep:1};
+  try{ var o=JSON.parse(store.get('yg.sloop','null')); if(o) Object.keys(d).forEach(function(k){ if(typeof o[k]===typeof d[k]) d[k]=o[k]; }); }catch(e){}
+  d.from=clamp(d.from,25,200); d.to=clamp(d.to,25,200); d.step=clamp(d.step,1,50); d.rep=clamp(d.rep,1,20);
+  d.run=false; d.pass=0; d.pct=100; d.a=0; d.b=0; d.bars='';
+  return d;
+})();
+function loopSave(){ store.set('yg.sloop',JSON.stringify({on:lp.on,prog:lp.prog,from:lp.from,to:lp.to,step:lp.step,rep:lp.rep})); }
+/* bagian yang diulang, dalam ketukan [a,b) dari tangan/bagian yang sedang ditulis */
+function loopRange(s){
+  var EN=edScore().notes, bb=s.ts[0]*4/s.ts[1], r=rangeOf(), lo, hi, k, a=0, b=0;
+  var tot=0; (s.grand ? [s.notes,s.lh||[]] : [s.notes]).forEach(function(N){ var x=0; N.forEach(function(n){ x+=n.d; }); tot=Math.max(tot,x); });
+  if(!r || !EN.length) return {a:0,b:tot,all:true};
+  lo=r[0]; hi=Math.min(r[1],EN.length-1);
+  if(lo===hi){ var m=measureRange(EN,lo,bb); lo=m[0]; hi=m[1]; }
+  while(lo>0 && tieFrom(EN,lo)) lo--;
+  while(hi+1<EN.length && tieFrom(EN,hi+1)) hi++;
+  for(k=0;k<lo;k++) a+=EN[k].d;
+  b=a; for(k=lo;k<=hi;k++) b+=EN[k].d;
+  if(lo===hi || r[0]===r[1]){ var be=Math.ceil(b/bb-1e-6)*bb; if(!hasTsc(EN) && be>b && be<=tot+1e-6) b=be; }   /* satu birama penuh */
+  return {a:a,b:b,all:false};
+}
+function loopPct(){
+  if(!lp.prog) return spd;
+  var up=Math.floor(lp.pass/lp.rep)*lp.step, dir=lp.to>=lp.from ? 1 : -1;
+  return dir>0 ? Math.min(lp.from+up,lp.to) : Math.max(lp.from-up,lp.to);
+}
+function loopPlay(){
+  var s=curScore(), parts = s.grand ? [s.notes,s.lh||[]] : [s.notes];
+  if(!parts.some(function(N){ return hasPitch(N); })) return;
+  recStop();
+  var R=loopRange(s);
+  if(R.b-R.a<1e-6) return;
+  var c=ac(), bb=s.ts[0]*4/s.ts[1];
+  lp.a=R.a; lp.b=R.b; lp.all=R.all; lp.pass=0; lp.run=true; playing=true;
+  var b1=Math.floor((R.a+1e-6)/bb)+1, b2=Math.ceil(R.b/bb-1e-6);
+  lp.bars = R.all ? 'seluruh lagu' : (b1===b2 ? 'birama '+b1 : 'birama '+b1+'–'+b2);
+  playGain=c.createGain(); playGain.gain.value=1; playGain.connect(c.destination);
+  playMet=c.createGain(); playMet.gain.value=smet?1:0; playMet.connect(playGain);
+  var t=c.currentTime+0.15;
+  function pass(){
+    if(!lp.run) return;
+    lp.pct=loopPct();
+    var spb=60/(clamp(s.bpm||90,30,240)*lp.pct/100), dur=(lp.b-lp.a)*spb;
+    schedPass(s,parts,[{a:lp.a,b:lp.b,off:0}],spb,t,true);
+    loopStat();
+    var next=t+dur; t=next;
+    /* putaran berikutnya dijadwalkan ±0,3 dtk sebelum putaran ini habis (jam audio menyambung tanpa jeda) */
+    playTimers.push(setTimeout(function(){ if(!lp.run) return; lp.pass++; pass(); },Math.max(0,(next-c.currentTime-0.3)*1000)));
+  }
+  pass();
   renderScoreView();
+}
+function loopStat(){
+  var el=$('#sloopStat'); if(!el) return;
+  var s=curScore(), b=clamp(s.bpm||90,30,240), txt;
+  if(!lp.on){ el.hidden=true; return; }
+  if(lp.run){
+    var p=lp.pct, more='';
+    if(lp.prog){
+      var fin = lp.to>=lp.from ? p>=lp.to : p<=lp.to;
+      if(fin) more=' · 🎯 sudah '+lp.to+'%';
+      else { var left=lp.rep-(lp.pass%lp.rep); more=' · naik ke '+Math.round(lp.to>=lp.from ? Math.min(p+lp.step,lp.to) : Math.max(p-lp.step,lp.to))+'% '+(left>1 ? 'setelah '+left+'x lagi' : 'di putaran berikutnya'); }
+    }
+    txt='🔁 Putaran '+(lp.pass+1)+' · '+lp.bars+' · '+p+'% ('+Math.round(b*p/100)+' bpm)'+more;
+  } else if(lp.pass>0){
+    txt='Berhenti di putaran '+(lp.pass+1)+' · '+lp.pct+'% ('+Math.round(b*lp.pct/100)+' bpm). ▶ Putar = mulai lagi'+(lp.prog ? ' dari '+lp.from+'%.' : '.');
+  } else txt='Blok bagian yang sulit (ketuk not awal, nyalakan Pilih banyak / Shift, ketuk not akhir), lalu tekan ▶ Putar. Tanpa blok = birama not yang disorot, atau seluruh lagu.';
+  el.hidden=false; el.textContent=txt; el.classList.toggle('run',lp.run);
+}
+function loopUI(){
+  var b=$('#sloop'); if(!b) return;
+  b.setAttribute('aria-pressed',lp.on?'true':'false'); b.textContent='🔁 Ulang bagian: '+(lp.on?'ON':'OFF');
+  var g=$('#sprog'); g.hidden=!lp.on; g.setAttribute('aria-pressed',lp.prog?'true':'false'); g.textContent='📈 Tempo naik: '+(lp.prog?'ON':'OFF');
+  $('#sprogSet').hidden=!(lp.on && lp.prog);
+  $('#slpFrom').textContent=lp.from+'%'; $('#slpTo').textContent=lp.to+'%';
+  $('#slpStep').textContent='+'+lp.step+'%'; $('#slpRep').textContent=lp.rep+'x';
+  loopStat();
+}
+function bindLoop(){
+  $('#sloop').addEventListener('click',function(){ lp.on=!lp.on; if(playing) stopPlay(); loopSave(); loopUI(); renderScoreView(); });
+  $('#sprog').addEventListener('click',function(){ lp.prog=!lp.prog; if(lp.run){ stopPlay(); } loopSave(); loopUI(); });
+  $$('#sprogSet [data-lp]').forEach(function(x){ x.addEventListener('click',function(){
+    var k=x.getAttribute('data-lp'), dv=parseInt(x.getAttribute('data-dv'),10), lim={from:[25,200],to:[25,200],step:[1,50],rep:[1,20]}[k];
+    lp[k]=clamp(lp[k]+dv,lim[0],lim[1]); loopSave(); loopUI();
+  }); });
+  loopUI();
 }
 /* ===== Edit urutan birama (diminta Ferdi, Nov 2026) =====
    Tombol #sordBtn menyalakan mode (ord.on). Ketuk birama = blok (ketuk birama lain = blok sampai situ; Shift = perpanjang),
@@ -10615,7 +10742,7 @@ function bindRec(){
   $('#sspdUp').addEventListener('click',function(){ setSpd(spd+5); });
   $$('#sspdQuick .chip').forEach(function(x){ x.addEventListener('click',function(){ setSpd(parseInt(x.getAttribute('data-s'),10)); }); });
   $$('#sgrid .chip').forEach(function(x){ x.addEventListener('click',function(){ recQ=parseFloat(x.getAttribute('data-q')); store.set('yg.recQ',String(recQ)); recUI(); }); });
-  syncSpd(); recUI();
+  syncSpd(); recUI(); bindLoop();
 }
 
 /* ---------- file MIDI (.mid): ekspor partitur & impor lagu untuk latihan ---------- */
