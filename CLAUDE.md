@@ -308,6 +308,11 @@ Semua warna didefinisikan sebagai CSS custom properties di `:root` — kalau mau
 - **2 gitar (Gitar 1 + Gitar 2)**: `#sclef` value `duo` (hanya instrumen Gitar/Bebas) → `s.grand=true` + `s.duo=true`, bagian kedua kunci G (bukan F), memakai mesin piano 2 tangan (`hand` rh = Gitar 1, lh = Gitar 2; `partName(s,h)`). `#ssolo` (Semua / Gitar 1 saja / Gitar 2 saja, `soloPart`): Putar hanya membunyikan bagian itu; "Latih lagu ini" dengan satu bagian = partitur satu paranada bagian itu (`curScoreCopy`). TAB tidak digambar di mode duo.
 - `#skey` change juga memanggil `syncInfoSum` (dulu "nada dasar" di ringkasan baru muncul setelah isian lain diubah).
 
+## Ulang bagian sulit + Tempo naik (16 Des 2026, diminta Ferdi; contoh: Speed Settings › Progressive Speed Guitar Pro 8)
+- Di kartu Putar Partitur (`#sloopCard`, tepat di bawah Putar dari awal/Metronom): `#sloop` "🔁 Ulang bagian" (`lp.on`) → ▶ Putar (label "🔁 Putar ulang bagian") memanggil `loopPlay`: bagian yang diblok (`rangeOf`, Pilih banyak/Shift/seret; satu not disorot = biramanya lewat `measureRange`; tanpa sorotan = seluruh lagu; `loopRange` dalam ketukan dari tangan yang sedang ditulis, kedua tangan ikut dibunyikan) diputar terus. Tanda ulang/kamar diabaikan saat loop. Tiap putaran dijadwalkan di jam AudioContext tepat menyambung (timer 0,3 dtk sebelum habis), not yang melewati ujung blok dipotong (`schedPass(...,clip)`). ■ Berhenti = berhenti, blok tetap terpilih & tampak (kelas sel juga selama `lp.run`).
+- `#sprog` "📈 Tempo naik" (`lp.prog`): mulai `from`% (bawaan 70), tiap `rep` kali ulang (1) naik `step`% (10) sampai `to`% (100), lalu tetap. Mati = memakai Kecepatan putar (`spd`). Status `#sloopStat` ("🔁 Putaran 3 · birama 2–3 · 90% (90 bpm) · naik ke 100% …"). Disimpan `yg.sloop`. `playScore` sekarang memakai `schedPass` yang sama (putar biasa tidak berubah). Uji scratch `loop.js` (Playwright, hitung start AudioNode: jarak ketuk 0,6→0,545→0,5→0,46 dtk).
+- Belum: loop di layar Latihan/Arcade (yang menilai not) — baru di Putar Partitur.
+
 ## Gaya kerja & preferensi Ferdi
 
 - Selalu jelaskan perubahan dalam bahasa yang mudah dipahami orang non-teknis (Ferdi bukan programmer, belajar sambil jalan).
