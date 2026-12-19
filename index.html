@@ -5379,7 +5379,7 @@ function custRhythm(n){
   return out;
 }
 function genCustom(){
-  var pool = (pr.custNotes && pr.custNotes.length>=2) ? pr.custNotes.slice() : [60,62,64,65,67,69,71,72];
+  var pool = (pr.custNotes && pr.custNotes.length>=1) ? pr.custNotes.slice() : [60,62,64,65,67,69,71,72];
   var notes=[], i, best=null, bk=-1, own=(pr.custDurs&&pr.custDurs.length?pr.custDurs:[1]), durs;
   /* usahakan semua jenis not yang dipilih benar-benar muncul di soal */
   for(i=0;i<30;i++){ var r=custRhythm(pr.custMeasures||2), k=own.filter(function(d){ return r.indexOf(d)>=0; }).length; if(k>bk){ best=r; bk=k; } if(k===own.length) break; }
@@ -7404,7 +7404,7 @@ function renderPractice(){
   $('#pboard').classList.toggle('preOn', !$('#pprebtns').hidden);
   $('#pvpGo').hidden = pr.inst!=='piano';
   var st=$('#pstatus'), t, c='';
-  if(!pr.idx.length){ t = pr.src==='custom' ? 'Pilih minimal 2 nada dulu di atas.' : 'Partitur ini belum punya not. Tambahkan not di menu Partitur.'; }
+  if(!pr.idx.length){ t = pr.src==='custom' ? 'Pilih minimal 1 nada dulu di atas.' : 'Partitur ini belum punya not. Tambahkan not di menu Partitur.'; }
   /* pesan akhir mengikuti nilai (diminta Ferdi, Okt 2026: nilai di bawah 50 jangan "Bagus sekali") */
   else if(pr.done){ var lp=pr.lastPct==null?100:pr.lastPct; t = lp>=100?'Sempurna!':lp>=80?'Bagus sekali!':lp>=50?'Lumayan, terus berlatih!':'Belum berhasil, ayo coba lagi!'; c = lp>=50?'ok':'bad'; }
   else if(pr.lastMsg){ t=pr.lastMsg.t; c=pr.lastMsg.c; }
@@ -7459,7 +7459,7 @@ function syncPracticeOpts(){
     var n=pr.custNotes.length;
     $$('#custDurs button').forEach(function(b){ b.setAttribute('aria-pressed', pr.custDurs.indexOf(parseFloat(b.getAttribute('data-d')))>=0 ? 'true':'false'); });
     var fx=custFill().add, nm=function(d){ var o=CUST_DURS.filter(function(x){ return x.d===d; })[0]; return o?o.n.toLowerCase():d; };
-    $('#custHint').textContent = n<2 ? 'Pilih minimal 2 nada.' : (n+' nada dipilih'+(fx.length?'. Supaya birama 4 ketuk penuh, ditambah '+fx.map(nm).join(' & ')+'.':'.'));
+    $('#custHint').textContent = n<1 ? 'Pilih minimal 1 nada.' : (n+' nada dipilih'+(n===1?' (bagus untuk belajar ritme)':'')+(fx.length?'. Supaya birama 4 ketuk penuh, ditambah '+fx.map(nm).join(' & ')+'.':'.'));
   }
   $$('.pkOpt').forEach(function(l){ l.hidden=pr.inst==='guitar'; });
   $$('.tabOpt').forEach(function(l){ l.hidden=pr.inst!=='guitar'; });
@@ -7515,7 +7515,7 @@ function buildCustDurs(){
     else pr.custDurs.push(d);
     store.set('yg.custDurs',JSON.stringify(pr.custDurs));
     syncPracticeOpts();
-    if(pr.custNotes.length>=2) newRound();
+    if(pr.custNotes.length>=1) newRound();
   });
 }
 /* Label tombol nada Custom ikut jenis notasi (keluhan Ferdi, Des 2026: di Not angka tombolnya tetap C C♯ D…):
@@ -7559,7 +7559,9 @@ function buildCustGrid(){
     if(i<0){ try{ notePlay(m-instShift(),ac().currentTime,0.6); }catch(er){} }
     store.set('yg.custNotes',JSON.stringify(pr.custNotes));
     syncPracticeOpts();
-    if(pr.custNotes.length>=2) newRound();
+    /* 1 nada saja boleh (diminta Ferdi, Des 2026: untuk belajar ritme cukup satu nada) */
+    if(pr.custNotes.length>=1) newRound();
+    else { pr.score={title:'',ts:[4,4],clef:pr.clef,notes:[]}; pr.idx=[]; pr.pos=0; pr.marks={}; pr.lastMsg=null; renderPractice(); }
   });
 }
 function bindPracticeOpts(){
@@ -12577,7 +12579,7 @@ function bindMobile(){
   /* Latihan */
   $('#mlatQuick').addEventListener('click',function(){ mobLatGo(5); });
   $('#mlatNext').addEventListener('click',function(){
-    if(mob.lst===4 && pr.src==='custom' && pr.custNotes.length<2){ var hh=$('#custHint'); hh.classList.remove('tapPop'); void hh.offsetWidth; hh.classList.add('tapPop'); return; }
+    if(mob.lst===4 && pr.src==='custom' && pr.custNotes.length<1){ var hh=$('#custHint'); hh.classList.remove('tapPop'); void hh.offsetWidth; hh.classList.add('tapPop'); return; }
     mobLatGo(mob.lst+1);
   });
   $('#mlatBack').addEventListener('click',mobBackBtn);
