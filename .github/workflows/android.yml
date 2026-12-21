@@ -78,8 +78,9 @@ jobs:
           FERTUNE_KEY_PASSWORD: ${{ secrets.FERTUNE_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          TASKS="assembleDebug"
-          if [ -n "$FERTUNE_KEYSTORE" ]; then TASKS="$TASKS bundleRelease assembleRelease"; fi
+          # Versi rilis selalu dibuat (memeriksa R8/penyusutan kode); hanya diunggah bila bertanda tangan.
+          TASKS="assembleDebug bundleRelease"
+          if [ -n "$FERTUNE_KEYSTORE" ]; then TASKS="$TASKS assembleRelease"; fi
           ./gradlew $TASKS -PversionCode=${{ steps.ver.outputs.code }} -PversionName=${{ steps.ver.outputs.name }} --stacktrace
 
       - uses: actions/upload-artifact@v4
