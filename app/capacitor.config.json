@@ -1,0 +1,14 @@
+{
+  "appId": "com.gitarsakti.fertune",
+  "appName": "FerTune",
+  "webDir": "www",
+  "server": {
+    "url": "https://fertune.gitarsakti.com/",
+    "errorPath": "offline.html",
+    "allowNavigation": []
+  },
+  "android": {
+    "appendUserAgent": "FerTuneApp/1",
+    "backgroundColor": "#FFF7FB"
+  }
+}

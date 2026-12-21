@@ -1,0 +1,74 @@
+apply plugin: 'com.android.application'
+
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+def junitVersion = rootProject.ext.junitVersion
+def androidxJunitVersion = rootProject.ext.androidxJunitVersion
+def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
+
+android {
+    namespace = "com.gitarsakti.fertune"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.gitarsakti.fertune"
+        minSdkVersion rootProject.ext.minSdkVersion
+        // Nomor versi untuk Play Store: HARUS lebih besar dari versi yang terakhir diunggah (versi TWA dulu = 1, 2, …).
+        // Bisa diisi dari luar: ./gradlew bundleRelease -PversionCode=105 -PversionName=2.0.5 (dipakai GitHub Actions).
+        versionCode((project.findProperty('versionCode') ?: '100') as Integer)
+        versionName((project.findProperty('versionName') ?: '2.0.0') as String)
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    // Kunci tanda tangan (kunci UPLOAD yang sama dengan aplikasi PWABuilder dulu). Tidak pernah disimpan di GitHub:
+    // diisi lewat variabel lingkungan (GitHub Actions mengambilnya dari "Secrets" repo). Lihat playstore/PANDUAN-CAPACITOR.md.
+    signingConfigs {
+        release {
+            def ks = System.getenv('FERTUNE_KEYSTORE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('FERTUNE_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('FERTUNE_KEY_ALIAS')
+                keyPassword System.getenv('FERTUNE_KEY_PASSWORD') ?: System.getenv('FERTUNE_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (System.getenv('FERTUNE_KEYSTORE')) signingConfig signingConfigs.release
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    // Langganan Google Play, Masuk dengan Google (native)
+    implementation "com.android.billingclient:billing:8.0.0"
+    implementation "androidx.credentials:credentials:1.5.0"
+    implementation "androidx.credentials:credentials-play-services-auth:1.5.0"
+    implementation "com.google.android.libraries.identity.googleid:googleid:1.1.1"
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

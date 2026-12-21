@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FerTune</string>
+    <string name="title_activity_main">FerTune</string>
+    <string name="package_name">com.gitarsakti.fertune</string>
+    <string name="custom_url_scheme">com.gitarsakti.fertune</string>
+</resources>

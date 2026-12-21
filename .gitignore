@@ -4,3 +4,6 @@
 signing-key-info.txt
 *.aab
 *.apk
+
+# Aplikasi Android (Capacitor)
+app/node_modules/
