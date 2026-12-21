@@ -38,6 +38,10 @@ android {
         }
     }
     buildTypes {
+        // Versi uji coba: paket berbeda (…fertune.uji) supaya bisa dipasang berdampingan dengan FerTune dari Play Store
+        debug {
+            applicationIdSuffix ".uji"
+        }
         release {
             if (System.getenv('FERTUNE_KEYSTORE')) signingConfig signingConfigs.release
             minifyEnabled true
