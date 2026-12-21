@@ -1,6 +1,6 @@
 // Yuner service worker — supaya bisa jalan offline.
 // Setiap kali kamu mengubah index.html, naikkan angka versi ini (v1 -> v2, dst).
-const CACHE = 'fertune-v257';
+const CACHE = 'fertune-v258';
 const PRECACHE = [
   './',
   './index.html',
@@ -13,6 +13,7 @@ const PRECACHE = [
   './syarat.html',
   './hapus-akun.html',
   './vendor/supabase.js',
+  './native.js',
   './fonts/bricolage-grotesque-latin.woff2'
 ];
 

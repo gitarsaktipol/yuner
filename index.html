@@ -18,6 +18,11 @@
     var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content',t==='dark'?'#15162A':'#EAF6FB');}
 }catch(e){}})();
 </script>
+<script>
+/* Aplikasi Android FerTune (Capacitor, folder app/): user agent berisi "FerTuneApp" → muat native.js, pengganti fitur Chrome
+   yang tidak ada di WebView (MIDI kabel, langganan Google Play, getar, layar miring, unduhan). Browser biasa tidak memuatnya. */
+if(/\bFerTuneApp\//.test(navigator.userAgent)) document.write('<script src="native.js"><\/script>');
+</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FerTune">
@@ -3547,7 +3552,7 @@ function renderPerm(){
 }
 function permEnv(){
   var sa = window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches) || /android-app:/.test(document.referrer);
-  return { app:!!sa, android:/Android/i.test(navigator.userAgent), host:location.host };
+  return { app:!!sa, android:/Android/i.test(navigator.userAgent), host:location.host, cap:!!window.FTNative };
 }
 var permCb=null;
 function permShow(o){
@@ -3561,7 +3566,7 @@ function permPre(kind){
   return new Promise(function(res){
     var midiK=kind==='midi';
     permShow({ ic:midiK?'🎹':'🎤', t:midiK?'Izinkan keyboard MIDI':'Izinkan mikrofon',
-      lead:(midiK?'Supaya FerTune bisa membaca tuts keyboard MIDI-mu':'Supaya FerTune bisa mendengar alat musikmu')+', Chrome akan menanyakan izin. Pada pertanyaan berikutnya pilih <b>Izinkan</b>'+(midiK?'':' (atau <b>Saat aplikasi digunakan</b>)')+'.<br><small>Jangan pilih <b>Blokir</b> / <b>Jangan izinkan</b>, nanti harus dibuka lewat setelan Chrome.</small>',
+      lead:(midiK?'Supaya FerTune bisa membaca tuts keyboard MIDI-mu':'Supaya FerTune bisa mendengar alat musikmu')+', '+(window.FTNative?'HP':'Chrome')+' akan menanyakan izin. Pada pertanyaan berikutnya pilih <b>Izinkan</b>'+(midiK?'':' (atau <b>Saat aplikasi digunakan</b>)')+'.<br><small>Jangan pilih <b>Blokir</b> / <b>Jangan izinkan</b>, nanti harus dibuka lewat setelan Chrome.</small>',
       steps:[], go:'Lanjut', no:'Nanti saja' });
     permCb=res;
   });
@@ -3569,6 +3574,14 @@ function permPre(kind){
 /* sudah terblokir: langkah membuka blokir sesuai perangkat */
 function permGuide(kind){
   var midiK=kind==='midi', e=permEnv(), nm=midiK?'Perangkat MIDI':'Mikrofon', steps;
+  if(e.cap){   /* aplikasi Android (Capacitor): izin mikrofon diatur di setelan aplikasi Android, bukan Chrome */
+    permShow({ ic:'⛔', t:'Izin mikrofon terblokir',
+      lead:'Android sedang memblokir mikrofon untuk FerTune. Buka setelan aplikasi lalu izinkan mikrofon:',
+      steps:['Tekan <b>Buka setelan</b> di bawah.','Pilih <b>Izin</b> → <b>Mikrofon</b>.','Pilih <b>Izinkan hanya saat aplikasi digunakan</b>.','Kembali ke FerTune, lalu tekan lagi tombol mikrofon.'],
+      go:'Buka setelan', no:'Tutup' });
+    permCb=function(ok){ if(ok) window.FTNative.openSettings().catch(function(){}); };
+    return;
+  }
   if(e.android && e.app) steps=[
     'Tutup FerTune, lalu buka aplikasi <b>Chrome</b> (ikon Chrome biasa).',
     'Ketuk <b>⋮</b> (kanan atas) → <b>Setelan</b> → <b>Setelan situs</b>.',
@@ -8174,12 +8187,37 @@ function bindAcct(){
     fetch(CLOUD.url+'/auth/v1/settings',{headers:{apikey:CLOUD.key}}).then(function(r){ return r.json(); }).then(function(j){
       var on=!!(j&&j.external&&j.external.google); $('#acctOr').hidden=!on;
       if(!on){ $('#acctGoogle').hidden=true; $('#acctGsi').hidden=true; $('#acctGAlt').hidden=true; return; }
+      /* Aplikasi Android (Capacitor): Google melarang tombol & halaman login Google di dalam WebView → tombol biasa
+         yang memanggil Masuk dengan Google native (nativeGoogle). */
+      if(window.FTNative){ $('#acctGsi').hidden=true; $('#acctGAlt').hidden=true; $('#acctGoogle').hidden=false; return; }
       if(window.crypto&&crypto.subtle&&window.Promise) gsiRender(); else gsiFallback();
     },function(){ gChecked=false; });
   }
   $('#acctBtn').addEventListener('click',function(){ if(!form.hidden) checkGoogle(); });
   gateCheck=checkGoogle;
+  /* Aplikasi Android: akun Google dipilih lewat layar bawaan Android (Credential Manager), ID token-nya ditukar jadi sesi
+     Supabase dengan cara yang SAMA seperti tombol Google versi web (signInWithIdToken + nonce, client ID web GSI_CLIENT). */
+  function nativeGoogle(){
+    var err=$('#acctErr'); if(gsiBusy) return; gsiBusy=true; err.textContent='Membuka akun Google…';
+    var raw=hex(crypto.getRandomValues(new Uint8Array(24)));
+    crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)).then(function(h){
+      return window.FTNative.googleSignIn(GSI_CLIENT,hex(h));
+    }).then(function(r){
+      err.textContent='Menghubungkan akun Google…';
+      return watchAuth().then(function(c){ return c.auth.signInWithIdToken({provider:'google',token:r.idToken,nonce:raw}); });
+    }).then(function(r){
+      gsiBusy=false;
+      if(r&&r.error){ err.textContent=authErr(r.error); return; }
+      err.textContent=''; $('#acctPass').value=''; $('#acctForm').hidden=true;
+    },function(e){
+      gsiBusy=false;
+      var c=e&&e.code;
+      err.textContent = c==='cancel' ? '' : c==='noaccount' ? 'Belum ada akun Google di HP ini. Tambahkan dulu di Setelan HP › Akun, atau masuk dengan email.'
+        : 'Gagal masuk dengan Google. Coba lagi, atau masuk dengan email.'+(e&&e.message?' ('+e.message+')':'');
+    });
+  }
   function oauthGoogle(){
+    if(window.FTNative){ nativeGoogle(); return; }
     var err=$('#acctErr'); err.textContent='Membuka Google…';
     try{ sessionStorage.setItem('ft.oaLen',String(history.length)); }catch(e){}   /* untuk melompati halaman Google saat Kembali (oaGuard) */
     watchAuth().then(function(c){ return c.auth.signInWithOAuth({provider:'google',options:{redirectTo:AUTH_BACK}}); })

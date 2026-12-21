@@ -1,0 +1,107 @@
+# Membuat aplikasi Android FerTune (Capacitor, folder app/) secara otomatis di server GitHub.
+# Hasil: tab Actions → jalankan terbaru → bagian "Artifacts":
+#   - fertune-debug-apk   : APK uji coba (bisa dipasang langsung di HP; Masuk dengan Google & langganan belum jalan di sini)
+#   - fertune-release-aab : file .aab untuk diunggah ke Play Console (hanya bila kunci tanda tangan sudah dipasang di Secrets)
+#   - fertune-release-apk : APK bertanda tangan resmi (untuk dicoba langsung di HP)
+# Kunci tanda tangan TIDAK disimpan di repo: diisi di Settings → Secrets and variables → Actions (lihat playstore/PANDUAN-CAPACITOR.md).
+name: Aplikasi Android
+
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', '.github/workflows/android.yml']
+  pull_request:
+    paths: ['app/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+    inputs:
+      versionName:
+        description: 'Nama versi (mis. 2.0.0)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Pasang Capacitor & salin pengaturan ke proyek Android
+        run: |
+          npm ci
+          npx cap sync android
+
+      - name: Nomor versi
+        id: ver
+        run: |
+          # versionCode harus selalu naik untuk Play Store (versi TWA lama = angka kecil, jadi mulai dari 100)
+          echo "code=$((100 + GITHUB_RUN_NUMBER))" >> "$GITHUB_OUTPUT"
+          VN="${{ github.event.inputs.versionName }}"
+          echo "name=${VN:-2.0.$GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+
+      - name: Siapkan kunci tanda tangan (bila ada)
+        id: key
+        env:
+          KS: ${{ secrets.FERTUNE_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/fertune.keystore"
+            echo "path=$RUNNER_TEMP/fertune.keystore" >> "$GITHUB_OUTPUT"
+          else
+            echo "Belum ada kunci tanda tangan di Secrets: hanya APK uji coba yang dibuat."
+          fi
+
+      - name: Build
+        working-directory: app/android
+        env:
+          FERTUNE_KEYSTORE: ${{ steps.key.outputs.path }}
+          FERTUNE_KEYSTORE_PASSWORD: ${{ secrets.FERTUNE_KEYSTORE_PASSWORD }}
+          FERTUNE_KEY_ALIAS: ${{ secrets.FERTUNE_KEY_ALIAS }}
+          FERTUNE_KEY_PASSWORD: ${{ secrets.FERTUNE_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          # Versi rilis selalu dibuat (memeriksa R8/penyusutan kode); hanya diunggah bila bertanda tangan.
+          TASKS="assembleDebug bundleRelease"
+          if [ -n "$FERTUNE_KEYSTORE" ]; then TASKS="$TASKS assembleRelease"; fi
+          ./gradlew $TASKS -PversionCode=${{ steps.ver.outputs.code }} -PversionName=${{ steps.ver.outputs.name }} --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fertune-debug-apk
+          path: app/android/app/build/outputs/apk/debug/*.apk
+
+      - uses: actions/upload-artifact@v4
+        if: steps.key.outputs.path != ''
+        with:
+          name: fertune-release-aab
+          path: app/android/app/build/outputs/bundle/release/*.aab
+
+      - uses: actions/upload-artifact@v4
+        if: steps.key.outputs.path != ''
+        with:
+          name: fertune-release-apk
+          path: app/android/app/build/outputs/apk/release/*.apk
+
+      - name: Ringkasan
+        run: |
+          echo "### FerTune Android ${{ steps.ver.outputs.name }} (versionCode ${{ steps.ver.outputs.code }})" >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "${{ steps.key.outputs.path }}" ]; then echo "File .aab siap diunggah ke Play Console (Artifacts: fertune-release-aab)." >> "$GITHUB_STEP_SUMMARY";
+          else echo "Kunci tanda tangan belum dipasang: hanya APK uji coba." >> "$GITHUB_STEP_SUMMARY"; fi

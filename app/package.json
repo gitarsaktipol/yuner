@@ -1,0 +1,14 @@
+{
+  "name": "fertune-android",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Pembungkus Capacitor untuk aplikasi Android FerTune (isi aplikasi tetap diambil dari fertune.gitarsakti.com)",
+  "scripts": {
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/cli": "9.2.0",
+    "@capacitor/core": "9.2.0"
+  }
+}
