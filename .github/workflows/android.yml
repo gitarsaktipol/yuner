@@ -3,6 +3,7 @@
 #   - fertune-debug-apk   : APK uji coba (bisa dipasang langsung di HP; Masuk dengan Google & langganan belum jalan di sini)
 #   - fertune-release-aab : file .aab untuk diunggah ke Play Console (hanya bila kunci tanda tangan sudah dipasang di Secrets)
 #   - fertune-release-apk : APK bertanda tangan resmi (untuk dicoba langsung di HP)
+# APK juga ditaruh di halaman Releases repo (tag android-<versi>) supaya bisa diunduh langsung dari HP.
 # Kunci tanda tangan TIDAK disimpan di repo: diisi di Settings → Secrets and variables → Actions (lihat playstore/PANDUAN-CAPACITOR.md).
 name: Aplikasi Android
 
@@ -20,7 +21,7 @@ on:
         default: ''
 
 permissions:
-  contents: read
+  contents: write   # untuk menaruh APK uji di halaman Releases
 
 jobs:
   build:
@@ -99,6 +100,20 @@ jobs:
         with:
           name: fertune-release-apk
           path: app/android/app/build/outputs/apk/release/*.apk
+
+      - name: Taruh APK di halaman Releases (mudah diunduh dari HP)
+        if: github.event_name != 'pull_request'
+        working-directory: app/android/app/build/outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${{ steps.ver.outputs.name }}"
+          mkdir -p /tmp/rel
+          cp apk/debug/*.apk "/tmp/rel/FerTune-uji-$V.apk"
+          if [ -n "${{ steps.key.outputs.path }}" ]; then cp apk/release/*.apk "/tmp/rel/FerTune-$V.apk"; fi
+          gh release create "android-$V" /tmp/rel/*.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "FerTune Android $V" \
+            --notes "APK untuk dicoba di HP (unduh lalu buka, izinkan \"pasang dari sumber ini\"). FerTune-uji = versi uji coba berdampingan dengan aplikasi Play (Masuk dengan Google & langganan belum jalan di versi ini; masuk pakai email + kata sandi)."
 
       - name: Ringkasan
         run: |
