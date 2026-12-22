@@ -111,6 +111,8 @@ jobs:
           mkdir -p /tmp/rel
           cp apk/debug/*.apk "/tmp/rel/FerTune-uji-$V.apk"
           if [ -n "${{ steps.key.outputs.path }}" ]; then cp apk/release/*.apk "/tmp/rel/FerTune-$V.apk"; fi
+          # .aab tanpa tanda tangan (untuk ditandatangani di luar bila Secrets belum diisi; tidak berisi rahasia)
+          if [ -z "${{ steps.key.outputs.path }}" ]; then cp bundle/release/*.aab "/tmp/rel/FerTune-$V-belum-ditandatangani.aab"; else cp bundle/release/*.aab "/tmp/rel/FerTune-$V.aab"; fi
           gh release create "android-$V" /tmp/rel/*.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
             --title "FerTune Android $V" \
             --notes "APK untuk dicoba di HP (unduh lalu buka, izinkan \"pasang dari sumber ini\"). FerTune-uji = versi uji coba berdampingan dengan aplikasi Play (Masuk dengan Google & langganan belum jalan di versi ini; masuk pakai email + kata sandi)."
