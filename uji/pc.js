@@ -1,0 +1,14 @@
+// PC harus identik piksel: node pc.js  (membandingkan ROOT lama vs baru)
+const {chromium}=require('playwright-core'),fs=require('fs'),path=require('path'),crypto=require('crypto'),{sleep}=require('./scenes');
+const mime={'.html':'text/html','.js':'text/javascript','.png':'image/png','.woff2':'font/woff2'};
+(async()=>{ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--mute-audio','--no-sandbox']}); const R={lama:'/tmp/uji/lama',baru:'/home/user/yuner'};
+ const run=async(k,w,h)=>{ const c=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce',serviceWorkers:'block'}); const o={};
+  await c.route('**/*',r=>{const u=new URL(r.request().url()); if(u.hostname!=='fertune.gitarsakti.com'||/vendor\/supabase/.test(u.pathname)) return r.abort(); const f=path.join(R[k],u.pathname==='/'?'index.html':u.pathname); fs.existsSync(f)?r.fulfill({body:fs.readFileSync(f),contentType:mime[path.extname(f)]||'application/octet-stream'}):r.fulfill({status:404,body:''})});
+  await c.addInitScript(()=>{ let s=7; Math.random=()=>(s=(s*16807)%2147483647)/2147483647; const T=1797900000000; Date.now=()=>T; const u={id:'11111111-1111-4111-8111-111111111111',email:'uji@contoh.test',user_metadata:{}}; localStorage.setItem('sb-addtajuxfoxcaezmkice-auth-token',JSON.stringify({access_token:'x',refresh_token:'y',expires_at:4e9,user:u})); localStorage.setItem('yg.grant',JSON.stringify({uid:u.id,until:null,at:T})); });
+  const p=await c.newPage(); await p.goto('https://fertune.gitarsakti.com/'); await sleep(1500); await p.addStyleTag({content:'*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}'});
+  const snap=async n=>{ await sleep(350); o[n]=crypto.createHash('md5').update(await p.screenshot()).digest('hex'); if(process.env.SAVE) await p.screenshot({path:`/tmp/uji/pc-${k}-${w}-${n}.png`}); };
+  const tab=t=>p.evaluate(t=>document.querySelector('.tabs [data-tab="'+t+'"]').click(),t), js=q=>p.evaluate(q=>{const e=document.querySelector(q); e&&e.click()},q);
+  await snap('tuner'); for(const t of ['latih','score','set']){ await tab(t); await snap(t); }
+  await tab('score'); await js('#snewBig'); await snap('baru'); await js('#snewCancel'); await js('#swordOut'); await sleep(700); await snap('ekspor'); await js('#wxClose'); await p.keyboard.press('Escape'); await js('#simgOpen'); await snap('gambar'); await p.keyboard.press('Escape'); await js('#slibGo'); await snap('lib');
+  await tab('latih'); await js('#pgo'); await snap('main'); await c.close(); return o; };
+ const L=[[1000,800],[1280,720],[1366,768],[1920,1080]]; await Promise.all(L.map(async([w,h])=>{ const [a,z]=[await run('lama',w,h),await run('baru',w,h)]; const d=Object.keys(a).filter(n=>a[n]!==z[n]); console.log(w+'x'+h, Object.keys(a).length+' layar', d.length?'BEDA: '+d:'identik'); })); await b.close(); })();
