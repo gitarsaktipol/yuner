@@ -1,0 +1,132 @@
+{
+  webview: 'Current WebView Update Service state,  Current WebView package (name, version): (com.google.android.webview, 133.0.6943.137)',
+  sdk: '16'
+}
+buka fetch failed
+## gestur-potret tuner 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #start   
+## gestur-potret latihan-5-acak 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #pgo   
+## gestur-potret latihan-4-custom 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## gestur-potret latihan-5-partitur 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #pgo   
+## gestur-potret partitur-ekspor 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #wxGo   
+## gestur-potret partitur-ekspor-format 412x839 aman 0,0,0,0
+    TERTUTUP #wxBal 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 565, 368, 599 ]
+    TERTUTUP #wxLast 5/5 <= #wxFmt small "gambar per halaman" [ 124, 605, 368, 658 ]
+## gestur-potret setelan-acct 412x839 aman 0,0,0,0
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+## gestur-potret arcade-1 863x360 aman 0,0,0,0
+    TEKS TERPOTONG #arcNext1   
+## gestur-lanskap tuner 863x360 aman 0,0,0,0
+    TEKS TERPOTONG #start   
+## gestur-lanskap latihan-3 863x360 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## gestur-lanskap latihan-4-custom 863x360 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## gestur-lanskap partitur-rekam 863x360 aman 0,0,0,0
+    TEKS TERPOTONG #splay   
+## gestur-lanskap partitur-ekspor 863x360 aman 0,0,0,0
+    TEKS TERPOTONG #wxGo   
+## gestur-lanskap partitur-ekspor-format 863x360 aman 0,0,0,0
+    TERTUTUP #wxOrient button.chip "Tegak" 1/5 <= #wxFmt [ 132, 82, 286, 110 ]
+    TERTUTUP #wxOrient button.chip "Mendatar" 1/5 <= #wxFmt [ 292, 82, 447, 110 ]
+    TERTUTUP #wxMode button.chip "Not balok" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 132, 113, 286, 140 ]
+    TERTUTUP #wxMode button.chip "Not angka" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 292, 113, 447, 140 ]
+    TERTUTUP #wxOv button.ctl "Lebih kecil" 5/5 <= #wxFmt button "📄 PDFsiap cetak" [ 139, 146, 167, 174 ]
+    TERTUTUP #wxOv button.ctl "Lebih besar" 5/5 <= #wxFmt button "🖼️ JPGgambar per " [ 411, 146, 439, 174 ]
+    TERTUTUP #wxOv button.ctl "Judul lebih kecil" 5/5 <= #wxFmt button "📄 PDFsiap cetak" [ 139, 180, 167, 208 ]
+    TERTUTUP #wxOv button.ctl "Judul lebih besar" 5/5 <= #wxFmt button "🖼️ JPGgambar per " [ 411, 180, 439, 208 ]
+    TERTUTUP #wxOv button.ctl "Kurangi" 5/5 <= #wxFmt button "📄 PDFsiap cetak" [ 139, 180, 167, 208 ]
+    TERTUTUP #wxOv button.ctl "Tambah" 5/5 <= #wxFmt button "🖼️ JPGgambar per " [ 411, 180, 439, 208 ]
+    TERTUTUP #wxOv button.ctl "Kurangi" 5/5 <= #wxFmt button "📄 PDFsiap cetak" [ 139, 180, 167, 208 ]
+    TERTUTUP #wxOv button.ctl "Tambah" 5/5 <= #wxFmt button "🖼️ JPGgambar per " [ 411, 180, 439, 208 ]
+    TERTUTUP #wxOv button.ctl "Lebih sedikit" 5/5 <= #wxFmt button "📄 PDFsiap cetak" [ 139, 180, 167, 208 ]
+    TERTUTUP #wxOv button.ctl "Lebih banyak" 5/5 <= #wxFmt button "🖼️ JPGgambar per " [ 411, 180, 439, 208 ]
+    TERTUTUP #wxStd 5/5 <= #wxFmt [ 32, 180, 447, 208 ]
+    TERTUTUP #wxOv button.ctl "Rapatkan" 5/5 <= #wxFmt button "📄 PDFsiap cetak" [ 139, 180, 167, 208 ]
+    TERTUTUP #wxOv button.ctl "Renggangkan" 5/5 <= #wxFmt button "🖼️ JPGgambar per " [ 411, 180, 439, 208 ]
+    TERTUTUP #wxFill 5/5 <= #wxFmt [ 32, 180, 447, 207 ]
+    TERTUTUP #wxBal 5/5 <= #wxFmt [ 32, 180, 447, 208 ]
+    TERTUTUP #wxLast 5/5 <= #wxFmt [ 32, 181, 447, 208 ]
+## gestur-lanskap setelan-acct 863x360 aman 0,0,0,0
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+## gestur-lanskap arcade-1 863x360 aman 0,0,0,0
+    TEKS TERPOTONG #arcNext1   
+## gestur-lanskap arcade-gitar 863x360 aman 0,0,0,0
+    TEKS TERPOTONG #arcPlay   
+## hurufbesar-potret tuner 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #start   
+## hurufbesar-potret latihan-3 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## hurufbesar-potret latihan-4-custom 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## hurufbesar-potret partitur-urutan 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #splay   
+## hurufbesar-potret partitur-alat-lain 412x815 aman 0,0,0,0
+    TEKS KELUAR #ssec button.chip "Interlude"   
+## hurufbesar-potret partitur-ekspor 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #wxGo   
+## hurufbesar-potret partitur-ekspor-format 412x815 aman 0,0,0,0
+    TERTUTUP #wxBal 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 518, 368, 555 ]
+    TERTUTUP #wxLast 5/5 <= #wxFmt button "🖼️ JPGgambar per " [ 124, 561, 368, 620 ]
+## hurufbesar-potret setelan-acct 412x815 aman 0,0,0,0
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+## hurufbesar-potret arcade-1 815x384 aman 0,0,0,0
+    TEKS TERPOTONG #arcNext1   
+buka fetch failed
+## hurufbesar-lanskap tuner 815x384 aman 0,0,0,0
+    TEKS TERPOTONG #start   
+## hurufbesar-lanskap latihan-5-acak 815x384 aman 0,0,0,0
+    TEKS TERPOTONG #pgo   
+## hurufbesar-lanskap partitur-alat-lain 815x384 aman 0,0,0,0
+    TEKS TERPOTONG #splay   
+## hurufbesar-lanskap partitur-ekspor 815x384 aman 0,0,0,0
+    TEKS TERPOTONG #wxGo   
+## hurufbesar-lanskap partitur-ekspor-format 815x384 aman 0,0,0,0
+    TERTUTUP #wxOrient button.chip "Tegak" 1/5 <= #wxFmt [ 132, 88, 273, 119 ]
+    TERTUTUP #wxOrient button.chip "Mendatar" 1/5 <= #wxFmt [ 279, 88, 420, 119 ]
+    TERTUTUP #wxMode button.chip "Not balok" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 132, 122, 273, 152 ]
+    TERTUTUP #wxMode button.chip "Not angka" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 279, 122, 420, 152 ]
+    TERTUTUP #wxOv button.ctl "Lebih kecil" 5/5 <= #wxFmt button "📄 PDFsiap cetak" [ 139, 158, 167, 186 ]
+    TERTUTUP #wxOv button.ctl "Lebih besar" 5/5 <= #wxFmt button "🖼️ JPGgambar per " [ 385, 158, 413, 186 ]
+    TERTUTUP #wxOv button.ctl "Judul lebih kecil" 5/5 <= #wxFmt button "📄 PDFsiap cetak" [ 139, 194, 167, 222 ]
+    TERTUTUP #wxOv button.ctl "Judul lebih besar" 5/5 <= #wxFmt button "🖼️ JPGgambar per " [ 385, 194, 413, 222 ]
+    TERTUTUP #wxOv button.ctl "Kurangi" 5/5 <= #wxFmt button "📄 PDFsiap cetak" [ 139, 194, 167, 222 ]
+    TERTUTUP #wxOv button.ctl "Tambah" 5/5 <= #wxFmt button "🖼️ JPGgambar per " [ 385, 194, 413, 222 ]
+    TERTUTUP #wxOv button.ctl "Kurangi" 5/5 <= #wxFmt button "📄 PDFsiap cetak" [ 139, 194, 167, 222 ]
+    TERTUTUP #wxOv button.ctl "Tambah" 5/5 <= #wxFmt button "🖼️ JPGgambar per " [ 385, 194, 413, 222 ]
+    TERTUTUP #wxOv button.ctl "Lebih sedikit" 5/5 <= #wxFmt button "📄 PDFsiap cetak" [ 139, 194, 167, 222 ]
+    TERTUTUP #wxOv button.ctl "Lebih banyak" 5/5 <= #wxFmt button "🖼️ JPGgambar per " [ 385, 194, 413, 222 ]
+    TERTUTUP #wxStd 5/5 <= #wxFmt [ 32, 183, 420, 233 ]
+    TERTUTUP #wxOv button.ctl "Rapatkan" 5/5 <= #wxFmt button "📄 PDFsiap cetak" [ 139, 194, 167, 222 ]
+    TERTUTUP #wxOv button.ctl "Renggangkan" 5/5 <= #wxFmt button "🖼️ JPGgambar per " [ 385, 194, 413, 222 ]
+    TERTUTUP #wxFill 5/5 <= #wxFmt [ 32, 192, 420, 223 ]
+    TERTUTUP #wxBal 5/5 <= #wxFmt [ 32, 192, 420, 223 ]
+    TERTUTUP #wxLast 5/5 <= #wxFmt [ 32, 192, 420, 223 ]
+## hurufbesar-lanskap setelan-acct 815x384 aman 0,0,0,0
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+## hurufbesar-lanskap arcade-1 815x384 aman 0,0,0,0
+    TEKS TERPOTONG #arcNext1   
