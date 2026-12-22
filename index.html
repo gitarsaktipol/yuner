@@ -2287,11 +2287,13 @@ body.mob #tab-tuner.tc4 .met .seg button{padding:7px}
 body.mob #delFb label.chk{min-height:32px;align-items:center}
 body.mob #metAuto label.chk{padding:7px 0;margin:-7px 0}   /* bidang ketuk lebih besar, tinggi kartu tetap */
 /* tulisan yang keluar / terpotong dari tombolnya */
-body.mob #tab-score #ssec .chip{padding-left:2px;padding-right:2px;font-size:12px;letter-spacing:-.2px;white-space:nowrap}
+body.mob #tab-score #ssec .chip{padding-left:0;padding-right:0;font-size:11.5px;letter-spacing:-.4px;white-space:nowrap}
 body.mob #tab-score #ssec #sseccustom{white-space:normal}
+/* huruf HP diperbesar: baris Tulis/Rekam/Lirik/Cord/Urutan turun ke baris kedua, tidak keluar layar */
+@media (orientation:portrait){ body.mob #tab-score[data-mph="edit"] #mscMode{flex-wrap:wrap} }
 body.mob #tab-score #srecCard>.row>button{padding-left:6px;padding-right:6px;line-height:1.2}
 body.mob #tab-set .setRow small{white-space:normal;overflow:visible}
-@media (max-width:400px){
+@media (max-width:480px){
   body.mob .mModeBar:has(#mscLy:not([hidden])){gap:4px}
   body.mob .mModeBar:has(#mscLy:not([hidden]))>.chip{padding:8px 6px;font-size:12.5px}
   body.mob .mModeBar:has(#mscLy:not([hidden])) .seg{min-width:0;padding:3px;gap:2px}
@@ -2400,7 +2402,7 @@ body.mob .play #pboard:has(.pkeys.vp:not([hidden])) #pmsg{display:none}
   body.mob .mEdBar>.chip{padding:8px 10px}
   body.mob #tab-score[data-mph="edit"] #mscMode{gap:4px;flex-wrap:nowrap}
   body.mob #tab-score[data-mph="edit"] #mscMode :is(.chip,.seg button){white-space:nowrap;font-size:clamp(10.5px,1.75vw,14px);padding:8px clamp(2px,.7vw,9px)}
-  body.mob #tab-score[data-mph="edit"] #mscMode .seg{min-width:0;flex:1 1 auto;padding:3px;gap:2px}
+  body.mob #tab-score[data-mph="edit"] #mscMode .seg{min-width:min-content;flex:1 1 auto;padding:3px;gap:2px}
   body.mob #tab-score[data-mph="edit"] #mscMode>.chip{flex:0 0 auto}
   body.mob #tab-score[data-mph="edit"] #snav .chip{white-space:nowrap;padding:8px 2px;font-size:clamp(11px,1.75vw,14px)}
   body.mob .mEdInfo{padding:3px 10px}
