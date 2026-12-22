@@ -1,0 +1,272 @@
+{
+  webview: 'Current WebView Update Service state,  Current WebView package (name, version): (com.google.android.webview, 133.0.6943.137)',
+  sdk: '16'
+}
+buka fetch failed
+buka fetch failed
+buka fetch failed
+## besar-potret tuner-kembali 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #start   
+## besar-potret latihan-1 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## besar-potret latihan-2 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## besar-potret latihan-3 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## besar-potret latihan-5-custom 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #pgo   
+## besar-potret partitur-alat-lain 412x815 aman 0,0,0,0
+    TEKS KELUAR #ssec button.chip "Chorus"   
+    TEKS KELUAR #ssec button.chip "Interlude"   
+## besar-potret partitur-ekspor 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #wxGo   
+## besar-potret partitur-ekspor-format 412x815 aman 0,0,0,0
+    TERTUTUP #wxBal 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 530, 368, 564 ]
+    TERTUTUP #wxLast 5/5 <= #wxFmt small "gambar per halaman" [ 124, 570, 368, 623 ]
+    TEKS TERPOTONG #wxGo   
+## besar-potret partitur-form-vokal 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #mscFormGo   
+## besar-potret partitur-saya 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #libNew   
+## besar-potret partitur-saya-hapus 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #libDelYes   
+## besar-potret setelan 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #setMenu button.setRow "❓BantuanPanduan ti"   
+## besar-potret setelan-acct 412x815 aman 0,0,0,0
+    KECIL #delFb label.chk "Tidak lagi memakai" 344x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Fiturnya kurang se" 344x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Aplikasi sulit dip" 344x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Khawatir soal data" 344x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Ingin membuat akun" 344x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Alasan lain" 344x19  
+    KECIL #delFb input 16x16  
+## besar-potret arcade-1 815x384 aman 0,0,0,0
+    TEKS TERPOTONG #arcNext1   
+## besar-potret arcade-4 815x384 aman 0,0,0,0
+    KECIL #arcS4 select.tpBpm "Kecepatan tempo" 134x19  
+    KECIL #arcS4 select.tpMiss "Kalau salah" 222x19  
+## besar-potret arcade-gitar 815x384 aman 0,0,0,0
+    KECIL #arcS4 select.tpBpm "Kecepatan tempo" 134x19  
+    KECIL #arcS4 select.tpMiss "Kalau salah" 222x19  
+buka fetch failed
+## besar-lanskap tuner 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #start   
+## besar-lanskap latihan-4-acak 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## besar-lanskap latihan-5-acak 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #pgo   
+## besar-lanskap latihan-4-custom 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## besar-lanskap latihan-4-partitur 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## besar-lanskap latihan-5-partitur 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #pgo   
+## besar-lanskap partitur-urutan 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #splay   
+## besar-lanskap partitur-alat-lain 412x815 aman 0,0,0,0
+    TEKS KELUAR #ssec button.chip "Chorus"   
+    TEKS KELUAR #ssec button.chip "Interlude"   
+## besar-lanskap partitur-rekam 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #splay   
+## besar-lanskap partitur-ekspor 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #wxGo   
+## besar-lanskap partitur-ekspor-format 412x815 aman 0,0,0,0
+    TERTUTUP #wxBal 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 530, 368, 564 ]
+    TERTUTUP #wxLast 5/5 <= #wxFmt small "gambar per halaman" [ 124, 570, 368, 623 ]
+## besar-lanskap partitur-edit-vokal 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #splay   
+## besar-lanskap setelan 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #setMenu button.setRow "❓BantuanPanduan ti"   
+## besar-lanskap setelan-acct 412x815 aman 0,0,0,0
+    KECIL #delFb label.chk "Tidak lagi memakai" 344x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Fiturnya kurang se" 344x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Aplikasi sulit dip" 344x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Khawatir soal data" 344x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Ingin membuat akun" 344x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Alasan lain" 344x19  
+    KECIL #delFb input 16x16  
+## besar-lanskap arcade-1 815x384 aman 0,0,0,0
+    TEKS TERPOTONG #arcNext1   
+## besar-lanskap arcade-4 815x384 aman 0,0,0,0
+    KECIL #arcS4 select.tpBpm "Kecepatan tempo" 134x19  
+    KECIL #arcS4 select.tpMiss "Kalau salah" 222x19  
+## besar-lanskap arcade-gitar 815x384 aman 0,0,0,0
+    KECIL #arcS4 select.tpBpm "Kecepatan tempo" 134x19  
+    KECIL #arcS4 select.tpMiss "Kalau salah" 222x19  
+buka fetch failed
+## kecil-potret metronome-naik 360x556 aman 0,0,0,0
+    TEKS TERPOTONG #metGo   
+## kecil-potret latihan-2 360x556 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## kecil-potret latihan-1-pernah 360x556 aman 0,0,0,0
+    TEKS KELUAR #mlatQuick   
+    TEKS TERPOTONG #mlatNext   
+## kecil-potret partitur-edit-piano 360x556 aman 0,0,0,0
+    TEKS TERPOTONG #splay   
+## kecil-potret partitur-cord 360x556 aman 0,0,0,0
+    TEKS TERPOTONG #splay   
+## kecil-potret partitur-alat-lain 360x556 aman 0,0,0,0
+    TEKS KELUAR #ssec button.chip "Chorus"   
+## kecil-potret partitur-ekspor-format 360x556 aman 0,0,0,0
+    TERTUTUP #wxPaper button.chip "A421 × 29,7 cm" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 269, 217, 323 ]
+    TERTUTUP #wxPaper button.chip "F421,5 × 33 cm" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 223, 269, 316, 323 ]
+    TERTUTUP #wxOrient button.chip "Tegak" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 279, 217, 313 ]
+    TERTUTUP #wxOrient button.chip "Mendatar" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 223, 279, 316, 313 ]
+    TERTUTUP #wxMode button.chip "Not balok" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 279, 217, 313 ]
+    TERTUTUP #wxMode button.chip "Not angka" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 223, 279, 316, 313 ]
+    TERTUTUP #wxOv button.ctl "Lebih kecil" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 132, 279, 166, 313 ]
+    TERTUTUP #wxOv button.ctl "Lebih besar" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 274, 279, 308, 313 ]
+    TERTUTUP #wxOv button.ctl "Judul lebih kecil" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 132, 279, 166, 313 ]
+    TERTUTUP #wxOv button.ctl "Judul lebih besar" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 274, 279, 308, 313 ]
+    TERTUTUP #wxOv button.ctl "Kurangi" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 132, 279, 166, 313 ]
+    TERTUTUP #wxOv button.ctl "Tambah" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 274, 279, 308, 313 ]
+    TERTUTUP #wxOv button.ctl "Kurangi" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 132, 279, 166, 313 ]
+    TERTUTUP #wxOv button.ctl "Tambah" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 274, 279, 308, 313 ]
+    TERTUTUP #wxOv button.ctl "Lebih sedikit" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 132, 279, 166, 313 ]
+    TERTUTUP #wxOv button.ctl "Lebih banyak" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 274, 279, 308, 313 ]
+    TERTUTUP #wxStd 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 269, 316, 323 ]
+    TERTUTUP #wxOv button.ctl "Rapatkan" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 132, 279, 166, 313 ]
+    TERTUTUP #wxOv button.ctl "Renggangkan" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 274, 279, 308, 313 ]
+    TERTUTUP #wxFill 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 270, 316, 323 ]
+    TERTUTUP #wxBal 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 269, 316, 322 ]
+    TERTUTUP #wxLast 5/5 <= #wxFmt small "gambar per halaman" [ 124, 318, 316, 372 ]
+## kecil-potret partitur-edit-vokal 360x556 aman 0,0,0,0
+    LEBAR MELEBIHI LAYAR halaman 371>360  
+## kecil-potret partitur-lirik 360x556 aman 0,0,0,0
+    LEBAR MELEBIHI LAYAR halaman 371>360  
+## kecil-potret partitur-saya-playlist 360x556 aman 0,0,0,0
+    TERTUTUP #plNo 5/5 <= button "Latihan" [ 38, 481, 189, 539 ]
+    TERTUTUP #plYes 5/5 <= button "Partitur" [ 197, 481, 322, 539 ]
+## kecil-potret setelan 360x556 aman 0,0,0,0
+    TEKS KELUAR #setMenu button.setRow "❓BantuanPanduan ti"   
+## kecil-potret setelan-acct 360x556 aman 0,0,0,0
+    KECIL #delFb label.chk "Tidak lagi memakai" 292x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Fiturnya kurang se" 292x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Aplikasi sulit dip" 292x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Khawatir soal data" 292x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Ingin membuat akun" 292x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Alasan lain" 292x19  
+    KECIL #delFb input 16x16  
+## kecil-potret arcade-4 556x332 aman 0,0,0,0
+    KECIL #arcS4 select.tpBpm "Kecepatan tempo" 135x20  
+    KECIL #arcS4 select.tpMiss "Kalau salah" 223x20  
+    ISI LEBIH TINGGI #tab-arcade 337>332  
+    ISI LEBIH TINGGI #arcS4 287>274  
+## kecil-potret arcade-materi 556x332 aman 0,0,0,0
+    ISI LEBIH TINGGI #tab-arcade 337>332  
+    ISI LEBIH TINGGI #arcS4 287>274  
+## kecil-potret arcade-main 556x332 aman 0,0,0,0
+    ISI LEBIH TINGGI #tab-arcade 337>332  
+    ISI LEBIH TINGGI #arcS4 287>274  
+## kecil-potret arcade-main-piano 556x332 aman 0,0,0,0
+    ISI LEBIH TINGGI #tab-arcade 337>332  
+    ISI LEBIH TINGGI #arcS4 287>274  
+## kecil-potret arcade-jeda 556x332 aman 0,0,0,0
+    ISI LEBIH TINGGI #tab-arcade 337>332  
+    ISI LEBIH TINGGI #arcS4 287>274  
+## kecil-potret arcade-gitar 556x332 aman 0,0,0,0
+    KECIL #arcS4 select.tpBpm "Kecepatan tempo" 135x20  
+    KECIL #arcS4 select.tpMiss "Kalau salah" 223x20  
+    ISI LEBIH TINGGI #tab-arcade 337>332  
+    ISI LEBIH TINGGI #arcS4 287>274  
+## kecil-potret keluar-arcade 360x556 aman 0,0,0,0
+    TEKS TERPOTONG #start   
+## kecil-lanskap metronome-naik 360x556 aman 0,0,0,0
+    TEKS TERPOTONG #metGo   
+## kecil-lanskap latihan-2 360x556 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## kecil-lanskap latihan-4-acak 360x556 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## kecil-lanskap latihan-1-pernah 360x556 aman 0,0,0,0
+    TEKS KELUAR #mlatQuick   
+    TEKS TERPOTONG #mlatNext   
+## kecil-lanskap partitur-edit-piano 360x556 aman 0,0,0,0
+    TEKS TERPOTONG #splay   
+## kecil-lanskap partitur-cord 360x556 aman 0,0,0,0
+    TEKS TERPOTONG #splay   
+## kecil-lanskap partitur-alat-lain 360x556 aman 0,0,0,0
+    TEKS KELUAR #ssec button.chip "Chorus"   
+## kecil-lanskap partitur-ekspor-format 360x556 aman 0,0,0,0
+    TERTUTUP #wxPaper button.chip "A421 × 29,7 cm" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 269, 217, 323 ]
+    TERTUTUP #wxPaper button.chip "F421,5 × 33 cm" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 223, 269, 316, 323 ]
+    TERTUTUP #wxOrient button.chip "Tegak" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 279, 217, 313 ]
+    TERTUTUP #wxOrient button.chip "Mendatar" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 223, 279, 316, 313 ]
+    TERTUTUP #wxMode button.chip "Not balok" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 279, 217, 313 ]
+    TERTUTUP #wxMode button.chip "Not angka" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 223, 279, 316, 313 ]
+    TERTUTUP #wxOv button.ctl "Lebih kecil" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 132, 279, 166, 313 ]
+    TERTUTUP #wxOv button.ctl "Lebih besar" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 274, 279, 308, 313 ]
+    TERTUTUP #wxOv button.ctl "Judul lebih kecil" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 132, 279, 166, 313 ]
+    TERTUTUP #wxOv button.ctl "Judul lebih besar" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 274, 279, 308, 313 ]
+    TERTUTUP #wxOv button.ctl "Kurangi" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 132, 279, 166, 313 ]
+    TERTUTUP #wxOv button.ctl "Tambah" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 274, 279, 308, 313 ]
+    TERTUTUP #wxOv button.ctl "Kurangi" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 132, 279, 166, 313 ]
+    TERTUTUP #wxOv button.ctl "Tambah" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 274, 279, 308, 313 ]
+    TERTUTUP #wxOv button.ctl "Lebih sedikit" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 132, 279, 166, 313 ]
+    TERTUTUP #wxOv button.ctl "Lebih banyak" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 274, 279, 308, 313 ]
+    TERTUTUP #wxStd 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 269, 316, 323 ]
+    TERTUTUP #wxOv button.ctl "Rapatkan" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 132, 279, 166, 313 ]
+    TERTUTUP #wxOv button.ctl "Renggangkan" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 274, 279, 308, 313 ]
+    TERTUTUP #wxFill 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 270, 316, 323 ]
+    TERTUTUP #wxBal 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 269, 316, 322 ]
+    TERTUTUP #wxLast 5/5 <= #wxFmt small "gambar per halaman" [ 124, 318, 316, 372 ]
+## kecil-lanskap partitur-edit-vokal 360x556 aman 0,0,0,0
+    LEBAR MELEBIHI LAYAR halaman 371>360  
+## kecil-lanskap partitur-lirik 360x556 aman 0,0,0,0
+    LEBAR MELEBIHI LAYAR halaman 371>360  
+## kecil-lanskap partitur-saya-playlist 360x556 aman 0,0,0,0
+    TERTUTUP #plNo 5/5 <= button "Latihan" [ 38, 481, 189, 539 ]
+    TERTUTUP #plYes 5/5 <= button "Partitur" [ 197, 481, 322, 539 ]
+## kecil-lanskap setelan 360x556 aman 0,0,0,0
+    TEKS KELUAR #setMenu button.setRow "❓BantuanPanduan ti"   
+## kecil-lanskap setelan-acct 360x556 aman 0,0,0,0
+    KECIL #delFb label.chk "Tidak lagi memakai" 292x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Fiturnya kurang se" 292x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Aplikasi sulit dip" 292x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Khawatir soal data" 292x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Ingin membuat akun" 292x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Alasan lain" 292x19  
+    KECIL #delFb input 16x16  
+## kecil-lanskap arcade-4 556x332 aman 0,0,0,0
+    KECIL #arcS4 select.tpBpm "Kecepatan tempo" 135x20  
+    KECIL #arcS4 select.tpMiss "Kalau salah" 223x20  
+    ISI LEBIH TINGGI #tab-arcade 337>332  
+    ISI LEBIH TINGGI #arcS4 287>274  
+## kecil-lanskap arcade-materi 556x332 aman 0,0,0,0
+    ISI LEBIH TINGGI #tab-arcade 337>332  
+    ISI LEBIH TINGGI #arcS4 287>274  
+## kecil-lanskap arcade-main 556x332 aman 0,0,0,0
+    ISI LEBIH TINGGI #tab-arcade 337>332  
+    ISI LEBIH TINGGI #arcS4 287>274  
+## kecil-lanskap arcade-main-piano 556x332 aman 0,0,0,0
+    ISI LEBIH TINGGI #tab-arcade 337>332  
+    ISI LEBIH TINGGI #arcS4 287>274  
+## kecil-lanskap arcade-jeda 556x332 aman 0,0,0,0
+    ISI LEBIH TINGGI #tab-arcade 337>332  
+    ISI LEBIH TINGGI #arcS4 287>274  
+## kecil-lanskap arcade-gitar 556x332 aman 0,0,0,0
+    KECIL #arcS4 select.tpBpm "Kecepatan tempo" 135x20  
+    KECIL #arcS4 select.tpMiss "Kalau salah" 223x20  
+    ISI LEBIH TINGGI #tab-arcade 337>332  
+    ISI LEBIH TINGGI #arcS4 287>274  
+## kecil-lanskap keluar-arcade 360x556 aman 0,0,0,0
+    TEKS TERPOTONG #start   
