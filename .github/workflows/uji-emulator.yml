@@ -42,7 +42,7 @@ jobs:
       - name: Simpan hasil
         if: always()
         run: |
-          B="uji-hasil-${{ matrix.api }}-$(echo '${{ matrix.cfg }}' | cut -d, -f1)"
+          B="uji-hasil-sesudah-${{ matrix.api }}-$(echo '${{ matrix.cfg }}' | cut -d, -f1)"
           mkdir -p /tmp/hasil && cp /tmp/log.txt /tmp/hasil/ || true
           cd /tmp/hasil && git init -q -b "$B" && git config user.name uji && git config user.email uji@users.noreply.github.com
           git add -A && git commit -qm "Hasil uji emulator" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$B"

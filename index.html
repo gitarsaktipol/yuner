@@ -512,7 +512,7 @@ body.lg-on .muteBtn{visibility:hidden}
 .wxPrev figcaption{font-size:12px;color:var(--muted);margin-top:6px}
 .wxSet .chips .chip{flex:1}
 /* laptop/PC: semua pengaturan muat tanpa gulir — tombol & jarak diperkecil, ukuran teks tetap (diminta Ferdi, Okt 2026) */
-@media (min-width:761px){
+@media (min-width:761px), (orientation:landscape) and (max-height:600px) and (min-width:560px){
   /* ruang sisa dibagi rata di antara baris (tidak berhimpitan di atas, sisa kosong di bawah) */
   .wxSet{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(3px,calc(1vh - 3px),10px)}
   .wxSet .srecSet{flex-direction:row;align-items:center;gap:8px;margin-top:0}
@@ -532,7 +532,7 @@ body.lg-on .muteBtn{visibility:hidden}
   .wxGoBar .row>*{padding:10px 8px}
   .wxBox h2{margin:0 0 10px}
 }
-@media (max-width:760px){
+@media (max-width:559px), (max-width:760px) and (min-height:601px){
   .wxBox{padding:12px}
   .wxBody{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;overflow:auto;gap:10px}
   .wxSet{overflow:visible}
@@ -2224,6 +2224,207 @@ body.mob #snewOv .instList{gap:16px}
 body.mob #snewOv .instList button{padding:clamp(14px,3vh,24px) 16px}
 body.mob #snewOv .instList .ic{font-size:38px}
 body.mob #snewOv .instList b{font-size:20px}
+
+/* ===================== Ruang sistem HP & posisi miring (Des 2026, diminta Ferdi: "banyak tombol yang ketutup") =====================
+   Aplikasi Capacitor menggambar sampai ke balik jam/poni/tombol sistem Android ("edge-to-edge"). --iT/--iR/--iB/--iL = lebar
+   bagian yang ditutup sistem di atas/kanan/bawah/kiri (0 di browser biasa). Tombol baru yang position:fixed/absolute WAJIB
+   memakai nilai ini. Layar yang diputar 90° lewat CSS (cadangan di browser) memakai nilai yang ikut diputar. */
+:root{--iT:env(safe-area-inset-top,0px);--iR:env(safe-area-inset-right,0px);--iB:env(safe-area-inset-bottom,0px);--iL:env(safe-area-inset-left,0px)}
+@media (orientation:portrait) and (pointer:coarse){
+  .play,.arcGame,.aintro{--iT:env(safe-area-inset-right,0px);--iR:env(safe-area-inset-bottom,0px);--iB:env(safe-area-inset-left,0px);--iL:env(safe-area-inset-top,0px)}
+}
+body.mob .play{padding:calc(6px + var(--iT)) calc(12px + var(--iR)) calc(8px + var(--iB)) calc(12px + var(--iL))}
+body.mob .arcGame{padding:calc(6px + var(--iT)) calc(14px + var(--iR)) calc(8px + var(--iB)) calc(14px + var(--iL))}
+body.mob .aintro{padding:calc(8px + var(--iT)) calc(14px + var(--iR)) calc(8px + var(--iB)) calc(14px + var(--iL))}
+body.mob .play .pquit{padding:calc(6px + var(--iT)) calc(10px + var(--iR)) 6px calc(10px + var(--iL))}
+body.mob .connSheet{top:calc(56px + var(--iT));bottom:calc(8px + var(--iB));left:calc(12px + var(--iL));right:calc(12px + var(--iR))}
+body.mob .phill .hscore{top:calc(6px + var(--iT))}
+body.mob .phill .hgo{right:calc(12px + var(--iR));bottom:calc(10px + var(--iB))}
+body.mob .phill .hcap{bottom:calc(8px + var(--iB))}
+/* isi yang digulir tidak bertabrakan dengan jam & ikon baterai */
+body.mob::before{content:"";position:fixed;left:0;right:0;top:0;height:var(--iT);background:var(--bg);z-index:4;pointer-events:none}
+/* menu bawah tidak masuk ke balik tombol sistem / poni di samping (HP dimiringkan) */
+body.mob .tabs{left:calc(12px + var(--iL));right:calc(12px + var(--iR))}
+/* keyboard HP sedang terbuka: menu bawah disembunyikan supaya kolom isian tidak terhimpit (mobMeasure) */
+body.mob.kbOn .tabs,body.mob.kbOn.on-tuner .app>.foot{display:none}
+/* isi halaman terakhir selalu bisa digulir sampai di atas menu bawah */
+body.mob:is(.on-set,.on-lib,.on-score) .app{padding-bottom:calc(var(--mBot,94px) + 18px)}
+body.mob.msc-edit .app{padding-bottom:calc(24px + var(--iB))}
+body.mob .libUndo{bottom:calc(var(--mBot,94px) + 10px)}
+/* dialog: di atas menu bawah, tidak terpotong di layar pendek (bisa digulir dari atas) */
+body.mob .app:has(.pwOv:not([hidden])){z-index:100000}
+body.mob .pwOv{align-items:flex-start;overflow:auto;overscroll-behavior:contain;
+  padding:calc(14px + var(--iT)) calc(18px + var(--iR)) calc(14px + var(--iB)) calc(18px + var(--iL))}
+body.mob .pwOv>.pwBox{margin:auto}
+body.mob .pwOv>.wxBox{max-height:100%}
+/* Tuner & Latihan: tinggi layar dikurangi jam/poni di atas (dulu tidak, sehingga tombol paling bawah masuk ke balik menu) */
+body.mob #tab-tuner{min-height:calc(var(--mVh,100vh) - var(--mBot,94px) - 18px - var(--iT))}
+body.mob #tab-latih{height:calc(var(--mVh,100vh) - var(--mBot,94px) - 84px - var(--iT))}
+/* Latihan langkah 5: ◀ Kembali | ▶ Mulai berlatih sebaris, sama dengan langkah lain (dulu Kembali menutupi Mulai berlatih) */
+body.mob #tab-latih{--nW:min(424px,calc(100vw - 36px - var(--iL) - var(--iR)));--nX:calc(50vw + (var(--iL) - var(--iR))/2)}
+body.mob :is(#mlatNav,#mlatQuick){width:var(--nW);left:var(--nX)}
+body.mob #tab-latih[data-lst="5"] #mlatBack{flex:none;width:calc(var(--nW)*.36)}
+body.mob #tab-latih[data-lst="5"] #mlatNav{pointer-events:none}
+body.mob #tab-latih[data-lst="5"] #mlatNav>button{pointer-events:auto}
+body.mob #tab-latih[data-lst="5"] #pgo{position:fixed;z-index:6;width:calc(var(--nW)*.64 - 12px);left:calc(var(--nX) - var(--nW)*.14 + 12px);bottom:calc(var(--mBot,94px) + 10px);padding:13px 8px;font-size:17px}
+body.mob #mlatQuick{white-space:normal}
+body.mob #snewOv{padding:calc(16px + var(--iT)) calc(18px + var(--iR)) calc(16px + var(--iB)) calc(18px + var(--iL))}
+/* Tuner tingkat rapat 2 di layar tinggi: pasak senar tidak perlu sampai mengecil seperti di layar pendek */
+@media (min-height:760px){
+  body.mob #tab-tuner.tc2:not(.tc3) .head{--pg:58px !important}
+  body.mob #tab-tuner.tc2:not(.tc3) .reader .noteRow{height:68px}
+  body.mob #tab-tuner.tc2:not(.tc3) #noteName{font-size:64px}
+}
+/* Metronome di layar pendek + Naik otomatis: tombol Mulai dulu di balik menu bawah */
+body.mob #tab-tuner.tc3 .met.autoOn{gap:5px}
+body.mob #tab-tuner.tc3 .met.autoOn .metCard{padding:4px 12px;display:flex;align-items:center;justify-content:center;gap:16px}
+body.mob #tab-tuner.tc3 .met.autoOn .metBig{font-size:38px}
+body.mob #tab-tuner.tc3 .met.autoOn .metDots{margin:0}
+body.mob #tab-tuner.tc4 .peg .pn{display:none}
+body.mob #tab-tuner.tc4 .met :is(.start,.sound){padding:7px 6px}
+body.mob #tab-tuner.tc4 .met .metCard{padding:4px 12px}
+body.mob #tab-tuner.tc4 .met .seg button{padding:7px}
+body.mob #delFb label.chk{min-height:32px;align-items:center}
+/* tulisan yang keluar / terpotong dari tombolnya */
+body.mob #tab-score #ssec .chip{padding-left:2px;padding-right:2px;font-size:12px;letter-spacing:-.2px;white-space:nowrap}
+body.mob #tab-score #ssec #sseccustom{white-space:normal}
+body.mob #tab-score #srecCard>.row>button{padding-left:6px;padding-right:6px;line-height:1.2}
+body.mob #tab-set .setRow small{white-space:normal;overflow:visible}
+@media (max-width:400px){
+  body.mob .mModeBar:has(#mscLy:not([hidden])){gap:4px}
+  body.mob .mModeBar:has(#mscLy:not([hidden]))>.chip{padding:8px 6px;font-size:12.5px}
+  body.mob .mModeBar:has(#mscLy:not([hidden])) .seg{min-width:0;padding:3px;gap:2px}
+  body.mob .mModeBar:has(#mscLy:not([hidden])) .seg button{font-size:12.5px;padding:8px 2px}
+}
+body.mob .arcGame .tempoCard select{min-height:30px;padding:2px 6px}
+body.mob .play #pboard:has(.pkeys.vp:not([hidden])) #pmsg{display:none}
+
+/* ---------- HP dimiringkan: dua kolom, menu bawah tipis (tinggi layar hanya ±360 px) ---------- */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+  body.mob .app{padding-top:6px;padding-left:max(18px,calc(10px + var(--iL)));padding-right:max(18px,calc(10px + var(--iR)))}
+  body.mob:is(.on-tuner,.on-latih,.on-score,.on-lib) .app{padding-top:6px}
+  body.mob .tabs{bottom:calc(5px + var(--iB));padding:3px;border-radius:20px}
+  body.mob .tabs button{flex-direction:row;justify-content:center;gap:6px;padding:7px 4px;border-radius:16px}
+  body.mob .tabs button[aria-current="page"]{transform:none}
+  body.mob .tabs svg{width:20px;height:20px;flex:none}
+  body.mob:is(.on-set,.on-lib,.on-score) .app{padding-bottom:calc(var(--mBot,54px) + 12px)}
+  body.mob.on-tuner .app{padding-bottom:calc(var(--mBot,54px) + 6px)}
+  body.mob.msc-edit .app{padding-bottom:calc(14px + var(--iB))}
+  body.mob.on-tuner .app>.foot{display:none}   /* tautan yang sama ada di Pengaturan */
+
+  /* Tuner: kiri layar nada + tombol mikrofon, kanan kepala gitar + A4 */
+  body.mob #tab-tuner{min-height:calc(var(--mVh,100vh) - var(--mBot,54px) - 12px - var(--iT))}
+  body.mob #tab-tuner header{flex-wrap:nowrap}
+  body.mob #tab-tuner :is(.tmseg,#tuneSel){flex:1 1 0;min-width:0}
+  body.mob #tab-tuner .tmseg{padding:3px}
+  body.mob #tab-tuner .tmseg button{padding:6px 6px;font-size:16px;white-space:nowrap}
+  body.mob #tab-tuner:has(#metPane[hidden]){display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;gap:7px 16px}
+  body.mob #tab-tuner:has(#metPane[hidden])[hidden]{display:none}
+  body.mob #tab-tuner>header{grid-column:1/-1}
+  body.mob #tab-tuner .reader{grid-column:1;grid-row:2;display:flex;flex-direction:column;justify-content:center}
+  body.mob #tab-tuner #start{grid-column:1;grid-row:3;margin:0 0 6px;padding:9px;font-size:17px}
+  body.mob #tab-tuner #msg{grid-column:1/-1;grid-row:4}
+  body.mob #tab-tuner .head{grid-column:2;grid-row:2;align-self:center;--pg:clamp(34px,11vh,48px);--pgap:5px;grid-template-columns:1fr 84px 1fr}
+  body.mob #tab-tuner .head svg{width:84px}
+  body.mob #tab-tuner #hint{display:none}
+  body.mob #tab-tuner #tunerPane>.row{grid-column:2;grid-row:3;margin-bottom:6px;min-width:0;gap:8px}
+  body.mob #tab-tuner #tunerPane>.row>*{min-width:0}
+  body.mob #tab-tuner #tunerPane>.row .stepper{gap:6px;padding:3px 6px;white-space:nowrap}
+  body.mob #tab-tuner #tunerPane>.row .sound{padding:6px 2px;font-size:12px;line-height:1.15}
+  /* Metronome: kiri angka + geser, kanan tombol */
+  body.mob #tab-tuner .met:not([hidden]){flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto auto auto 1fr auto;gap:7px 16px}
+  body.mob #tab-tuner .met .metCard{grid-column:1;grid-row:1/4;display:flex;flex-direction:column;justify-content:center;padding:6px 12px}
+  body.mob #tab-tuner .met .metDots{margin-top:6px}
+  body.mob #tab-tuner .met #metRange{grid-column:1;grid-row:5}
+  body.mob #tab-tuner .met>.row:not(.metGoRow){grid-column:1;grid-row:4;align-self:end}
+  body.mob #tab-tuner .met>:is(.seg,.metAuto,.metGoRow){grid-column:2}
+  body.mob #tab-tuner .met .seg{grid-row:1}
+  body.mob #tab-tuner .met .metAuto{grid-row:2/5;align-self:start}
+  body.mob #tab-tuner .met .row .sound{padding:8px 6px}
+  body.mob #tab-tuner .met .seg button{padding:7px}
+  body.mob #tab-tuner .met .metGoRow{grid-row:5;margin:0 0 6px}
+  body.mob #tab-tuner .met .metGoRow #metGo{padding:9px;font-size:17px}
+  body.mob #tab-tuner .met .maRow select{padding:5px 6px}
+
+  /* layar masuk: kolom isian & tombol Masuk terlihat tanpa menggulir jauh */
+  body.mob .lgate{padding:calc(10px + var(--iT)) calc(16px + var(--iR)) calc(10px + var(--iB)) calc(16px + var(--iL))}
+  body.mob .lgBox{max-width:520px;padding:12px 18px}
+  body.mob .lgBox :is(.lgLogo,.lgSub){display:none}
+
+  /* Latihan: judul & titik langkah sebaris; langkah 5 dua kolom */
+  body.mob #tab-latih{height:calc(var(--mVh,100vh) - var(--mBot,54px) - 66px - var(--iT));gap:8px}
+  body.mob #mlatTop{display:flex;align-items:center;justify-content:center;gap:16px}
+  body.mob #mlatTop .mStepT{margin:0}
+  body.mob :is(#mlatNav){bottom:calc(var(--mBot,54px) + 9px)}
+  body.mob #pinst,body.mob #pmodeSeg,body.mob #mlatSrc{flex:1 1 auto !important;min-height:0;max-height:190px;margin-bottom:8px}
+  body.mob #tab-latih[data-lst="5"]:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto minmax(0,1fr);gap:6px 14px}
+  body.mob #tab-latih[data-lst="5"]>#mlatTop{grid-column:1/-1}
+  body.mob #tab-latih[data-lst="5"]>#pcfg{overflow:auto;padding:0 2px 6px;align-self:stretch}
+  body.mob #tab-latih[data-lst="5"] #pcfg .tempoCard{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:4px;padding:6px 10px}
+  body.mob #tab-latih[data-lst="5"] #pcfg .tempoCard label.chk{font-size:13px}
+  body.mob #tab-latih[data-lst="5"] #pcfg .tempoCard select{padding:4px 8px;min-width:0}
+  body.mob #tab-latih[data-lst="5"] #pgo{bottom:calc(var(--mBot,54px) + 9px);padding:9px 8px;font-size:15px}
+
+  /* Partitur: halaman awal berjajar; dialog instrumen berjajar */
+  body.mob #tab-score .snewRow{flex-direction:row;flex-wrap:wrap;gap:12px;margin-top:2px}
+  body.mob #tab-score .snewRow>button{flex:1 1 0;padding:clamp(18px,8vh,40px) 10px;font-size:19px}
+  body.mob #tab-score[data-mph="form"] #mscFormNav{bottom:calc(var(--mBot,54px) + 5px)}
+  body.mob #tab-score[data-mph="form"] #sinfo{padding:10px 12px}
+  body.mob #snewOv .pwBox{max-width:760px}
+  body.mob #snewOv h2{margin:0;font-size:20px}
+  body.mob #snewOv p{margin:0 0 8px}
+  body.mob #snewOv .instList{flex-direction:row;gap:12px;margin:0 0 14px}
+  body.mob #snewOv .instList button{flex:1;grid-template-columns:1fr;text-align:center;justify-items:center;align-content:center;padding:10px}
+  body.mob #snewOv .instList .ic{grid-row:auto;font-size:34px}
+  body.mob .pwBox{max-width:460px}
+  body.mob :is(#simgOv,#saudOv) .imgDrop{padding:8px 12px;gap:2px}
+  body.mob :is(#simgOv,#saudOv) .imgDrop .ic{display:none}
+  body.mob #saudOv .pwBox{max-width:620px;padding:10px 16px 12px}
+  body.mob .wxBox{max-width:1040px;padding:8px 12px;height:100%}
+  body.mob .wxBox h2{margin:0 0 4px;font-size:17px}
+  body.mob .wxBody{grid-template-columns:minmax(290px,1.2fr) minmax(0,1fr)}
+  body.mob .wxPrev{min-height:0;height:auto;padding:8px}
+
+  /* Menulis partitur: kertas di kiri, tuts piano & nilai not di kanan — semuanya terlihat sekaligus (dulu tuts piano ada di
+     bawah layar). --edH = tinggi kedua kolom; panel kanan menggulir sendiri. Kartu Putar/Rekam di bawahnya. */
+  body.mob #tab-score[data-mph="edit"]:not([hidden]){--edH:max(230px,calc(var(--mVh,100vh) - var(--iT) - var(--iB) - 72px));display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-auto-flow:dense;gap:8px 12px;align-items:start}
+  body.mob #tab-score[data-mph="edit"]>*,body.mob #tab-score[data-mph="edit"] :is(.sside,.smain,.spanel)>*{grid-column:1/-1;min-width:0}
+  body.mob #tab-score[data-mph="edit"] #sfree{order:-6}
+  body.mob #tab-score[data-mph="edit"] #mscBar{grid-column:1}
+  body.mob #tab-score[data-mph="edit"] #mscMode{grid-column:2;align-self:stretch}
+  body.mob #tab-score[data-mph="edit"] .smain>.board{grid-column:1;height:calc(var(--edH) - 38px);overflow:auto}
+  body.mob #tab-score[data-mph="edit"] .smain>#snav{grid-column:1;height:38px;flex-wrap:nowrap}
+  body.mob #tab-score[data-mph="edit"] .smain>.skb{grid-column:2;grid-row:span 2;max-height:var(--edH);overflow-y:auto}
+  body.mob .mEdBar>.chip{padding:8px 10px}
+  body.mob #tab-score[data-mph="edit"] #mscMode{gap:4px;flex-wrap:nowrap}
+  body.mob #tab-score[data-mph="edit"] #mscMode :is(.chip,.seg button){white-space:nowrap;font-size:clamp(10.5px,1.75vw,14px);padding:8px clamp(2px,.7vw,9px)}
+  body.mob #tab-score[data-mph="edit"] #mscMode .seg{min-width:0;flex:1 1 auto;padding:3px;gap:2px}
+  body.mob #tab-score[data-mph="edit"] #mscMode>.chip{flex:0 0 auto}
+  body.mob #tab-score[data-mph="edit"] #snav .chip{white-space:nowrap;padding:8px 2px;font-size:clamp(11px,1.75vw,14px)}
+  body.mob .mEdInfo{padding:3px 10px}
+}
+@media (orientation:landscape) and (max-height:400px) and (min-width:560px){
+  body.mob #tab-tuner .met:not([hidden]){gap:5px 14px}
+  body.mob #tab-tuner .met .metAuto{padding:6px 12px}
+  body.mob #tab-tuner .met .metGoRow{margin-bottom:4px}
+  body.mob #tab-tuner .met .metGoRow #metGo{padding:7px}
+  body.mob #tab-tuner .met .metGoRow .sound{padding:6px}
+  body.mob .arcGame{padding-top:calc(3px + var(--iT));padding-bottom:calc(6px + var(--iB))}
+  body.mob .agTop{min-height:36px}
+  body.mob .agIco{height:36px}
+  body.mob .arcGame .atitle{font-size:19px}
+  body.mob .agRow>button{padding-top:7px;padding-bottom:7px}
+  body.mob .agPage{gap:6px}
+  body.mob .agOpts{gap:6px}
+  body.mob .arcGame .tempoCard{padding:5px 12px;gap:2px 12px}
+  body.mob .agPlay{font-size:26px !important;padding:8px !important}
+  body.mob .mgIc{display:none}
+  body.mob .agHeroSvg svg{max-height:calc(100vh - 262px - var(--iT) - var(--iB))}
+  body.mob .pkeys.vp{height:88px}
+  body.mob .playbar{min-height:36px}
+  body.mob .pclose{width:38px;height:38px}
+}
 </style>
 </head>
 <body class="on-tuner">
@@ -12272,7 +12473,7 @@ function maSave(){ store.set('yg.metAuto',JSON.stringify(met.auto)); }
 function maFmt(s){ s=Math.max(0,Math.ceil(s)); return s>=60 ? Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) : s+' dtk'; }
 function maRender(){
   var a=met.auto, on=a.on;
-  $('#maOn').checked=on; $('#maRow').hidden=!on; $('#maStat').hidden=!on; $('#metPane').classList.toggle('autoOn',on);
+  $('#maOn').checked=on; $('#maRow').hidden=!on; $('#maStat').hidden=!on; $('#metPane').classList.toggle('autoOn',on); mobFitTuner();
   if(!on) return;
   var st=$('#maStat'), dir=a.to>=(met.on?met.autoFrom:met.bpm)?1:-1, done=met.on && met.bpm===a.to, txt;
   if(!met.on) txt=(met.autoLast? 'Terakhir sampai '+met.autoLast+' bpm. ' : '')+'Mulai '+met.bpm+' → '+a.to+' bpm, '+(dir>0?'+':'−')+a.step+' tiap '+maFmt(a.every);
@@ -12496,6 +12697,12 @@ function mobMeasure(){
   if(!mob.on) return;
   var t=$('.tabs'), r=t && t.getBoundingClientRect(), vh=window.innerHeight||640, root=document.documentElement.style;
   root.setProperty('--mVh',vh+'px');
+  /* keyboard HP terbuka = sedang mengetik & layar jauh lebih pendek dari biasanya (lebar sama) → menu bawah disembunyikan */
+  var w=window.innerWidth, ae=document.activeElement, ty=!!(ae && ae.matches && ae.matches('input:not([type=checkbox]):not([type=range]):not([type=file]),textarea'));
+  if(mob.fw!==w){ mob.fw=w; mob.fh=vh; } else if(vh>mob.fh) mob.fh=vh;
+  var kb=ty && vh<mob.fh-140; document.body.classList.toggle('kbOn',kb);
+  if(kb){ root.setProperty('--mBot','4px'); return; }
+  r=t && t.getBoundingClientRect();
   if(r && r.height>0) root.setProperty('--mBot',Math.max(0,Math.round(vh-r.top))+'px');
   mobFitTuner();
 }
@@ -12602,7 +12809,10 @@ function mobDrawPaper(host,s,fn,cur,ed){
   var svg=host.firstChild, L=drawScore.lay, h=svg ? parseFloat(svg.getAttribute('height'))||0 : 0;
   if(L && L.H && h){
     var k=h/L.H, lim=((L.n>3?0:L.head)+Math.min(3,L.n)*L.sysH+8)*k;
-    lim=Math.min(lim,Math.max(170,(window.innerHeight||640)*0.5));
+    var side=window.matchMedia && matchMedia('(orientation:landscape) and (max-height:600px) and (min-width:560px)').matches, bd=host.parentNode;
+    /* HP miring: kertas setinggi kolom kiri (tuts piano ada di kolom kanan) */
+    if(side && bd && bd.clientHeight>120) lim=Math.min(h,bd.clientHeight-16);
+    else lim=Math.min(lim,Math.max(170,(window.innerHeight||640)*0.5));
     host.style.maxHeight=Math.ceil(lim)+'px';
   }
   host.scrollTop=st;
@@ -12652,6 +12862,13 @@ function bindMobile(){
   });
   window.addEventListener('resize',mobApply);
   if(window.visualViewport) visualViewport.addEventListener('resize',mobMeasure);
+  /* lebar jam/poni/tombol sistem bisa berubah SESUDAH event resize (HP diputar, tombol sistem muncul) → ukur ulang */
+  if(window.ResizeObserver){
+    var pr0=document.createElement('div'); pr0.setAttribute('aria-hidden','true');
+    pr0.style.cssText='position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;box-sizing:content-box;width:env(safe-area-inset-top,0px);height:env(safe-area-inset-bottom,0px)';
+    document.body.appendChild(pr0); new ResizeObserver(function(){ mobMeasure(); }).observe(pr0);
+    new ResizeObserver(function(){ mobMeasure(); }).observe($('.tabs'));   /* menu bawah tampil lagi sesudah Arcade / menulis partitur */
+  }
   setTimeout(mobMeasure,300); setTimeout(mobMeasure,1500);
   try{ document.fonts.ready.then(mobMeasure); }catch(e){}
   if(window.matchMedia){ var mq=matchMedia(MOB_Q); if(mq.addEventListener) mq.addEventListener('change',mobApply); else if(mq.addListener) mq.addListener(mobApply); }
