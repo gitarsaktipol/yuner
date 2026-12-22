@@ -1,7 +1,7 @@
 const {chromium}=require('playwright-core'),fs=require('fs'),path=require('path'),audit=require('./audit'),{S,sleep}=require('./scenes');
 const ROOT=process.env.ROOT||'/home/user/yuner', OUT=process.env.OUT||'/tmp/uji/out';
 const V={ 'p-besar':[412,915,{top:40,bottom:48,left:0,right:0}], 'p-kecil':[360,640,{top:24,bottom:48,left:0,right:0}], 'p-gestur':[393,851,{top:48,bottom:24,left:0,right:0}],
- 'l-besar':[915,412,{top:24,bottom:0,left:40,right:48}], 'l-kecil':[640,360,{top:24,bottom:0,left:0,right:48}], 'l-gestur':[851,393,{top:24,bottom:24,left:48,right:0}], 'l-740':[740,360,{top:24,bottom:0,left:0,right:48}], 'nol-p':[412,860,{top:0,bottom:0,left:0,right:0}], 'nol-l':[740,360,{top:0,bottom:0,left:0,right:0}] };
+ 'l-besar':[915,412,{top:24,bottom:0,left:40,right:48}], 'l-kecil':[640,360,{top:24,bottom:0,left:0,right:48}], 'l-gestur':[851,393,{top:24,bottom:24,left:48,right:0}], 'l-740':[740,360,{top:24,bottom:0,left:0,right:48}], 'l-556':[556,332,{top:0,bottom:0,left:0,right:0}], 'nol-p':[412,860,{top:0,bottom:0,left:0,right:0}], 'nol-l':[740,360,{top:0,bottom:0,left:0,right:0}] };
 const pick=(process.argv[2]||Object.keys(V).join()).split(','), only=process.argv[3]&&new RegExp(process.argv[3]);
 const mime={'.html':'text/html','.js':'text/javascript','.png':'image/png','.woff2':'font/woff2','.mp3':'audio/mpeg','.webmanifest':'application/json','.json':'application/json'};
 (async()=>{ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--mute-audio','--no-sandbox','--autoplay-policy=no-user-gesture-required']}); const all={};

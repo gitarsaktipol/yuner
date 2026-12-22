@@ -512,7 +512,7 @@ body.lg-on .muteBtn{visibility:hidden}
 .wxPrev figcaption{font-size:12px;color:var(--muted);margin-top:6px}
 .wxSet .chips .chip{flex:1}
 /* laptop/PC: semua pengaturan muat tanpa gulir — tombol & jarak diperkecil, ukuran teks tetap (diminta Ferdi, Okt 2026) */
-@media (min-width:761px), (orientation:landscape) and (max-height:600px) and (min-width:560px){
+@media (min-width:761px), (orientation:landscape) and (max-height:600px) and (min-width:520px){
   /* ruang sisa dibagi rata di antara baris (tidak berhimpitan di atas, sisa kosong di bawah) */
   .wxSet{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(3px,calc(1vh - 3px),10px)}
   .wxSet .srecSet{flex-direction:row;align-items:center;gap:8px;margin-top:0}
@@ -2301,7 +2301,7 @@ body.mob .arcGame .tempoCard select{min-height:30px;padding:2px 6px}
 body.mob .play #pboard:has(.pkeys.vp:not([hidden])) #pmsg{display:none}
 
 /* ---------- HP dimiringkan: dua kolom, menu bawah tipis (tinggi layar hanya ±360 px) ---------- */
-@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+@media (orientation:landscape) and (max-height:600px) and (min-width:520px){
   body.mob .app{padding-top:6px;padding-left:max(18px,calc(10px + var(--iL)));padding-right:max(18px,calc(10px + var(--iR)))}
   body.mob:is(.on-tuner,.on-latih,.on-score,.on-lib) .app{padding-top:6px}
   body.mob .tabs{bottom:calc(5px + var(--iB));padding:3px;border-radius:20px}
@@ -2405,7 +2405,7 @@ body.mob .play #pboard:has(.pkeys.vp:not([hidden])) #pmsg{display:none}
   body.mob #tab-score[data-mph="edit"] #snav .chip{white-space:nowrap;padding:8px 2px;font-size:clamp(11px,1.75vw,14px)}
   body.mob .mEdInfo{padding:3px 10px}
 }
-@media (orientation:landscape) and (max-height:400px) and (min-width:560px){
+@media (orientation:landscape) and (max-height:400px) and (min-width:520px){
   body.mob #tab-tuner .met:not([hidden]){gap:5px 14px}
   body.mob #tab-tuner .met .metAuto{padding:6px 12px}
   body.mob #tab-tuner .met .metGoRow{margin-bottom:4px}
@@ -2425,6 +2425,16 @@ body.mob .play #pboard:has(.pkeys.vp:not([hidden])) #pmsg{display:none}
   body.mob .pkeys.vp{height:88px}
   body.mob .playbar{min-height:36px}
   body.mob .pclose{width:38px;height:38px}
+}
+/* HP kecil miring dengan tombol sistem di samping (lebar tersisa ±556 px) */
+@media (orientation:landscape) and (max-height:600px) and (min-width:520px) and (max-width:600px){
+  body.mob #tab-tuner #tunerPane>.row .stepper{gap:2px;padding:3px 4px;font-size:12px}
+  body.mob #tab-tuner #tunerPane>.row .stepper button{width:30px;height:30px}
+  body.mob #tab-tuner #tunerPane>.row .sound{flex:1 1 60px;font-size:11px}
+  body.mob .arcGame .tempoCard select{flex:1 1 0;min-width:0;width:0}
+  body.mob .arcGame .tempoCard label:not(.chk){width:100%;white-space:nowrap}
+  body.mob #custDurs b{white-space:normal;font-size:10px;text-align:center}
+  body.mob #mscPanel .chip{font-size:12px;padding-left:4px;padding-right:4px}
 }
 </style>
 </head>
@@ -12810,7 +12820,7 @@ function mobDrawPaper(host,s,fn,cur,ed){
   var svg=host.firstChild, L=drawScore.lay, h=svg ? parseFloat(svg.getAttribute('height'))||0 : 0;
   if(L && L.H && h){
     var k=h/L.H, lim=((L.n>3?0:L.head)+Math.min(3,L.n)*L.sysH+8)*k;
-    var side=window.matchMedia && matchMedia('(orientation:landscape) and (max-height:600px) and (min-width:560px)').matches, bd=host.parentNode;
+    var side=window.matchMedia && matchMedia('(orientation:landscape) and (max-height:600px) and (min-width:520px)').matches, bd=host.parentNode;
     /* HP miring: kertas setinggi kolom kiri (tuts piano ada di kolom kanan) */
     if(side && bd && bd.clientHeight>120) lim=Math.min(h,bd.clientHeight-16);
     else lim=Math.min(lim,Math.max(170,(window.innerHeight||640)*0.5));
