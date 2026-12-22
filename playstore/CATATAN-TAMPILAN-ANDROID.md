@@ -21,6 +21,7 @@ Dibaca sebelum mengubah tampilan HP. Pemeriksaan pertama: 22 Des 2026, versi 2.0
 | Arcade di layar 360 px | centang Tempo & PLAY terhimpit | muat |
 | HP kecil miring (tersisa 556 px, temuan emulator) | masih susunan tegak; Bunyikan nada & pilihan Arcade keluar layar | dua kolom, muat |
 | Mode Vokal dengan huruf HP diperbesar (temuan emulator) | tombol Urutan keluar layar | muat |
+| Arcade sesudah mengetik nama karakter (`fertune-v260`) | layar bergeser ke kiri, huruf A dan N di Pilih level terpotong | kembali lurus sendiri |
 | Layar masuk (miring) | tombol Masuk di bawah layar | terlihat |
 | Kebijakan Privasi di Pengaturan / Partitur Saya | tertutup menu | bisa digulir sampai terlihat |
 | Sesudah HP diputar / keluar Arcade | posisi tombol memakai ukuran lama | diukur ulang otomatis |
