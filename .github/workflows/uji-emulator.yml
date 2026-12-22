@@ -1,0 +1,48 @@
+# HANYA di branch uji-emulator (tidak masuk main): membuka aplikasi FerTune di emulator Android sungguhan, memotret semua layar
+# (tegak & miring), dan mencari tombol yang tertutup. Hasil didorong ke branch uji-hasil-<api>. Akun uji tiruan; server Supabase diblokir.
+name: Uji emulator
+on:
+  push:
+    branches: [uji-emulator]
+permissions:
+  contents: write
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {api: 34, cfg: 'besar,kecil'}
+          - {api: 36, cfg: 'besar,kecil'}
+          - {api: 36, cfg: 'gestur,hurufbesar'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - name: KVM & alat
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get install -y imagemagick >/dev/null
+          gh release download android-2.0.11 -p 'FerTune-uji-*.apk' -D /tmp/apk
+        env: {GH_TOKEN: '${{ github.token }}'}
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb install -g /tmp/apk/*.apk
+            ROOT=$PWD OUT=/tmp/hasil CFG=${{ matrix.cfg }} node uji/emu.js 2>&1 | tee /tmp/log.txt
+      - name: Simpan hasil
+        if: always()
+        run: |
+          B="uji-hasil-${{ matrix.api }}-$(echo '${{ matrix.cfg }}' | cut -d, -f1)"
+          mkdir -p /tmp/hasil && cp /tmp/log.txt /tmp/hasil/ || true
+          cd /tmp/hasil && git init -q -b "$B" && git config user.name uji && git config user.email uji@users.noreply.github.com
+          git add -A && git commit -qm "Hasil uji emulator" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$B"
