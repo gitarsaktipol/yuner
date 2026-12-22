@@ -1,0 +1,217 @@
+{
+  webview: 'Current WebView Update Service state,  Current WebView package (name, version): (com.google.android.webview, 133.0.6943.137)',
+  sdk: '16'
+}
+buka fetch failed
+buka fetch failed
+## gestur-potret latihan-2 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## gestur-potret latihan-3 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## gestur-potret partitur-home 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #snewBig   
+## gestur-potret partitur-alat-lain 412x839 aman 0,0,0,0
+    TEKS KELUAR #ssec button.chip "Chorus"   
+    TEKS KELUAR #ssec button.chip "Interlude"   
+## gestur-potret partitur-rekam 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #splay   
+## gestur-potret partitur-ekspor-format 412x839 aman 0,0,0,0
+    TERTUTUP #wxBal 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 554, 368, 587 ]
+    TERTUTUP #wxLast 5/5 <= #wxFmt small "gambar per halaman" [ 124, 593, 368, 646 ]
+## gestur-potret partitur-edit-gitar 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #splay   
+## gestur-potret partitur-form-vokal 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #mscFormGo   
+## gestur-potret partitur-saya 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #libNew   
+## gestur-potret partitur-saya-hapus 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #libDelYes   
+## gestur-potret setelan 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #setMenu button.setRow "❓BantuanPanduan ti"   
+## gestur-potret setelan-acct 412x839 aman 0,0,0,0
+    KECIL #delFb label.chk "Tidak lagi memakai" 344x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Fiturnya kurang se" 344x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Aplikasi sulit dip" 344x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Khawatir soal data" 344x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Ingin membuat akun" 344x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Alasan lain" 344x19  
+    KECIL #delFb input 16x16  
+## gestur-potret arcade-pemain-baru 863x360 aman 0,0,0,0
+    TEKS TERPOTONG #pNewOk   
+## gestur-potret arcade-ganti-nama 863x360 aman 0,0,0,0
+    TEKS TERPOTONG #agRenOk   
+## gestur-potret arcade-3 863x360 aman 0,0,0,0
+    TEKS TERPOTONG #arcNext3   
+## gestur-potret arcade-4 863x360 aman 0,0,0,0
+    KECIL #arcS4 select.tpBpm "Kecepatan tempo" 134x19  
+    KECIL #arcS4 select.tpMiss "Kalau salah" 222x19  
+## gestur-potret arcade-level 863x360 aman 0,0,0,0
+    TEKS TERPOTONG #agLvOk   
+## gestur-potret arcade-gitar 863x360 aman 0,0,0,0
+    KECIL #arcS4 select.tpBpm "Kecepatan tempo" 134x19  
+    KECIL #arcS4 select.tpMiss "Kalau salah" 222x19  
+    TEKS TERPOTONG #arcPlay   
+## gestur-lanskap latihan-5-acak 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #pgo   
+## gestur-lanskap latihan-5-custom 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #pgo   
+## gestur-lanskap latihan-4-partitur 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## gestur-lanskap latihan-5-partitur 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #pgo   
+## gestur-lanskap partitur-home 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #snewBig   
+## gestur-lanskap partitur-form-piano 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #mscFormGo   
+## gestur-lanskap partitur-edit-isi 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #splay   
+## gestur-lanskap partitur-alat-lain 412x839 aman 0,0,0,0
+    TEKS KELUAR #ssec button.chip "Chorus"   
+    TEKS KELUAR #ssec button.chip "Interlude"   
+## gestur-lanskap partitur-ekspor-format 412x839 aman 0,0,0,0
+    TERTUTUP #wxBal 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 554, 368, 587 ]
+    TERTUTUP #wxLast 5/5 <= #wxFmt small "gambar per halaman" [ 124, 593, 368, 646 ]
+## gestur-lanskap partitur-edit-vokal 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #splay   
+## gestur-lanskap partitur-saya 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #libNew   
+## gestur-lanskap setelan 412x839 aman 0,0,0,0
+    TEKS TERPOTONG #setMenu button.setRow "❓BantuanPanduan ti"   
+## gestur-lanskap setelan-acct 412x839 aman 0,0,0,0
+    KECIL #delFb label.chk "Tidak lagi memakai" 344x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Fiturnya kurang se" 344x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Aplikasi sulit dip" 344x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Khawatir soal data" 344x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Ingin membuat akun" 344x19  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Alasan lain" 344x19  
+    KECIL #delFb input 16x16  
+## gestur-lanskap arcade-1 863x360 aman 0,0,0,0
+    TEKS TERPOTONG #arcNext1   
+## gestur-lanskap arcade-4 863x360 aman 0,0,0,0
+    KECIL #arcS4 select.tpBpm "Kecepatan tempo" 134x19  
+    KECIL #arcS4 select.tpMiss "Kalau salah" 222x19  
+## gestur-lanskap arcade-gitar 863x360 aman 0,0,0,0
+    KECIL #arcS4 select.tpBpm "Kecepatan tempo" 134x19  
+    KECIL #arcS4 select.tpMiss "Kalau salah" 222x19  
+## hurufbesar-potret tuner 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #start   
+## hurufbesar-potret latihan-5-acak 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #pgo   
+## hurufbesar-potret latihan-4-custom 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## hurufbesar-potret latihan-5-custom 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #pgo   
+## hurufbesar-potret latihan-4-partitur 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## hurufbesar-potret latihan-5-partitur 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #pgo   
+## hurufbesar-potret latihan-1-pernah 412x815 aman 0,0,0,0
+    TEKS KELUAR #mlatQuick   
+## hurufbesar-potret partitur-form-piano 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #mscFormGo   
+## hurufbesar-potret partitur-alat-lain 412x815 aman 0,0,0,0
+    TEKS KELUAR #ssec button.chip "Chorus"   
+    TEKS KELUAR #ssec button.chip "Bridge"   
+    TEKS KELUAR #ssec button.chip "Interlude"   
+    TEKS TERPOTONG #splay   
+## hurufbesar-potret partitur-ekspor 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #wxGo   
+## hurufbesar-potret partitur-ekspor-format 412x815 aman 0,0,0,0
+    TERTUTUP #wxBal 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 508, 368, 544 ]
+    TERTUTUP #wxLast 5/5 <= #wxFmt button "🖼️ JPGgambar per " [ 124, 550, 368, 609 ]
+## hurufbesar-potret partitur-form-vokal 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #mscFormGo   
+## hurufbesar-potret partitur-edit-vokal 412x815 aman 0,0,0,0
+    LEBAR MELEBIHI LAYAR halaman 448>412  
+## hurufbesar-potret partitur-lirik 412x815 aman 0,0,0,0
+    LEBAR MELEBIHI LAYAR halaman 448>412  
+## hurufbesar-potret partitur-saya 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #libNew   
+## hurufbesar-potret partitur-saya-hapus 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #libDelYes   
+## hurufbesar-potret partitur-saya-playlist 412x815 aman 0,0,0,0
+    TERTUTUP #plNo 1/5 <= nav.tabs "Menu utama" [ 38, 671, 227, 733 ]
+    TERTUTUP #plYes 1/5 <= nav.tabs "Menu utama" [ 235, 671, 374, 733 ]
+## hurufbesar-potret setelan 412x815 aman 0,0,0,0
+    TEKS KELUAR #setMenu button.setRow "❓BantuanPanduan ti"   
+## hurufbesar-potret setelan-acct 412x815 aman 0,0,0,0
+    KECIL #delFb label.chk "Tidak lagi memakai" 344x22  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Fiturnya kurang se" 344x22  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Aplikasi sulit dip" 344x22  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Khawatir soal data" 344x22  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Ingin membuat akun" 344x22  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Alasan lain" 344x22  
+    KECIL #delFb input 16x16  
+## hurufbesar-potret arcade-4 815x384 aman 0,0,0,0
+    KECIL #arcS4 select.tpBpm "Kecepatan tempo" 150x21  
+    KECIL #arcS4 select.tpMiss "Kalau salah" 252x21  
+## hurufbesar-potret arcade-gitar 815x384 aman 0,0,0,0
+    KECIL #arcS4 select.tpBpm "Kecepatan tempo" 150x21  
+    KECIL #arcS4 select.tpMiss "Kalau salah" 252x21  
+## hurufbesar-lanskap tuner 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #start   
+## hurufbesar-lanskap latihan-5-acak 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #pgo   
+## hurufbesar-lanskap latihan-5-custom 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #pgo   
+## hurufbesar-lanskap latihan-4-partitur 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## hurufbesar-lanskap latihan-1-pernah 412x815 aman 0,0,0,0
+    TEKS KELUAR #mlatQuick   
+## hurufbesar-lanskap partitur-alat-lain 412x815 aman 0,0,0,0
+    TEKS KELUAR #ssec button.chip "Chorus"   
+    TEKS KELUAR #ssec button.chip "Bridge"   
+    TEKS KELUAR #ssec button.chip "Interlude"   
+## hurufbesar-lanskap partitur-ekspor 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #wxGo   
+## hurufbesar-lanskap partitur-ekspor-format 412x815 aman 0,0,0,0
+    TERTUTUP #wxBal 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 508, 368, 544 ]
+    TERTUTUP #wxLast 5/5 <= #wxFmt button "🖼️ JPGgambar per " [ 124, 550, 368, 609 ]
+    TEKS TERPOTONG #wxGo   
+## hurufbesar-lanskap partitur-form-gitar 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #mscFormGo   
+## hurufbesar-lanskap partitur-edit-gitar 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #splay   
+## hurufbesar-lanskap partitur-edit-vokal 412x815 aman 0,0,0,0
+    LEBAR MELEBIHI LAYAR halaman 448>412  
+## hurufbesar-lanskap partitur-lirik 412x815 aman 0,0,0,0
+    LEBAR MELEBIHI LAYAR halaman 448>412  
+## hurufbesar-lanskap partitur-saya-playlist 412x815 aman 0,0,0,0
+    TERTUTUP #plNo 1/5 <= nav.tabs "Menu utama" [ 38, 671, 227, 733 ]
+    TERTUTUP #plYes 1/5 <= nav.tabs "Menu utama" [ 235, 671, 374, 733 ]
+## hurufbesar-lanskap setelan 412x815 aman 0,0,0,0
+    TEKS KELUAR #setMenu button.setRow "❓BantuanPanduan ti"   
+## hurufbesar-lanskap setelan-acct 412x815 aman 0,0,0,0
+    KECIL #delFb label.chk "Tidak lagi memakai" 344x22  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Fiturnya kurang se" 344x22  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Aplikasi sulit dip" 344x22  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Khawatir soal data" 344x22  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Ingin membuat akun" 344x22  
+    KECIL #delFb input 16x16  
+    KECIL #delFb label.chk "Alasan lain" 344x22  
+    KECIL #delFb input 16x16  
+## hurufbesar-lanskap arcade-4 815x384 aman 0,0,0,0
+    KECIL #arcS4 select.tpBpm "Kecepatan tempo" 150x21  
+    KECIL #arcS4 select.tpMiss "Kalau salah" 252x21  
+## hurufbesar-lanskap arcade-gitar 815x384 aman 0,0,0,0
+    KECIL #arcS4 select.tpBpm "Kecepatan tempo" 150x21  
+    KECIL #arcS4 select.tpMiss "Kalau salah" 252x21  
