@@ -20,6 +20,7 @@ Dibaca sebelum mengubah tampilan HP. Pemeriksaan pertama: 22 Des 2026, versi 2.0
 | Pilihan mode Vokal di HP 360 px | baris melebar keluar layar | muat |
 | Arcade di layar 360 px | centang Tempo & PLAY terhimpit | muat |
 | HP kecil miring (tersisa 556 px, temuan emulator) | masih susunan tegak; Bunyikan nada & pilihan Arcade keluar layar | dua kolom, muat |
+| Mode Vokal dengan huruf HP diperbesar (temuan emulator) | tombol Urutan keluar layar | muat |
 | Layar masuk (miring) | tombol Masuk di bawah layar | terlihat |
 | Kebijakan Privasi di Pengaturan / Partitur Saya | tertutup menu | bisa digulir sampai terlihat |
 | Sesudah HP diputar / keluar Arcade | posisi tombol memakai ukuran lama | diukur ulang otomatis |
@@ -30,6 +31,7 @@ Semua hanya di HP (`body.mob`). Tampilan PC diperiksa identik piksel: 9 layar ×
 - [ ] Pengaturan › Izin alat musik masih menulis "izin Chrome"; di aplikasi seharusnya "izin HP".
 - [ ] Hapus akun: kotak pilihan alasan masih kecil (13 px); barisnya sudah lebih tinggi sehingga mudah diketuk.
 - [ ] Layar 640×360 (sangat kecil) miring: cord, lirik, dan urutan birama menyisakan sedikit ruang untuk kertas; perlu digulir.
+- [ ] Huruf HP diperbesar 115%: tulisan "Interlude" di Struktur lagu masih sedikit melewati tombolnya.
 - [ ] Dialog audio di layar miring setinggi 360 px: tombol Tutup perlu sedikit digulir.
 - [ ] PC: dialog Playlist / Hapus partitur berada di bawah menu utama (dalam `.app` z-index 1). HP sudah diperbaiki.
 - [ ] Belum diperiksa: tema Dark & Biru Laut, tablet, HP lipat, kartu Langganan versi gratis, keyboard HP saat mengetik.
@@ -46,7 +48,7 @@ Alat ada di branch **`uji-emulator`** folder `uji/` (JANGAN digabung ke `main`).
 - **Emulator Android sungguhan**: salin `index.html` & `sw.js` ke branch itu lalu push. GitHub Actions "Uji emulator" (±15 menit)
   menjalankan APK uji di Android 14 dan 16, memotret semua layar, dan mendorong hasil ke branch `uji-hasil-sesudah-<api>-<ukuran>`
   (`log.txt`, foto). Akun uji tiruan, Supabase diblokir.
-- **Simulasi cepat (±2 menit per ukuran)**: `node uji/lokal.js p-besar,l-kecil` (Playwright; meniru jarak jam/poni/tombol sistem).
+- **Simulasi cepat (±2 menit per ukuran)**: `node uji/lokal.js p-besar,l-kecil` (Playwright; meniru jarak jam/poni/tombol sistem; `BESAR=1` = huruf HP 115%).
   `node uji/pc.js` = PC harus identik, `node uji/putar.js p-besar` = HP diputar bolak-balik.
 - `TEKS TERPOTONG` pada tombol merah (`#start`, `#splay`, `#pgo`) = kilau animasi, bukan masalah.
   `TERTUTUP … <= #wxFmt` = menu format unduh yang memang menutupi pengaturan.
