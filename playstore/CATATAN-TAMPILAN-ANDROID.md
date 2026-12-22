@@ -19,6 +19,7 @@ Dibaca sebelum mengubah tampilan HP. Pemeriksaan pertama: 22 Des 2026, versi 2.0
 | Menulis partitur (miring) | hanya kertas terlihat, tuts piano di bawah layar | kertas di kiri, tuts & nilai not di kanan |
 | Pilihan mode Vokal di HP 360 px | baris melebar keluar layar | muat |
 | Arcade di layar 360 px | centang Tempo & PLAY terhimpit | muat |
+| HP kecil miring (tersisa 556 px, temuan emulator) | masih susunan tegak; Bunyikan nada & pilihan Arcade keluar layar | dua kolom, muat |
 | Layar masuk (miring) | tombol Masuk di bawah layar | terlihat |
 | Kebijakan Privasi di Pengaturan / Partitur Saya | tertutup menu | bisa digulir sampai terlihat |
 | Sesudah HP diputar / keluar Arcade | posisi tombol memakai ukuran lama | diukur ulang otomatis |
@@ -37,7 +38,7 @@ Semua hanya di HP (`body.mob`). Tampilan PC diperiksa identik piksel: 9 layar ×
 ## Aturan supaya tidak terulang
 - Tombol `position:fixed/absolute` baru di HP wajib memakai `--iT --iR --iB --iL` (jarak sistem atas/kanan/bawah/kiri) dan,
   bila di atas menu bawah, `--mBot`.
-- Aturan posisi miring ditaruh di `@media (orientation:landscape) and (max-height:600px) and (min-width:560px)`.
+- Aturan posisi miring ditaruh di `@media (orientation:landscape) and (max-height:600px) and (min-width:520px)` (HP 640 px dengan tombol sistem di samping tinggal 556 px).
 - Tinggi setelah dikurangi menu dan jam di HP kecil miring hanya ±250 px: selalu uji 640×360 dan 740×360.
 
 ## Cara menguji
