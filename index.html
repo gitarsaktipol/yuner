@@ -7807,6 +7807,10 @@ function bindPracticeOpts(){
     if(pr.src==='custom' && pr.score){ pr.score.key=pr.key; pr.score.notes.forEach(function(n){ if(n.m!==null) n.a=spellIn(n.m,pr.key); }); newRound(true); }
     else newRound();
   });
+  /* mengetik nama karakter membuat Android menggeser layar Arcade (hiasan not lebih lebar dari layar) dan tidak kembali */
+  var agBox=$('#tab-arcade');
+  agBox.addEventListener('scroll',function(){ if(agBox.scrollLeft) agBox.scrollLeft=0; });
+  agBox.addEventListener('focusout',function(){ setTimeout(function(){ if(!agBox.contains(document.activeElement) || !/^(INPUT|SELECT)$/.test(document.activeElement.tagName)) agBox.scrollTop=0; },60); });
   $('#parcLetter').addEventListener('click',function(e){ var b=e.target.closest('button[data-l]'); if(!b) return; if(!freeLetterOk(parseInt(b.getAttribute('data-l'),10))){ showPaywall('arcade'); return; } pr.arcLetter=parseInt(b.getAttribute('data-l'),10); arcSave(); syncPracticeOpts(); renderArcade(); });
   $('#parcSub').addEventListener('click',function(e){ var b=e.target.closest('button[data-s]'); if(!b) return; pr.arcSub=parseInt(b.getAttribute('data-s'),10); arcSave(); syncPracticeOpts(); renderArcade(); });
   $('#custMeasures').addEventListener('change',function(e){ pr.custMeasures=parseInt(e.target.value,10); store.set('yg.custMeasures',String(pr.custMeasures)); newRound(); });
