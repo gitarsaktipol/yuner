@@ -1,6 +1,6 @@
 // Yuner service worker — supaya bisa jalan offline.
 // Setiap kali kamu mengubah index.html, naikkan angka versi ini (v1 -> v2, dst).
-const CACHE = 'fertune-v260';
+const CACHE = 'fertune-v261';
 const PRECACHE = [
   './',
   './index.html',
@@ -41,6 +41,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   const sameOrigin = url.origin === self.location.origin;
   if (!sameOrigin) return;
+  if (url.pathname.endsWith('/app-version.json')) return;   // update wajib: selalu dari server, jangan dari cache
 
   // File sendiri dicek ulang ke server (no-cache) supaya pembaruan cepat terlihat.
   const netReq = req.mode === 'navigate' ? new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' })

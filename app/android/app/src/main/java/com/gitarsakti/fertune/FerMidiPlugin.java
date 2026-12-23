@@ -19,8 +19,10 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Keyboard MIDI lewat kabel USB (OTG) / Bluetooth memakai MIDI bawaan Android (android.media.midi).
@@ -33,6 +35,7 @@ public class FerMidiPlugin extends Plugin {
     private MidiManager mm;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Map<Integer, Open> open = new HashMap<>();
+    private final Set<Integer> opening = new HashSet<>();   // sedang dibuka (jangan dibuka dua kali)
     private boolean started = false;
 
     private static class Open {
@@ -72,8 +75,9 @@ public class FerMidiPlugin extends Plugin {
         if (!started) {
             started = true;
             mm.registerDeviceCallback(cb, main);
-            for (MidiDeviceInfo info : mm.getDevices()) openDevice(info);
         }
+        // Dipanggil lagi saat "Cari ulang" / aplikasi kembali dibuka: keyboard yang tadi gagal dibuka dicoba lagi
+        for (MidiDeviceInfo info : mm.getDevices()) openDevice(info);
         JSObject r = new JSObject();
         r.put("devices", devicesJson());
         call.resolve(r);
@@ -117,13 +121,31 @@ public class FerMidiPlugin extends Plugin {
     }
 
     private void openDevice(final MidiDeviceInfo info) {
+        openDevice(info, 3);
+    }
+
+    /** Android kadang belum siap tepat sesudah kabel dicolok (device/port null): dicoba lagi beberapa kali. */
+    private void retry(final MidiDeviceInfo info, final int left) {
+        if (left <= 0) return;
+        main.postDelayed(() -> {
+            for (MidiDeviceInfo d : mm.getDevices()) if (d.getId() == info.getId()) openDevice(d, left - 1);
+        }, 700);
+    }
+
+    private void openDevice(final MidiDeviceInfo info, final int left) {
         // "Output port" perangkat = data DARI keyboard KE aplikasi
         if (info.getOutputPortCount() < 1) return;
         synchronized (open) {
-            if (open.containsKey(info.getId())) return;
+            if (open.containsKey(info.getId()) || !opening.add(info.getId())) return;
         }
         mm.openDevice(info, device -> {
-            if (device == null) return;
+            synchronized (open) {
+                opening.remove(info.getId());
+            }
+            if (device == null) {
+                retry(info, left);
+                return;
+            }
             Open o = new Open();
             o.info = info;
             o.device = device;
@@ -140,6 +162,11 @@ public class FerMidiPlugin extends Plugin {
                     }
                 });
                 o.ports.add(port);
+            }
+            if (o.ports.isEmpty()) {
+                try { device.close(); } catch (IOException ignored) {}
+                retry(info, left);
+                return;
             }
             synchronized (open) {
                 open.put(info.getId(), o);
