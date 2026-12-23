@@ -29,6 +29,8 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import com.google.android.play.core.appupdate.AppUpdateManagerFactory;
+import com.google.android.play.core.install.model.UpdateAvailability;
 import org.json.JSONException;
 
 /**
@@ -46,8 +48,41 @@ public class FerDevicePlugin extends Plugin {
             r.put("version", pi.versionName);
             r.put("build", Build.VERSION.SDK_INT >= 28 ? pi.getLongVersionCode() : pi.versionCode);
         } catch (Exception ignored) {}
+        r.put("package", getContext().getPackageName());
         r.put("midi", getContext().getPackageManager().hasSystemFeature(PackageManager.FEATURE_MIDI));
         call.resolve(r);
+    }
+
+    /** Update wajib: tanya Google Play apakah ada versi baru untuk pengguna ini → {available, code}. */
+    @PluginMethod
+    public void updateInfo(PluginCall call) {
+        try {
+            AppUpdateManagerFactory.create(getContext()).getAppUpdateInfo()
+                .addOnSuccessListener(i -> {
+                    int a = i.updateAvailability();
+                    JSObject r = new JSObject();
+                    r.put("available", a == UpdateAvailability.UPDATE_AVAILABLE || a == UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS);
+                    r.put("code", i.availableVersionCode());
+                    call.resolve(r);
+                })
+                .addOnFailureListener(e -> call.reject("Play: " + e.getMessage()));
+        } catch (Exception e) {
+            call.reject("Play: " + e.getMessage());
+        }
+    }
+
+    /** Membuka halaman FerTune di aplikasi Play Store. */
+    @PluginMethod
+    public void openStore(PluginCall call) {
+        Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.gitarsakti.fertune"));
+        i.setPackage("com.android.vending");
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            getContext().startActivity(i);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("Play Store tidak ada");
+        }
     }
 
     @PluginMethod
