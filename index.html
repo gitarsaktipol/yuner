@@ -1749,6 +1749,23 @@ body.on-arcade .tabs,body.on-arcade .instCard{display:none!important}   /* seper
 @keyframes mtIn{ from{opacity:0;transform:translate(-50%,-30px) scale(.8)} to{opacity:1;transform:translate(-50%,0) scale(1)} }
 .asum{text-align:center;font-weight:700}
 /* Halaman bukit Arcade: karakter naik dari level ke level, nilai muncul saat dilewati */
+/* Tamat satu huruf: skor stage 1-9 terbang bergabung (showTally) */
+.ptally{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,2.6vmin,18px);overflow:hidden;
+  padding:calc(8px + var(--iT,0px)) calc(16px + var(--iR,0px)) calc(8px + var(--iB,0px)) calc(16px + var(--iL,0px));color:#3B3355}
+.ptally[hidden]{display:none}.ptally.dk{color:#fff}
+.ptally h2{margin:0;font-size:clamp(20px,7.4vmin,44px);font-weight:900;line-height:1.1;animation:gradeIn .6s var(--bounce) both}
+.ptlRow{display:flex;gap:clamp(4px,1.4vmin,12px);justify-content:center;width:100%;max-width:900px}
+.tlc{flex:1 1 0;min-width:0;max-width:86px;box-sizing:border-box;border-radius:clamp(10px,3.4vmin,18px);background:var(--surf);color:var(--ink);border:3px solid var(--dSky);text-align:center;padding:clamp(4px,1.6vmin,10px) 0;opacity:0;will-change:transform,opacity}
+.tlc small{display:block;font-size:clamp(11px,3.2vmin,15px);font-weight:800;color:var(--muted)}
+.tlc b{display:block;font-size:clamp(17px,5.6vmin,28px);font-weight:900;line-height:1.1}
+.tlc.ful{border-color:#FFB300}.tlc.no{border-color:var(--line)}
+.ptlSum{position:relative;display:flex;align-items:center;gap:10px;background:var(--surf);color:var(--ink);border:4px solid #FFB300;border-radius:99px;padding:clamp(2px,1vmin,8px) clamp(20px,7vmin,44px);font-weight:900;font-size:clamp(32px,14vmin,80px);line-height:1.15;box-shadow:0 6px 0 #F2A900}
+.ptlX2{font-style:normal;font-size:.36em;color:#fff;background:linear-gradient(90deg,#E5397F,#C96A00);border-radius:14px;padding:4px 12px;animation:gradeIn .6s var(--bounce) both}
+.ptlX2[hidden]{display:none}
+.ptlTot{margin:0;font-size:clamp(15px,4.6vmin,24px);font-weight:800;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s var(--bounce)}
+.ptlTot.in{opacity:1;transform:none}
+.ptlGo{width:auto;flex:none;padding:10px 24px;font-size:clamp(15px,4.6vmin,20px);position:relative;z-index:2}
+.ptlFw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .phill{position:absolute;left:0;right:0;bottom:0;top:calc(46px + env(safe-area-inset-top,0px));z-index:6;display:flex;flex-direction:column;background:linear-gradient(var(--hillTop),var(--bg) 75%);overflow:hidden;animation:popIn .45s var(--bounce)}
 .phill svg{flex:1;min-height:0;width:100%;display:block}
 .phill .hcap{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-weight:800;font-size:clamp(16px,4.6vh,26px);color:var(--ink);padding:0 130px;pointer-events:none;text-shadow:0 0 6px #fff,0 0 6px #fff}
@@ -2704,6 +2721,7 @@ body.mob .play #pboard:has(.pkeys.vp:not([hidden])) #pmsg{display:none}
   <div class="pstage" id="pstage"></div>
   <div class="phill" id="phill" hidden><svg id="phsvg" viewBox="0 0 800 340" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><div class="hscore" id="hscore"><span aria-hidden="true">⭐</span> <b id="hscoreV">0</b><i class="hbonus" id="hbonus" hidden>BONUS ×2</i></div><canvas class="hfw" id="hfw"></canvas><div class="hperf" id="hperf" hidden>PERFECT!</div><div class="hcap" id="hcap"></div><button class="start hgo" id="hgo" type="button">Lanjut ▶</button></div>
   <div class="pquit" id="pquit" hidden role="alertdialog" aria-modal="true" aria-labelledby="pqT"><div class="pqbox"><h3 id="pqT">⏸ Permainan dijeda</h3><p>Lanjut main, ulang dari awal, atau keluar?</p><div class="row"><button class="sound" id="pqNo" type="button">▶ Lanjutkan</button><button class="sound" id="pqRe" type="button">↺ Mulai dari awal</button><button class="start" id="pqYes" type="button">Keluar</button></div></div></div>
+  <div class="ptally" id="ptally" hidden><canvas class="ptlFw" id="ptlFw" aria-hidden="true"></canvas><h2 id="ptlT"></h2><div class="ptlRow" id="ptlRow"></div><div class="ptlSum" id="ptlSum"><span aria-hidden="true">⭐</span><span id="ptlV">0</span><i class="ptlX2" id="ptlX2" hidden>PERFECT ×2</i></div><p class="ptlTot" id="ptlTot"></p><button class="start ptlGo" id="ptlGo" type="button">Lanjut ▶</button></div>
   <div class="pgrade" id="pgrade" hidden aria-hidden="true"><canvas id="pfw"></canvas><div class="gv" id="pgv"></div><div class="gm" id="pgm"></div><div class="gx2" id="pgx2" hidden></div></div>
   <div class="connSheet" id="pconnSheet" hidden>
     <button class="sound" id="pconnClose" type="button">✕ Tutup</button>
@@ -2763,7 +2781,7 @@ body.mob .play #pboard:has(.pkeys.vp:not([hidden])) #pmsg{display:none}
     <h2 class="atitle">Karakter baru</h2>
     <div class="chars agChars" id="pchars" role="group" aria-label="Pilih tampilan"></div>
     <div class="agRow">
-      <input class="txt" id="pnewName" type="text" maxlength="12" placeholder="Nama karakter baru" autocomplete="off" aria-label="Nama karakter baru">
+      <input class="txt" id="pnewName" type="text" enterkeyhint="done" maxlength="12" placeholder="Nama karakter baru" autocomplete="off" aria-label="Nama karakter baru">
       <button class="sound" id="pNewNo" type="button">Batal</button>
       <button class="start agGo" id="pNewOk" type="button">Mulai dari A1</button>
     </div>
@@ -2771,7 +2789,7 @@ body.mob .play #pboard:has(.pkeys.vp:not([hidden])) #pmsg{display:none}
   <div class="astep agPage agSub" id="agRenPg" hidden>
     <h2 class="atitle">Ganti nama karakter</h2>
     <div class="agRow">
-      <input class="txt" id="pcharName" type="text" maxlength="12" placeholder="Nama karakter" autocomplete="off" aria-label="Nama karakter">
+      <input class="txt" id="pcharName" type="text" enterkeyhint="done" maxlength="12" placeholder="Nama karakter" autocomplete="off" aria-label="Nama karakter">
       <button class="start agGo" id="agRenOk" type="button">Simpan ✓</button>
     </div>
   </div>
@@ -6522,8 +6540,7 @@ function advanceArcadeLevel(){
   /* versi gratis: selesai A9 = tetap di A9, tawarkan Premium (permainan dijeda) */
   if(pr.arcSub>=9 && !freeLetterOk(pr.arcLetter+1)){
     pr.arcSub=9; arcSave();
-    setTimeout(function(){ if(pr.playing && !pr.paused) askQuit(); showPaywall('arcadeDone'); },2600);
-    return;
+    return true;   /* tawaran Premium tampil sesudah kumpulan skor (arcAfterHill) */
   }
   pr.arcSub++;
   if(pr.arcSub>9){ pr.arcSub=1; pr.arcLetter=Math.min(pr.arcLetter+1,ARC_LETTERS.length-1); }
@@ -7151,7 +7168,19 @@ function buildChars(){
     buildChars();
   }); });
 }
+/* Tutup keyboard HP (keluhan Ferdi, 23 Des 2026: sesudah menulis nama karakter keyboard muncul terus). Tombol ✓/Enter di
+   keyboard dulu tidak melakukan apa-apa, dan kotak nama yang disembunyikan tidak selalu menutup keyboard di Android. */
+function kbHide(){
+  var a=document.activeElement;
+  if(a && a.matches && a.matches('input,textarea')){ a.blur(); if(window.FTNative && FTNative.hideKeyboard) FTNative.hideKeyboard(); }
+}
 function bindPlayers(){
+  ['#pcharName','#pnewName'].forEach(function(q){
+    $(q).addEventListener('keydown',function(e){ if(e.key!=='Enter' || e.isComposing) return; e.preventDefault(); kbHide(); if(q==='#pcharName') $('#agRenOk').click(); });
+  });
+  /* ketuk di luar kotak nama = selesai mengetik (tombol: sesudah kliknya sampai, supaya tombol tidak bergeser duluan) */
+  $('#tab-arcade').addEventListener('pointerdown',function(e){ if(!e.target.closest('input,button,label,select')) kbHide(); });
+  $('#tab-arcade').addEventListener('click',function(e){ if(!e.target.closest('input')) kbHide(); });
   $('#pcharName').addEventListener('input',function(e){
     var l=loadPlayers(), id=activePlayer().id; l.forEach(function(x){ if(x.id===id) x.name=e.target.value; }); savePlayers(l);
     var b=$('#pplayers [aria-pressed="true"]'); if(b && b.firstChild){ /* nama di chip diperbarui saat selesai mengetik */ }
@@ -7208,6 +7237,7 @@ function hideHill(){
   hillT.forEach(clearTimeout); hillT=[]; cancelAnimationFrame(hillRaf); cancelAnimationFrame(scRaf); hillDone=null;
   var hp=$('#hperf'); if(hp) hp.hidden=true; var fw=$('#hfw'); if(fw){ cancelAnimationFrame(fwRaf); fw.width=fw.width; }
   var h=$('#phill'); if(h) h.hidden=true;
+  cancelAnimationFrame(tallyRaf); var ty=$('#ptally'); if(ty && !ty.hidden){ ty.hidden=true; cancelAnimationFrame(fwRaf); }
   var pp=$('#pplay'); if(pp) pp.classList.remove('hillOn');
 }
 function arcRes(){ var r=activePlayer().res; return (r&&typeof r==='object')?r:{}; }
@@ -7478,6 +7508,69 @@ function showHill(played,pct,cb,opt){
   }
   hillT.push(setTimeout(step,500));
 }
+/* ===== Tamat satu huruf (stage 9): skor stage 1-9 dikumpulkan (diminta Ferdi, 23 Des 2026: dulu dari A9 ke B1 tidak
+   terasa ada bedanya). Kartu A1..A9 muncul satu per satu, terbang bergabung ke bintang, jumlahnya menghitung naik,
+   lalu dijumlahkan ke skor total. Hanya transform/opacity; posisi dari offsetLeft/Top supaya tepat juga di layar yang
+   diputar 90 derajat. Tampil sesudah halaman gunung, berapa pun nilainya. Dibersihkan hideHill(). */
+var tallyRaf=0;
+function tallyCount(el,from,to,ms){
+  var t0=performance.now(); cancelAnimationFrame(tallyRaf);
+  (function f(now){ var k=Math.max(0,Math.min(1,(now-t0)/ms)); el.textContent=fmtScore(Math.round(from+(to-from)*(1-Math.pow(1-k,3)))); if(k<1) tallyRaf=requestAnimationFrame(f); })(t0);
+}
+function showTally(L,cb){
+  var box=$('#ptally'), pl=activePlayer(), res=pl.res||{}, x2=!!((pl.bonus||{})[L]), th=arcTheme(L), fin=false, sum=0, vals=[], i;
+  var calm=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for(i=0;i<9;i++){ var v=res[L*9+i]; vals.push(v==null?null:(v|0)); sum+=(v|0); }
+  var all=sum*(x2?2:1), total=arcTotal(), ch=ARC_LETTERS[L], last=L>=ARC_LETTERS.length-1;
+  box.style.background='linear-gradient('+th.sky[0]+','+th.sky[1]+')'; box.classList.toggle('dk',!!th.dark);
+  $('#ptlT').textContent='Level '+ch+' tamat! 🎉';
+  $('#ptlRow').innerHTML=vals.map(function(v,k){ return '<div class="tlc'+(v===null?' no':(v>=100?' ful':''))+'"><small>'+ch+(k+1)+'</small><b>'+(v===null?'–':v)+'</b></div>'; }).join('');
+  var sumEl=$('#ptlV'), orb=$('#ptlSum'), x2El=$('#ptlX2'), tot=$('#ptlTot'), go=$('#ptlGo');
+  sumEl.textContent='0'; x2El.hidden=true; tot.classList.remove('in');
+  tot.innerHTML='Skor total '+charName().replace(/[<&]/g,'')+' <b>⭐ '+fmtScore(total)+'</b>';
+  go.textContent = last || !freeLetterOk(L+1) ? 'Lanjut ▶' : 'Lanjut ke '+ARC_LETTERS[L+1]+'1 ▶';
+  box.hidden=false; $('#pplay').classList.add('hillOn');
+  function at(ms,fn){ hillT.push(setTimeout(fn,ms)); }
+  function end(){ if(fin) return; fin=true; hideHill(); if(cb) cb(); }
+  go.onclick=end;
+  function finale(){
+    tot.classList.add('in');
+    if(calm) return;
+    if(!sfxMuted()) try{ var c=ac(), t=c.currentTime; [60,64,67,72].forEach(function(m,k){ pluck(m,t+k*.05,1.1,null,.5); }); pluck(84,t+.22,.9,null,.4); }catch(e){}
+    fireworks($('#ptlFw'),6,['#FF6FA8','#FFD23F','#4ED8A0','#4AB3FF','#A78BFA','#fff']);
+    try{ if(navigator.vibrate) navigator.vibrate([40,40,90]); }catch(e){}
+  }
+  function bonus(){ if(x2){ x2El.hidden=false; tallyCount(sumEl,sum,all,600); } }
+  var cards=Array.prototype.slice.call($('#ptlRow').children);
+  if(calm){ cards.forEach(function(e){ e.style.opacity=1; }); sumEl.textContent=fmtScore(all); x2El.hidden=!x2; tot.classList.add('in'); at(4500,end); return; }
+  /* titik tujuan = tengah kotak jumlah, dalam koordinat kotak ini (bukan koordinat layar) */
+  function mid(e){ var x=e.offsetWidth/2, y=e.offsetHeight/2; while(e && e!==box){ x+=e.offsetLeft; y+=e.offsetTop; e=e.offsetParent; } return {x:x,y:y}; }
+  var goal=mid(orb), run=0, IN=170, FLY=230, t1=500+9*IN+350;
+  cards.forEach(function(e,k){
+    at(300+k*IN,function(){
+      e.style.opacity=1;
+      e.animate([{transform:'translateY(26px) scale(.4)',opacity:0},{transform:'translateY(-6px) scale(1.12)',opacity:1,offset:.65},{transform:'none',opacity:1}],{duration:340,easing:'ease-out'});
+      if(vals[k]!==null) hillDing(k,vals[k]);
+    });
+    at(t1+k*FLY,function(){
+      var p=mid(e), dx=goal.x-p.x, dy=goal.y-p.y, from=run; run+=(vals[k]|0); var to=run;
+      e.style.opacity=0; e.style.position='relative'; e.style.zIndex=5;
+      e.animate([{transform:'none',opacity:1},{transform:'translate('+(dx*.25)+'px,'+(dy*.1-26)+'px) scale(1.15)',opacity:1,offset:.35},{transform:'translate('+dx+'px,'+dy+'px) scale(.3)',opacity:.9}],{duration:460,easing:'ease-in'});
+      at(440,function(){
+        tallyCount(sumEl,from,to,200);
+        orb.animate([{transform:'scale(1)'},{transform:'scale('+(1.08+k*.012)+')'},{transform:'scale(1)'}],{duration:220});
+        if(!sfxMuted()) try{ pluck(67+[0,2,4,5,7,9,11,12,14][k],ac().currentTime,.35,null,.5); }catch(e2){}
+      });
+    });
+  });
+  var t2=t1+9*FLY+520;
+  at(t2,bonus); at(t2+(x2?750:150),finale); at(t2+(x2?5000:4200),end);
+}
+/* sesudah gunung: tamat satu huruf -> kumpulan skor, lalu soal berikutnya (versi gratis di A9: tawaran Premium sesudahnya) */
+function arcAfterHill(played,lock){
+  var next=whenPlaying(function(){ syncPracticeOpts(); newRound(); if(lock){ askQuit(); showPaywall('arcadeDone'); } });
+  return whenPlaying(function(){ if(played%9===8) showTally(Math.floor(played/9),next); else next(); });
+}
 /* Not terakhir sudah dimainkan: tunggu sampai NILAI NADANYA habis baru selesai (diminta Ferdi, Okt 2026: not akhir 4 ketuk
    dulu langsung selesai begitu disentuh). Tempo: garis berjalan sampai ujung lagu (tempoLoop). Tanpa Tempo: tunggu
    panjang not terakhir menurut tempo latihan (pr.bpm). Selama menunggu, penilaian berhenti (pr.ending). */
@@ -7529,10 +7622,10 @@ function finishRound(){
     setTimeout(function(){ board.classList.remove('glow'); },1400);
     if(pr.src==='arcade'){
       $('#psumD').textContent+=' Naik ke level berikutnya...';
-      advanceArcadeLevel(); /* level naik langsung disimpan, supaya bisa dilanjutkan walau keluar di tengah */
+      var lock=advanceArcadeLevel(); /* level naik langsung disimpan, supaya bisa dilanjutkan walau keluar di tengah */
       /* Gunung tampil: stage 9 tamat (wajib), atau 100 pertama setelah nilai bukan-100. 100 berturut-turut: langsung lanjut
          (stage yang dilewati itu nanti ikut didaki saat gunung tampil berikutnya). */
-      if(played%9===8 || !was100) autoT=setTimeout(whenPlaying(function(){ showHill(played,pct,whenPlaying(function(){ syncPracticeOpts(); newRound(); }),perf); }),2000);
+      if(played%9===8 || !was100) autoT=setTimeout(whenPlaying(function(){ showHill(played,pct,arcAfterHill(played,lock),perf); }),2000);
       else autoT=setTimeout(whenPlaying(function(){ syncPracticeOpts(); newRound(); }),2200);
     } else {
       /* Semua mode: benar 100% -> otomatis ganti soal baru */
@@ -7544,7 +7637,7 @@ function finishRound(){
        Okt 2026); nilainya tercatat, dan PERFECT huruf itu hanya kalau 9 level semuanya 100. */
     practiceMiss();
     $('#psumD').textContent+= pr.src==='arcade' ? ' Lanjut ke level berikutnya...' : ' Soal baru...';
-    if(pr.src==='arcade'){ advanceArcadeLevel(); autoT=setTimeout(whenPlaying(function(){ showHill(played,pct,whenPlaying(function(){ syncPracticeOpts(); newRound(); })); }),1700); }
+    if(pr.src==='arcade'){ var lock=advanceArcadeLevel(); autoT=setTimeout(whenPlaying(function(){ showHill(played,pct,arcAfterHill(played,lock)); }),1700); }
     else autoT=setTimeout(whenPlaying(function(){ newRound(); }),1800);
   }
 }
@@ -12414,6 +12507,7 @@ function renderArcade(){
   $('#pNewPl').hidden = lock || arc.sub!=='new';
   $('#agRenPg').hidden = lock || arc.sub!=='ren';
   if(lock) return;
+  if(!arc.sub) kbHide();
   var dn=Math.min(4,arc.step);
   $('#arcDots').innerHTML=[1,2,3,4].map(function(n){ return '<i class="'+(n<=dn?'on':'')+'"></i>'; }).join('');
   buildChars();
@@ -12506,7 +12600,7 @@ function bindArcade(){
   $('#arcBack4').addEventListener('click',navStep(function(){ arcGo(3); }));
   $('#agLvBtn').addEventListener('click',function(){ arcGo(5); });
   $('#agLvOk').addEventListener('click',navStep(function(){ arcGo(4); }));
-  $('#agRen').addEventListener('click',function(){ arc.sub='ren'; renderArcade(); setTimeout(function(){ try{ $('#pcharName').focus(); }catch(e){} },50); });
+  $('#agRen').addEventListener('click',function(){ arc.sub='ren'; renderArcade(); if(!mob.on) setTimeout(function(){ try{ $('#pcharName').focus(); }catch(e){} },50); });   /* HP: keyboard baru muncul saat kotaknya diketuk */
   $('#agRenOk').addEventListener('click',navStep(function(){ arc.sub=null; renderArcade(); }));
   $('#agHome').addEventListener('click',function(){ goTab('tuner'); });
   $$('[data-ainst]').forEach(function(b){ b.addEventListener('click',function(){
