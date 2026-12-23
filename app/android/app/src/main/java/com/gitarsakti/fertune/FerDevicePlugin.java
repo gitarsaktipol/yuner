@@ -21,7 +21,9 @@ import androidx.core.content.FileProvider;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
+import android.view.View;
 import android.view.WindowManager;
+import android.view.inputmethod.InputMethodManager;
 import androidx.core.content.ContextCompat;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
@@ -83,6 +85,17 @@ public class FerDevicePlugin extends Plugin {
         } catch (Exception e) {
             call.reject("Play Store tidak ada");
         }
+    }
+
+    /** Tutup keyboard layar. Dipanggil halaman sesudah selesai menulis nama karakter Arcade. */
+    @PluginMethod
+    public void hideKeyboard(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            View v = getBridge().getWebView();
+            InputMethodManager im = (InputMethodManager) getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (im != null && v != null) im.hideSoftInputFromWindow(v.getWindowToken(), 0);
+            call.resolve();
+        });
     }
 
     @PluginMethod

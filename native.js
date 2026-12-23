@@ -34,7 +34,8 @@
     openSettings:function(){ return call('FerDevice','openSettings'); },
     info:function(){ return call('FerDevice','info'); },
     updateInfo:function(){ return call('FerDevice','updateInfo'); },   /* {available,code} dari Google Play (aplikasi sesudah 2.0.11) */
-    openStore:function(){ return call('FerDevice','openStore'); }
+    openStore:function(){ return call('FerDevice','openStore'); },
+    hideKeyboard:function(){ call('FerDevice','hideKeyboard').catch(function(){}); }   /* aplikasi lama: tidak ada, cukup blur() */
   };
 
   /* ---------- MIDI ---------- */
