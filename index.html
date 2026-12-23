@@ -2253,6 +2253,24 @@ body.mob #tab-score.mrec :is(#mscPanel,#mscMore,#stools){display:none !important
 body.mob #tab-score:not(.mrec) #smidiW{display:none !important}
 body.mob #srecCard>#smidiW{display:block;width:100%;margin-top:10px;flex:none}
 body.mob .mNotePanel #sdelnote{flex:1 !important}
+/* letak tombol baru (lihat PT_BARU di mobMove) */
+body.mob #snav #splay{flex:none;align-self:center;width:46px;height:46px;margin:2px 0 4px;padding:0;border-radius:50%;font-size:19px;line-height:1;
+  box-shadow:0 4px 0 var(--brassDeep)}
+body.mob #tab-score[data-mph="edit"] #snav:has(#splay) .chip{min-width:0;white-space:nowrap;padding-left:1px;padding-right:1px;font-size:clamp(12px,3.55vw,14px)}
+body.mob #snav #splay:active:not(:disabled){box-shadow:0 1px 0 var(--brassDeep)}
+body.mob #tab-score .skb>.skbOct:first-child{margin:0 0 8px}
+body.mob .mNotePanel .chips>#sdelnote{flex:none !important;min-width:58px;padding:8px 9px;border-radius:16px;font-size:14px;font-weight:800;white-space:nowrap;
+  box-shadow:0 3px 0 var(--dPeach)}
+body.mob .mNotePanel .chips>#sdelnote .dn{display:none}
+body.mob .mNotePanel #shand{flex-wrap:nowrap}
+body.mob .mNotePanel #shand .chip{white-space:nowrap;padding-left:2px;padding-right:2px}
+/* kolom sempit: "(atas)/(bawah)" disembunyikan supaya tulisan tidak terhimpit tombol Hapus */
+@media (max-width:429px),(orientation:landscape) and (max-height:600px){ body.mob .mNotePanel:has(#shand #sdelnote) #shand .hp{display:none} }
+@media (orientation:landscape) and (max-height:600px) and (min-width:520px){
+  body.mob #snav #splay{width:36px;height:36px;margin:0;font-size:16px;box-shadow:0 3px 0 var(--brassDeep)}
+  body.mob #tab-score[data-mph="edit"] #snav:has(#splay) .chip{font-size:clamp(10.5px,1.65vw,14px)}
+  body.mob .mNotePanel #shand .chip{font-size:clamp(11.5px,1.9vw,14px)}
+}
 #parcLetter button.lvLock{opacity:.45;filter:grayscale(.6)}
 #parcLetter button.lvLock::after{content:"🔒";position:absolute;right:1px;top:-1px;font-size:10px}
 body.mob #tab-score:not(.mrec) :is(.srecSet:has(#sgrid),#smidiStat){display:none !important}
@@ -3030,7 +3048,7 @@ body.mob .play #pboard:has(.pkeys.vp:not([hidden])) #pmsg{display:none}
     <div class="chips" id="sclip" style="margin-top:6px"><button class="chip" type="button" id="smulti" style="flex:1.3" aria-pressed="false" title="Shift+klik">⬚ Pilih banyak</button><button class="chip" type="button" id="scopy" style="flex:1" title="Ctrl+C">📋 Salin</button><button class="chip" type="button" id="scut" style="flex:1" title="Ctrl+X">✂️ Potong</button><button class="chip" type="button" id="spaste" style="flex:1" title="Ctrl+V">📥 Tempel</button></div>
     <div class="row" style="margin-top:10px;align-items:center">
       <button class="sound" id="smidiW" type="button" aria-pressed="false" style="flex:1.2"></button>
-      <button class="sound" id="sdelnote" type="button" style="flex:.8">Hapus not</button>
+      <button class="sound" id="sdelnote" type="button" style="flex:.8" aria-label="Hapus not">Hapus<span class="dn"> not</span></button>
     </div>
   </div>
   </div>
@@ -3317,7 +3335,7 @@ body.mob .play #pboard:has(.pkeys.vp:not([hidden])) #pmsg{display:none}
         <li><b>Bagian lagu</b> (Intro, Verse, Chorus, Reff, Bridge, Interlude, Outro, atau <b>✏️ Lainnya…</b> untuk tulisan sendiri): ketuk not atau 0 tempat bagian itu dimulai, lalu pilih namanya. Tulisannya muncul di atas partitur; ketuk lagi untuk menghapus.</li>
         <li><b>Hapus not</b>: tekan sekali = not jadi <b>0</b> (rehat, not lain tidak bergeser). Tekan lagi pada 0 = 0 itu <b>dibuang</b> dan not di kanannya <b>bergeser ke kiri</b> mengisi tempatnya. Kalau di birama itu ada not di kiri atau kanan 0, muncul pilihan: <b>Hanya di birama ini · Kiri</b> (not di kiri 0 diperpanjang), <b>Hanya di birama ini · Kanan</b> (not di kanan 0 maju ke kiri dan diperpanjang) — birama lain tidak bergeser — atau <b>Geser semua</b>. Bisa juga untuk banyak not sekaligus (blok dulu).</li>
         <li><b>Rehat</b>: Maju otomatis <b>MATI</b> = not yang disorot <b>diganti jadi 0</b> (seperti dihapus). Maju otomatis <b>NYALA</b> = 0 <b>disisipkan di belakang (kanan)</b> not yang disorot (not di belakangnya bergeser). Ketuk bagian kosong partitur untuk melepas sorotan (kursor kembali ke akhir lagu).</li>
-        <li><b>▶ Putar</b> (di tengah, antara Sambungkan dan Rekam) membunyikan partitur (mulai dari not yang dipilih). Partitur otomatis tersimpan di HP.</li>
+        <li><b>▶ Putar</b> (di HP: tombol ▶ di dekat partitur atau di samping Rekam; di laptop: di kartu Putar &amp; rekam) membunyikan partitur (mulai dari not yang dipilih). Partitur otomatis tersimpan di HP.</li>
         <li><b>＋ Bikin Partitur Baru</b> (paling atas, atau tombol <b>＋ Buat baru</b>): pilih instrumennya. <b>Vokal</b> = 1 suara (satu nada sekaligus), 1 paranada. <b>Gitar</b> = sampai 10 nada bersamaan, 1 paranada kunci G. <b>Piano</b> = sampai 10 nada bersamaan, 2 paranada (tangan kanan kunci G, tangan kiri kunci F). Instrumen bisa diganti lagi di kolom <i>Instrumen</i>.</li>
         <li><b>Pintasan keyboard (laptop/PC)</b>: tekan <b>⌨️ Pintasan keyboard</b> di bagian Edit, lalu pilih gaya: <b>Gaya piano</b> (A S D F G H J K L = tuts putih, W E T Y U O P = tuts hitam), <b>Nama nada</b> (huruf C D E F G A B) atau <b>Not angka</b> (angka 1–7 = do re mi fa sol la si). Shift + tombol = ♯, Alt + tombol = ♭, Z / X = oktaf turun / naik, R = rehat, titik = bertitik, angka 1/2/4/8/6 = nilai not (gaya piano &amp; nama nada). Tekan beberapa tombol bersamaan = akor. Panah ↑ / ↓ = nilai not lebih panjang / lebih pendek (Shift + ↑ / ↓ = pilih nada di dalam akor). Esc = tutup / lepas sorotan / berhenti memutar. Huruf/angka kecil di tuts layar menunjukkan tombolnya.</li>
         <li><b>Piano asli (MIDI)</b>: colok keyboard MIDI (HP: kabel OTG), tekan <b>🎹 Sambungkan</b> (di kartu di bawah tuts piano, di samping <b>▶ Putar</b> dan <b>⏺ Rekam</b>). Setelah tersambung, tombol <b>MIDI OFF / MIDI ON</b> menentukan apakah tuts menulis not: <b>OFF</b> = piano hanya berbunyi, bebas berlatih dulu tanpa mengubah partitur; <b>ON</b> = setiap tuts langsung menulis not seperti tuts di layar (tekan bersamaan = akor). Tombol <b>Rekam</b> tetap merekam walau MIDI OFF.</li>
@@ -8957,12 +8975,13 @@ function syncHandUI(){
   if(!s.grand) hand='rh';
   $('#shand').hidden=!s.grand;
   /* 2 gitar (s.duo): paranada atas = Gitar 1, bawah = Gitar 2 (sama-sama kunci G) */
-  var hb=$$('#shand button'), rb=$$('#srecHand button'), so=$$('#ssolo button');
-  if(hb.length===2){ hb[0].textContent=s.duo?'Gitar 1 (atas)':'Tangan kanan (atas)'; hb[1].textContent=s.duo?'Gitar 2 (bawah)':'Tangan kiri (bawah)'; }
+  var hb=$$('#shand [data-hand]'), rb=$$('#srecHand button'), so=$$('#ssolo button');
+  if(hb.length===2){ hb[0].innerHTML=(s.duo?'Gitar 1':'Tangan kanan')+'<span class="hp"> (atas)</span>'; hb[1].innerHTML=(s.duo?'Gitar 2':'Tangan kiri')+'<span class="hp"> (bawah)</span>'; }
   if(rb.length===2){ rb[0].textContent=s.duo?'Gitar 1':'Kanan (kunci G)'; rb[1].textContent=s.duo?'Gitar 2':'Kiri (kunci F)'; }
   if(so.length===3){ so[1].textContent=s.duo?'Gitar 1 saja':'Tangan kanan saja'; so[2].textContent=s.duo?'Gitar 2 saja':'Tangan kiri saja'; }
   var sr=$('#ssolo'); if(sr){ sr.hidden=!s.grand; if(!s.grand) soloPart=''; so.forEach(function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-solo')===soloPart?'true':'false'); }); }
-  $$('#shand button, #srecHand button').forEach(function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-hand')===hand?'true':'false'); });
+  mobDelPos();
+  $$('#shand [data-hand], #srecHand button').forEach(function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-hand')===hand?'true':'false'); });
   var hr=$('#srecHandRow'); if(hr){ hr.hidden=!s.grand; }
   syncVoiceUI();
 }
@@ -9140,7 +9159,10 @@ function renderScoreView(){
   $('#sempty').hidden = s.notes.length>0 || !!(s.grand && s.lh && s.lh.length);
   syncDynUI(); syncTabUI();
   if(playing) playFollow();
-  $('#splay').textContent = playing ? '■ Berhenti' : (lp.on ? '🔁 Putar ulang bagian' : ((editing && sel>0) ? '▶ Putar dari sorotan' : '▶ Putar'));
+  var pb=$('#splay'), pt=playing ? '■ Berhenti' : (lp.on ? '🔁 Putar ulang bagian' : ((editing && sel>0) ? '▶ Putar dari sorotan' : '▶ Putar'));
+  /* HP: tombol bulat di antara Naik & Turun, cukup lambangnya */
+  if(pb.parentNode.id==='snav'){ pb.textContent=pt.split(' ')[0]; pb.setAttribute('aria-label',pt.slice(pt.indexOf(' ')+1)); }
+  else { pb.textContent=pt; pb.removeAttribute('aria-label'); }
   $('#splay0').disabled = !hasPitch(s.notes) && !(s.grand && hasPitch(s.lh));
   $('#splay').disabled = !hasPitch(s.notes) && !(s.grand && hasPitch(s.lh)) && !playing;
   $('#sprac').disabled = !s.notes.some(function(n){return n.m!==null;});
@@ -10714,7 +10736,7 @@ function bindScore(){
     syncHandUI();
     return true;
   }
-  $$('#shand button').forEach(function(b){ b.addEventListener('click',function(){ setHand(b.getAttribute('data-hand')); }); });
+  $$('#shand [data-hand]').forEach(function(b){ b.addEventListener('click',function(){ setHand(b.getAttribute('data-hand')); }); });
   $('#ssolo').addEventListener('click',function(e){
     var b=e.target.closest('[data-solo]'); if(!b) return;
     soloPart=b.getAttribute('data-solo'); syncHandUI();
@@ -12916,14 +12938,30 @@ function placeDock(){
 var MOB_Q='(max-width:899px), (max-height:600px)';
 var mob={on:false,init:false,lst:1,ph:'home',formFrom:'home',rec:false,ly:false,lyi:false,more:false,moved:[],leave:null,toHome:false,pcfgOpen:false,libTxt:''};
 function mobQ(){ return !!(window.matchMedia && matchMedia(MOB_Q).matches); }
+/* Tombol Partitur HP (diminta Ferdi, 23 Des 2026): Putar bulat di antara Naik & Turun, Oktaf di atas tuts piano, Hapus di ujung
+   kanan baris tangan. Ferdi mengecek di WEB dulu: aplikasi Capacitor (memuat situs yang sama) masih memakai letak lama.
+   Sesudah Ferdi bilang OK: hapus PT_BARU supaya aplikasi ikut. */
+var PT_BARU=!/\bFerTuneApp\//.test(navigator.userAgent);
+/* Hapus: di baris tangan kanan/kiri; partitur satu paranada tidak punya baris itu -> ujung kanan baris Urungkan/Ulangi */
+function mobDelPos(){
+  if(!PT_BARU || !mob.moved.length) return;
+  var d=$('#sdelnote'), to=curScore().grand ? $('#shand') : $('#sundo').parentNode;
+  if(d.parentNode!==to) to.appendChild(d);
+}
 function mobMove(on){
   if(on){
     if(mob.moved.length) return;
-    var panel=$('#mscPanel'), list=[$('#shand'),$('#sdur'),$('#sdot').parentNode,$('#sdelnote').parentNode,$('#sundo').parentNode,$('#sclip'),$('#tab-score .sside > .seg')];
+    var panel=$('#mscPanel'), list=[$('#shand'),$('#sdur'),$('#sdot').parentNode,PT_BARU?null:$('#sdelnote').parentNode,$('#sundo').parentNode,$('#sclip'),$('#tab-score .sside > .seg')];
     list.forEach(function(el){ if(!el) return; mob.moved.push({el:el,p:el.parentNode,n:el.nextSibling}); panel.appendChild(el); });
     /* MIDI ON/OFF hanya di mode Rekam (diminta Ferdi, Nov 2026): pindah ke kartu rekam, di bawah baris Sambungkan/Putar/Rekam */
     var mw=$('#smidiW'), rc=$('#srecCard'), r1=rc && rc.querySelector('.row');
     if(mw && r1){ mob.moved.push({el:mw,p:mw.parentNode,n:mw.nextSibling}); r1.parentNode.insertBefore(mw,r1.nextSibling); }
+    if(PT_BARU){
+      var mv=function(el,to,bef){ mob.moved.push({el:el,p:el.parentNode,n:el.nextSibling}); to.insertBefore(el,bef||null); };
+      mv($('#splay'),$('#snav'),$('#sdown'));
+      mv($('#tab-score .skbOct'),$('#tab-score .skb'),$('#tab-score .skb').firstChild);
+      mv($('#sdelnote'),$('#shand')); mobDelPos();
+    }
   } else {
     for(var i=mob.moved.length-1;i>=0;i--){ var m=mob.moved[i]; m.p.insertBefore(m.el,m.n); }
     mob.moved=[];
