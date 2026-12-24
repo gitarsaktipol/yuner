@@ -746,7 +746,9 @@ body.playing{overflow:hidden}
 .prebtns{display:flex;gap:12px;justify-content:center;margin:6px 0 2px}
 .prebtns .start{flex:1;max-width:340px;padding:11px 12px;font-size:17px}
 .prebtns .alt{background:var(--pSky);color:var(--ink);text-shadow:none;box-shadow:0 6px 0 var(--dSky)}
-.play .sum{padding:6px 12px;font-size:14px;border-radius:18px}
+.play .sum{padding:6px 12px;font-size:14px;border-radius:18px;
+  /* melayang di atas baris pesan: dulu ikut mengambil tempat sehingga papan not mengecil & digambar ulang saat soal selesai, "+10" ikut terpotong */
+  position:absolute;z-index:3;margin:0;left:calc(22px + var(--iL,0px));right:calc(22px + var(--iR,0px));bottom:calc(16px + var(--iB,0px))}
 .play .sum b{display:inline;font-size:16px;margin:0 8px 0 0}
 .play .level{margin-top:4px}
 #pgo{width:100%}
@@ -1802,11 +1804,10 @@ body.on-arcade .tabs,body.on-arcade .instCard{display:none!important}   /* seper
 .pscene .scSnow{display:none}
 body.playing .app *,body.playing .sky *,body.playing .arcGame,body.playing .arcGame::before{animation-play-state:paused!important}
 body.playing .sky{visibility:hidden}
-body.lite :is(.tpline,.holdfx .hfFill,.n.okFlash){filter:none!important}
-body.lite :is(.pkeys .tgt,.hbX .hbAur,.hbX .hbW.jit,.holdfx .hfGlow,.pstageLbl .stPips i.cur){animation:none!important}
+body.lite :is(.holdfx .hfFill,.n.okFlash){filter:none!important}
+body.lite :is(.pkeys .tgt,.hbX .hbW.jit,.holdfx .hfGlow,.pstageLbl .stPips i.cur){animation:none!important}
 .play.arc .pstage{position:relative;z-index:1}
 .play.arc .board{background:color-mix(in srgb,var(--panel) 91%,transparent);border:3px solid var(--arcAcc,var(--line));box-shadow:0 6px 0 color-mix(in srgb,var(--arcAcc,#999) 55%,transparent),0 14px 30px rgba(0,0,0,.18)}
-.play.arc .sum{position:relative;z-index:1}
 .play.arc .ptop{position:static;transform:none;margin-left:auto;font-size:clamp(16px,5vh,22px);padding:4px 16px;border-width:3px}
 .play.arc .pstageLbl{position:absolute;left:50%;top:0;transform:translateX(-50%);margin:0;display:flex;align-items:center;gap:8px;white-space:nowrap;
   border-color:var(--arcAcc,var(--dMint));box-shadow:0 4px 0 var(--arcAcc,var(--dMint));padding:3px 16px;font-size:clamp(20px,6.4vh,30px)}
@@ -1852,42 +1853,41 @@ body.lite :is(.pkeys .tgt,.hbX .hbAur,.hbX .hbW.jit,.holdfx .hfGlow,.pstageLbl .
 .holdfx.hfJs .hfFill,.holdfx.hfJs .hfTip{animation:none}
 .holdfx.hfOk.hfJs .hfFill{transform:scaleX(1)!important}
 /* Bonus tahan sampai not berikutnya (Arcade): +1..+10 menghitung cepat di atas not */
-.hbFx{pointer-events:none}
-.hbFx text{font-family:inherit;font-weight:900;text-anchor:middle;paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
-.hbFx .hbN{font-size:22px;fill:#FFB300;filter:drop-shadow(0 0 4px #FFD23F);transform-box:fill-box;transform-origin:50% 100%}
-.hbFx .hbN.pop{animation:hbPop .1s ease-out}
-@keyframes hbPop{0%{transform:scale(1.45)}100%{transform:scale(1)}}
-.hbFx .hbL{font-size:11px;fill:#FF8A00;letter-spacing:.1em}
-.hbFx.out{animation:hbOut .7s ease-in forwards}
-@keyframes hbOut{to{opacity:0;transform:translateY(-14px)}}
 /* Bonus tahan LANGSUNG (lapisan HTML; hanya transform/opacity supaya mulus di HP) */
 .hbX{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:6;transition:opacity .4s}
 .hbX.out{opacity:0}
 .hbX .hbMv{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
 .hbX.hbBk{z-index:0}
-.scorehost.hbOn>svg{position:relative;z-index:1}
+.play .scorehost{position:relative}
+.play .scorehost>svg:not(.fxS){position:relative;z-index:1}
+.scorehost>svg.fxS{position:absolute;z-index:0;margin:0!important;pointer-events:none;overflow:visible}
 .scorehost.hbOn .holdfx .hfDone{display:none}
+/* Angka bonus +1…+10 = lapisan PALING LUAR layar berlatih (diminta Ferdi, 24 Des 2026: "+10" kadang tertutup/terpotong papan).
+   Hanya dialog jeda (z 50) yang di atasnya. Angka 0–10 digambar sekali sebagai pita (.hbSt) lalu digeser oleh GPU. */
+.hbOut{position:absolute;inset:0;z-index:40;pointer-events:none;overflow:hidden;contain:strict}
+.play.hillOn .hbOut{display:none}
+.play.grading .hbOut{z-index:4}
+.hbOut .hbCl{height:58px;width:176px;overflow:hidden;text-align:center}
+.hbOut .hbSt{will-change:transform}
+.hbOut .hbSt>div{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:4px;box-sizing:border-box}
 /* +10 tetap tampil: berdenyut zoom in/out + bingkai bercahaya (hanya scale/opacity, ringan di HP) */
 .hbX.keep .hbW{animation:hbKz 0.9s ease-in-out infinite alternate}
-@keyframes hbKz{from{scale:.92}to{scale:1.12}}
-.hbX.keep .hbW::before{content:'';position:absolute;inset:-6px -12px -4px;z-index:-1;border-radius:16px;background:color-mix(in srgb,var(--panel) 82%,transparent);
+@keyframes hbKz{from{scale:.92}to{scale:1.08}}
+.hbX.keep .hbW::before{content:'';position:absolute;inset:-1px 14px -5px;z-index:-1;border-radius:16px;background:color-mix(in srgb,var(--panel) 82%,transparent);
   border:3px solid #FFD23F;box-shadow:0 0 10px 2px #FFD23F,0 0 22px 4px rgba(255,111,168,.55),inset 0 0 8px rgba(255,210,63,.7);animation:hbKg 0.9s ease-in-out infinite alternate}
 @keyframes hbKg{from{opacity:.65}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){ .hbX.keep .hbW,.hbX.keep .hbW::before{animation:none} }
-.hbX .hbAur{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;opacity:.35;will-change:transform;animation:hbAu .5s ease-in-out infinite alternate}
-@keyframes hbAu{to{transform:scale(1.3)}}
+.hbX .hbAur{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;opacity:.35;will-change:transform,opacity;background:radial-gradient(circle,#FFB300 0%,transparent 68%)}
 .hbX .hbRg{position:absolute;width:44px;height:44px;border:3px solid #FFD23F;border-radius:50%;opacity:0;transform:translate(-50%,-50%);will-change:transform,opacity}
 .hbX .hbSp{position:absolute;width:0;height:0}
 .hbX .hbSp i{position:absolute;width:7px;height:7px;margin:-3.5px;border-radius:50%;opacity:0;will-change:transform,opacity}
-.hbX .hbW{position:absolute;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-100%);transform-origin:50% 100%;transition:transform .18s cubic-bezier(.34,1.56,.64,1);will-change:transform;white-space:nowrap}
+.hbX .hbW{position:absolute;transform:translate(-50%,-100%);transform-origin:50% 100%;will-change:transform;white-space:nowrap}
 .hbX .hbW.jit{animation:hbJt .12s linear infinite}
 @keyframes hbJt{0%,100%{translate:0 0}25%{translate:-1.5px 1px}50%{translate:1.5px -1px}75%{translate:-1px -1px}}
-.hbX .hbLb{font-size:12px;font-weight:900;letter-spacing:.08em;color:#FF8A00;text-shadow:0 0 3px var(--panel),0 0 3px var(--panel),0 1px 0 var(--panel)}
+.hbX .hbLb{font-size:12px;line-height:1.3;font-weight:900;letter-spacing:.08em;color:#FF8A00;text-shadow:0 0 3px var(--panel),0 0 3px var(--panel),0 1px 0 var(--panel)}
 .hbX .hbNm{font-size:30px;line-height:1;font-weight:900;color:#FFB300;text-shadow:0 2px 0 var(--panel),0 -2px 0 var(--panel),2px 0 0 var(--panel),-2px 0 0 var(--panel)}
-.hbX.max .hbNm{animation:hbRb .35s linear infinite}
-@keyframes hbRb{0%{color:#FFD23F}25%{color:#FF6FA8}50%{color:#4AB3FF}75%{color:#4ED8A0}100%{color:#FFD23F}}
-.hbGl{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;color:#FFD23F;box-shadow:inset 0 0 0 3px currentColor,inset 0 0 22px currentColor;transition:opacity .2s}
-@media (prefers-reduced-motion:reduce){ .hbX .hbAur,.hbX .hbW.jit,.hbX.max .hbNm{animation:none} }
+.hbGl{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;color:#FFB300;box-shadow:inset 0 0 0 3px currentColor,inset 0 0 22px currentColor;transition:opacity .2s;will-change:opacity}
+.ptop b{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){ .hbX.keep .hbW,.hbX.keep .hbW::before,.hbX .hbW.jit{animation:none} }
 #ptop.hbBump{animation:hbTop .35s var(--bounce)}
 .pgrade .gx2{margin-top:8px;padding:6px 22px 8px;border-radius:24px;font-weight:900;font-size:clamp(22px,8vh,40px);color:#fff;
   background:linear-gradient(90deg,#FF6FA8,#FFB300,#4ED8A0,#4AB3FF,#A78BFA);background-size:300% 100%;box-shadow:0 6px 0 rgba(0,0,0,.18);text-shadow:0 2px 0 rgba(0,0,0,.2)}
@@ -1966,7 +1966,7 @@ body.lite :is(.pkeys .tgt,.hbX .hbAur,.hbX .hbW.jit,.holdfx .hfGlow,.pstageLbl .
 .play .board.preOn .pstatus{order:1}
 .play .board.preOn .prebtns{order:2}
 .play .board.preOn #pmsg,.play .board.preOn .held,.play .board.preOn #pwarn,.play .board.preOn .level{order:3}
-.tpline{will-change:transform;stroke:#FF4F94;stroke-width:4;stroke-linecap:round;opacity:.92;filter:drop-shadow(0 0 4px rgba(255,79,148,.8));pointer-events:none}
+.tpline{position:absolute;left:0;top:0;z-index:2;will-change:transform;background:#FF4F94;border-radius:4px;opacity:.92;box-shadow:0 0 5px 1px rgba(255,79,148,.7);pointer-events:none}
 .tpline.wait{animation:blink .6s steps(1,end) infinite}
 /* Tuts petunjuk (ala Simply Piano): tuts yang harus ditekan menyala biru, berkedip hijau/merah saat terdengar */
 .pkeys{position:relative;flex:none;height:clamp(52px,17vh,96px);margin:6px 4px 0;user-select:none}
@@ -2737,6 +2737,7 @@ body.mob .play #pboard:has(.pkeys.vp:not([hidden])) #pmsg{display:none}
     <span class="pstageLbl" id="pstageLbl" hidden></span>
   </div>
   <div class="pstage" id="pstage"></div>
+  <div class="hbOut" id="hbOut" aria-hidden="true"></div>
   <div class="phill" id="phill" hidden><svg id="phsvg" viewBox="0 0 800 340" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><div class="hscore" id="hscore"><span aria-hidden="true">⭐</span> <b id="hscoreV">0</b><i class="hbonus" id="hbonus" hidden>BONUS ×2</i></div><canvas class="hfw" id="hfw"></canvas><div class="hperf" id="hperf" hidden>PERFECT!</div><div class="hcap" id="hcap"></div><button class="start hgo" id="hgo" type="button">Lanjut ▶</button></div>
   <div class="pquit" id="pquit" hidden role="alertdialog" aria-modal="true" aria-labelledby="pqT"><div class="pqbox"><h3 id="pqT">⏸ Permainan dijeda</h3><p>Lanjut main, ulang dari awal, atau keluar?</p><div class="row"><button class="sound" id="pqNo" type="button">▶ Lanjutkan</button><button class="sound" id="pqRe" type="button">↺ Mulai dari awal</button><button class="start" id="pqYes" type="button">Keluar</button></div></div></div>
   <div class="ptally" id="ptally" hidden><canvas class="ptlFw" id="ptlFw" aria-hidden="true"></canvas><h2 id="ptlT"></h2><div class="ptlRow" id="ptlRow"></div><div class="ptlSum" id="ptlSum"><span aria-hidden="true">⭐</span><span id="ptlV">0</span><i class="ptlX2" id="ptlX2" hidden>PERFECT ×2</i></div><p class="ptlTot" id="ptlTot"></p><button class="start ptlGo" id="ptlGo" type="button">Lanjut ▶</button></div>
@@ -5959,6 +5960,28 @@ function tempoMaybeStart(){
   tp.raf=requestAnimationFrame(tempoLoop);
 }
 /* Posisi garis: bangun peta posisi tiap not dari gambar partitur yang sedang tampil, lalu pasang garisnya */
+/* Lapisan SVG tersendiri di belakang partitur untuk bilah tahan yang BERGERAK. Koordinatnya sama
+   dengan partitur (viewBox sama). Menggerakkan sesuatu di dalam SVG partitur memaksa HP menghitung & menggambar ulang SELURUH
+   partitur tiap frame (terutama not angka) -> hitungan bonus tahan patah-patah (keluhan pengguna, 24 Des 2026).
+   Ditaruh SESUDAH svg partitur supaya host.querySelector('svg') tetap partiturnya. */
+function boxLoc(el){                                       /* titik layar -> koordinat di dalam el; tepat juga di layar yang diputar 90° */
+  var r=el.getBoundingClientRect(), W=el.offsetWidth, H=el.offsetHeight, pp=el.closest('#pplay')||el, tf=getComputedStyle(pp).transform;
+  var m=(tf && tf!=='none') ? new DOMMatrix(tf) : new DOMMatrix(), cx=r.left+r.width/2, cy=r.top+r.height/2, det=m.a*m.d-m.b*m.c||1;
+  return function(X,Y){ var dx=X-cx, dy=Y-cy; return {x:(dx*m.d-dy*m.c)/det+W/2, y:(dy*m.a-dx*m.b)/det+H/2}; };
+}
+function svgBox(el,sv){                                    /* letak & skala svg partitur di dalam el */
+  var r=sv.getBoundingClientRect(), L=boxLoc(el), p=L(r.left,r.top), q=L(r.right,r.bottom), vb=sv.viewBox.baseVal;
+  var x=Math.min(p.x,q.x), y=Math.min(p.y,q.y), w=Math.abs(q.x-p.x);
+  return {x:x, y:y, w:w, h:Math.abs(q.y-p.y), k:w/(vb.width||w||1)};
+}
+function fxLayer(host,sv){
+  var e=host.querySelector(':scope > svg.fxS'); if(e) return e;
+  var b=svgBox(host,sv);
+  e=document.createElementNS('http://www.w3.org/2000/svg','svg'); e.setAttribute('class','fxS'); e.setAttribute('aria-hidden','true');
+  e.setAttribute('viewBox',sv.getAttribute('viewBox')); e.setAttribute('width',b.w); e.setAttribute('height',b.h);
+  e.style.left=(b.x-host.clientLeft+host.scrollLeft)+'px'; e.style.top=(b.y-host.clientTop+host.scrollTop)+'px';
+  host.appendChild(e); return e;
+}
 function tempoAttach(){
   var host=$('#pscore'), svg=host && host.querySelector('svg'); if(!svg || !tp.run) return;
   var ctm=svg.getScreenCTM(); if(!ctm) return;
@@ -5986,9 +6009,9 @@ function tempoAttach(){
     r.end = bx>0 ? bx : lastX+gap*0.8;
   });
   list.forEach(function(q){ q.rowEnd=rows[q.row].end; });
-  var old=svg.querySelector('.tpline'); if(old) old.remove();
-  var ln=document.createElementNS('http://www.w3.org/2000/svg','line'); ln.setAttribute('class','tpline'); svg.appendChild(ln);
-  tp.geo={list:list,rows:rows,line:ln};
+  var old=host.querySelector('.tpline'); if(old) old.remove();
+  var ln=document.createElement('div'), sb=svgBox(host,svg), vb0=svg.viewBox.baseVal; ln.className='tpline'; ln.style.width=(4*sb.k).toFixed(1)+'px'; host.appendChild(ln);
+  tp.geo={list:list,rows:rows,line:ln,k:sb.k,ox:sb.x-host.clientLeft+host.scrollLeft-(vb0.x+2)*sb.k,oy:sb.y-host.clientTop+host.scrollTop-vb0.y*sb.k};
   tempoMove((performance.now()-tp.t0)/tp.beatMs);
 }
 function tempoMove(t){
@@ -6001,11 +6024,11 @@ function tempoMove(t){
     var xe=(b && b.row===a.row) ? b.x : a.rowEnd; x=a.x+(xe-a.x)*fr; row=a.row;
   }
   var r=g.rows[row], ln=g.line;
-  /* tiap frame HANYA transform (digeser GPU); atribut diganti saat pindah baris saja. Dulu x1/x2 diubah tiap frame sehingga
-     seluruh partitur dihitung & digambar ulang 60x per detik -> patah-patah di HP (keluhan pengguna, Des 2026) */
-  if(ln._row!==row){ ln._row=row; ln.setAttribute('x1',0); ln.setAttribute('x2',0); ln.setAttribute('y1',r.y1); ln.setAttribute('y2',r.y2); }
-  ln.style.transform='translateX('+x.toFixed(2)+'px)';
-  var w=t<0; if(ln._w!==w){ ln._w=w; ln.setAttribute('class','tpline'+(w?' wait':'')); }
+  /* garis = kotak HTML di atas partitur dan tiap frame HANYA transform (digeser GPU). Dulu garis di dalam SVG: tiap frame
+     seluruh partitur dihitung ulang -> patah-patah di HP (keluhan pengguna, Des 2026) */
+  if(ln._row!==row){ ln._row=row; ln.style.height=((r.y2-r.y1)*g.k).toFixed(1)+'px'; ln._y=(g.oy+r.y1*g.k).toFixed(1); }
+  ln.style.transform='translate('+(g.ox+x*g.k).toFixed(2)+'px,'+ln._y+'px)';
+  var w=t<0; if(ln._w!==w){ ln._w=w; ln.classList.toggle('wait',w); }
 }
 /* posisi x garis pink pada ketukan t (sama dengan tempoMove); null bila belum ada */
 function tempoXAt(t){
@@ -6234,6 +6257,7 @@ function holdFxEnd(q,how){
   if(!o.g || !o.g.parentNode) return;
   if(how==='ok' || how==='bad'){
     o.g.setAttribute('class','holdfx '+(how==='ok'?'hfOk':'hfBad'));
+    o.g.querySelectorAll('.hfTip,.hfPool').forEach(function(e){ e.parentNode.removeChild(e); });   /* bola & percikan ujung bilah dibuang: walau tersembunyi, animasinya tetap memaksa hitung ulang tiap frame */
     if(how==='ok' && o.burst) o.burst();
     setTimeout(function(){ if(o.g.parentNode) o.g.parentNode.removeChild(o.g); }, how==='ok'?1000:520);
   } else o.g.parentNode.removeChild(o.g);
@@ -6286,13 +6310,15 @@ function holdFx(q,ms,beats,pitches,tb,o){
     if(!o) hfGeo[q]={x:x0+w/2, x1:x0+w, y:y, w:w, xe:Math.max(x0+w, nx!==null ? nx-6 : lim), row:(tj && pa ? pa.row : null)};   /* letak bilah tahan: animasi & angka bonus berjalan di sini */
     /* DI BELAKANG notasi (diminta Ferdi, Nov 2026: kembang api menutupi not sesudahnya): disisipkan sebelum not pertama,
        jadi garis paranada di bawahnya tapi semua not tetap di depan */
-    var g0=sv.querySelector('g[data-i]'); if(g0 && g0.parentNode) g0.parentNode.insertBefore(fx,g0); else sv.insertBefore(fx,sv.firstChild);
-    var fill=fx.querySelector('.hfFill'), tip=fx.querySelector('.hfTip'), raf=0;
+    var g0=sv.querySelector('g[data-i]');
+    if(!o) fxLayer(host,sv).appendChild(fx);         /* papan bermain: lapisan sendiri di belakang partitur */
+    else if(g0 && g0.parentNode) g0.parentNode.insertBefore(fx,g0); else sv.insertBefore(fx,sv.firstChild);
+    var fill=fx.querySelector('.hfFill'), tip=fx.querySelector('.hfTip');
     function prog(){ if(!tj) return Math.min(1,(performance.now()-t0)/ms);
       var px=tempoXAt((performance.now()-tp.t0)/tp.beatMs); return px ? Math.min(1,Math.max(0,(px.x-x0)/w)) : 0; }
     if(tj){ (function loop(){ if(!fx.parentNode || fx.classList.contains('hfOk') || fx.classList.contains('hfBad')) return;
       if(!pr.paused){ var pp=prog(); fill.style.transform='scaleX('+pp.toFixed(4)+')'; tip.style.transform='translateX('+(w*pp).toFixed(1)+'px)'; }
-      raf=requestAnimationFrame(loop); })(); }
+      requestAnimationFrame(loop); })(); }
     var keys=[]; (pitches||[]).forEach(function(m){ var kk=document.querySelector('#pkeys [data-m="'+m+'"]'); if(kk){ var em=document.createElement('em'); em.className='holdK'; em.style.setProperty('--holdMs',Math.round(ms)+'ms'); kk.appendChild(em); keys.push(em); } });
     /* kembang api: percikan keluar dari ujung bilah yang sedang tumbuh (posisi dihitung dari waktu, sama dengan animasi CSS) */
     var t0=performance.now(), calm=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, iv=0;
@@ -6317,6 +6343,7 @@ function holdFx(q,ms,beats,pitches,tb,o){
     },50);
     function burst(){
       if(calm || liteOn()) return;
+      if(!o && pr.src==='arcade') return;                  /* Arcade: ledakan dibuat hbLiveFx (butir yang dipakai ulang), jangan dobel saat hitungan mulai */
       /* ledakan dibuat menyebar ke ATAS dan pusatnya dijauhkan dari tepi kanan supaya tidak terpotong (lihat keluhan penguji) */
       var vR=vb&&vb.width ? vb.x+vb.width : x0+w+60, bx=Math.min(x0+w, vR-40), by=y+5, n=22, j, r=document.createElementNS(NS,'circle');
       r.setAttribute('cx',bx); r.setAttribute('cy',by); r.setAttribute('r',8); r.setAttribute('class','hfRing'); fx.appendChild(r);
@@ -6443,114 +6470,107 @@ function hbWhoosh(big,delay){
       o.connect(og); og.connect(vout('efek')); o.start(t); o.stop(t+0.32); }
   }catch(e){}
 }
-/* Animasi bonus tahan. HANYA memakai lapisan HTML di atas partitur yang digeser/dipudarkan (transform & opacity), tanpa
-   filter/bayangan blur yang berubah dan tanpa menambah elemen ke SVG partitur — dulu (versi SVG) tiap angka naik membuat
-   seluruh partitur digambar ulang sehingga patah-patah di HP (keluhan Ferdi, Nov 2026). Percikan memakai 16 butir tetap
-   yang dipakai ulang (Web Animations). */
-function hbKeepClear(){ $$('#pscore .hbX.keep').forEach(function(e){ if(e.parentNode) e.parentNode.removeChild(e); }); }
+/* Animasi bonus tahan (dibuat ulang 24 Des 2026: keluhan pengguna hitungan masih patah-patah & "+10" kadang tertutup).
+   Saat hitungan dimulai SEMUA gerak (angka naik, membesar, berjalan ikut garis, cahaya) diserahkan sekaligus ke GPU lewat
+   Web Animations sepanjang h.t0..h.bonus, jadi tetap mulus walau HP sedang sibuk. Angka 0–10 digambar SEKALI sebagai pita;
+   tiap langkah hanya digeser. Nilai bonus tetap dihitung hbVal (waktu yang sama, jadi angka di layar = bonus yang didapat).
+   Angka ada di #hbOut (lapisan paling luar); cahaya & percikan tetap di belakang notasi (diminta Ferdi, Nov 2026).
+   JANGAN mengganti teks/warna/bayangan tiap angka naik di sini: itu yang dulu membuat patah-patah. */
+var HB_H=58;
+function hbKeepClear(){ $$('#hbOut .hbX.keep').forEach(function(e){ if(e.parentNode) e.parentNode.removeChild(e); }); }
+/* partitur panjang digulir: angka di lapisan luar ikut bergeser, dan disembunyikan bila not-nya keluar dari papan */
+function hbScroll(){
+  var host=$('#pscore'), st=host.scrollTop;
+  $$('#hbOut .hbX').forEach(function(e){ var d=st-(e._st||0), y=e._y-d; e.style.transform='translateY('+(-d)+'px)'; e.style.visibility=(d && (y<e._a || y>e._b))?'hidden':''; });
+}
 function hbLiveFx(h){
   var calm=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var host=$('#pscore'), sv=host && host.querySelector('svg'), g=sv && sv.querySelector('g[data-i="'+h.q+'"]');
-  var G=null, svgLoc=null, mvB=null, mvF=null, Wl=0;
-  var board=$('#pboard'), top=$('#ptopV'), box=null, back=null, num=null, lab=null, wrap=null, ring=null, aura=null, glow=null, sp=[], raf=0, last=-1, snd=hbHiss(), spI=0;
+  var host=$('#pscore'), out=$('#hbOut'), sv=host && host.querySelector('svg'), G=hfGeo[h.q];
+  var board=$('#pboard'), top=$('#ptopV'), box=null, back=null, wrap=null, strip=null, mvF=null, mvB=null, ring=null, aura=null, glow=null, sp=[], raf=0, last=-1, snd=hbHiss(), spI=0;
+  var span=Math.max(1,h.bonus-h.t0), base=arcTotal(), an=[], PF=null, PB=null, i;
+  function play(e,kf,o){ if(!e || !e.animate) return null; o=o||{}; o.duration=o.duration||span; o.fill='both'; var a=e.animate(kf,o); try{ a.startTime=h.t0; }catch(x){} an.push(a); return a; }
+  function sc(v){ return 1+v*0.06; }
   try{
-    if(g){
-      if(getComputedStyle(host).position==='static') host.style.position='relative';
-      /* posisi not di koordinat wadah: 3 titik uji di wadah memberi arah sumbu di layar, jadi tetap tepat walau layar
-         berlatih diputar 90° (layar sentuh tegak) dan walau partitur digulir */
-      var pr0=document.createElement('i'); pr0.style.cssText='position:absolute;width:0;height:0;left:0;top:0'; host.appendChild(pr0);
-      var o=pr0.getBoundingClientRect(); pr0.style.left='100px'; var ux=pr0.getBoundingClientRect(); pr0.style.left='0'; pr0.style.top='100px'; var uy=pr0.getBoundingClientRect(); host.removeChild(pr0);
-      var ax=(ux.left-o.left)/100, ay=(ux.top-o.top)/100, bx=(uy.left-o.left)/100, by=(uy.top-o.top)/100, det=ax*by-bx*ay||1;
-      function loc(X,Y){ var dx=X-o.left, dy=Y-o.top; return {x:(dx*by-bx*dy)/det, y:(ax*dy-dx*ay)/det}; }
-      var r=(g.querySelector('rect.hl')||g).getBoundingClientRect(), c=loc(r.left+r.width/2, r.top+r.height/2);
-      var hh=Math.abs(ax)>0.5 ? r.height/Math.abs(by||1) : r.width/Math.abs(bx||1);   /* tinggi not di koordinat wadah */
-      var nx=c.x, ny=c.y, W=host.clientWidth+host.scrollLeft;
-      var tx=Math.max(70, Math.min(nx, W-70)), ty=Math.max(64+host.scrollTop, ny-hh/2-6);
-      /* animasi & angka bonus BERJALAN di tempat bonus sedang dikumpulkan (diminta Ferdi, Nov 2026, dengan screenshot):
-         Tempo = ikut garis pink (tempoXAt), tanpa Tempo = bergerak dari ujung bilah tahan ke not berikutnya sesuai waktu.
-         Koordinat SVG -> koordinat wadah lewat 3 kotak uji (tepat juga di layar yang diputar 90°). */
-      G=hfGeo[h.q];
-      if(G){
-        var svP=function(sx,sy){ var t=document.createElementNS('http://www.w3.org/2000/svg','rect'); t.setAttribute('x',sx-1); t.setAttribute('y',sy-1); t.setAttribute('width',2); t.setAttribute('height',2);
-          sv.appendChild(t); var tr=t.getBoundingClientRect(); sv.removeChild(t); return loc(tr.left+tr.width/2, tr.top+tr.height/2); };
-        var by0=G.y+5, L0=svP(G.x1,by0), LX=svP(G.x1+50,by0), LY=svP(G.x1,by0+50);
-        svgLoc=function(sx,sy){ var fx=(sx-G.x1)/50, fy=(sy-by0)/50; return {x:L0.x+fx*(LX.x-L0.x)+fy*(LY.x-L0.x), y:L0.y+fx*(LX.y-L0.y)+fy*(LY.y-L0.y)}; };
-        Wl=W;
-      }
-      /* cahaya, cincin & percikan di lapisan BELAKANG partitur (svg z-index 1); angka bonus di depan */
+    if(sv && G && out){
+      var B=svgBox(out,sv), H=svgBox(host,sv), W=out.offsetWidth, cs=getComputedStyle($('#pplay')), pl=parseFloat(cs.paddingLeft)||0, prt=parseFloat(cs.paddingRight)||0, pt=parseFloat(cs.paddingTop)||0;
+      var vb=sv.viewBox.baseVal, hx=H.x-host.clientLeft+host.scrollLeft, hy=H.y-host.clientTop+host.scrollTop;
+      /* letak titik bonus pada bagian waktu p (0..1): Tempo = garis pink, tanpa Tempo = dari ujung bilah ke not berikutnya */
+      var at=function(p){
+        var sx=null, t=h.t0+span*p;
+        if(pr.tempoOn && tp.run && tp.t0){ var q=tempoXAt((t-tp.t0)/tp.beatMs); if(q && (G.row==null || q.row===G.row)) sx=q.x; }
+        if(sx==null) sx=G.x1+(G.xe-G.x1)*p;
+        return Math.max(G.x1, Math.min(G.xe, sx))-vb.x;
+      };
+      var yy=G.y+5-vb.y, m=100;
+      PF=function(p){ return {x:Math.max(pl+m, Math.min(B.x+at(p)*B.k-26, W-prt-m)), y:Math.max(pt+HB_H*1.6+6, B.y+yy*B.k-6)}; };   /* sedikit di KIRI garis, seluruh angka selalu di dalam layar */
+      PB=function(p){ return {x:hx+at(p)*H.k, y:hy+yy*H.k}; };
       back=document.createElement('div'); back.className='hbX hbBk';
+      back.innerHTML='<div class="hbMv"><div class="hbAur"></div><div class="hbRg"></div><div class="hbSp">'+new Array(17).join('<i></i>')+'</div></div>';
       box=document.createElement('div'); box.className='hbX';
-      if(svgLoc){
-        back.innerHTML='<div class="hbMv"><div class="hbAur" style="left:0;top:0"></div><div class="hbRg" style="left:0;top:0"></div>'+
-          '<div class="hbSp" style="left:0;top:0">'+new Array(17).join('<i></i>')+'</div></div>';
-        box.innerHTML='<div class="hbMv"><div class="hbW" style="left:0;top:-10px"><b class="hbLb">'+HB_LAB[0]+'</b><b class="hbNm">+0</b></div></div>';
-        mvB=back.querySelector('.hbMv'); mvF=box.querySelector('.hbMv');
-      } else {
-        back.innerHTML='<div class="hbAur" style="left:'+nx+'px;top:'+ny+'px"></div><div class="hbRg" style="left:'+nx+'px;top:'+ny+'px"></div>'+
-          '<div class="hbSp" style="left:'+nx+'px;top:'+ny+'px">'+new Array(17).join('<i></i>')+'</div>';
-        box.innerHTML='<div class="hbW" style="left:'+tx+'px;top:'+ty+'px"><b class="hbLb">'+HB_LAB[0]+'</b><b class="hbNm">+0</b></div>';
-      }
-      host.classList.add('hbOn'); host.insertBefore(back,host.firstChild); host.appendChild(box);
-      num=box.querySelector('.hbNm'); lab=box.querySelector('.hbLb'); wrap=box.querySelector('.hbW'); ring=back.querySelector('.hbRg'); aura=back.querySelector('.hbAur');
-      sp=back.querySelectorAll('.hbSp i');
+      var cells=''; for(i=0;i<=HB_PTS;i++) cells+='<div><b class="hbLb" style="color:'+HB_COL[i]+'">'+HB_LAB[i]+'</b><b class="hbNm" style="color:'+HB_COL[i]+'">+'+i+'</b></div>';
+      box.innerHTML='<div class="hbMv"><div class="hbW"><div class="hbCl"><div class="hbSt">'+cells+'</div></div></div></div>';
+      var Lh=boxLoc(out), hr=host.getBoundingClientRect(), a1=Lh(hr.left,hr.top), a2=Lh(hr.right,hr.bottom);
+      box._st=host.scrollTop; box._y=B.y+yy*B.k; box._a=Math.min(a1.y,a2.y); box._b=Math.max(a1.y,a2.y);
+      if(!host._hbS){ host._hbS=1; host.addEventListener('scroll',hbScroll,{passive:true}); }
+      mvB=back.querySelector('.hbMv'); mvF=box.querySelector('.hbMv'); wrap=box.querySelector('.hbW'); strip=box.querySelector('.hbSt');
+      ring=back.querySelector('.hbRg'); aura=back.querySelector('.hbAur'); sp=back.querySelectorAll('.hbSp i');
+      for(i=0;i<sp.length;i++) sp[i].style.background=['#FFD23F','#fff','#FF6FA8','#4ED8A0','#4AB3FF','#FF9248'][i%6];
+      if(board){ glow=document.createElement('div'); glow.className='hbGl'; board.appendChild(glow); }
+      host.classList.add('hbOn'); host.insertBefore(back,host.firstChild); out.appendChild(box);
+      var kF=[], kB=[], kW=[], T=function(q){ return 'translate('+q.x.toFixed(1)+'px,'+q.y.toFixed(1)+'px)'; }, w0='translate(-50%,-100%) scale(';
+      for(i=0;i<=16;i++){ kF.push({transform:T(PF(i/16)),offset:i/16}); kB.push({transform:T(PB(i/16)),offset:i/16}); }
+      mvF.style.transform=kF[0].transform; mvB.style.transform=kB[0].transform;
+      play(mvF,kF); play(mvB,kB);
+      play(strip,[{transform:'translateY(0)'},{transform:'translateY('+(-HB_H*HB_PTS)+'px)'}],{easing:'steps('+HB_PTS+',end)'});
+      for(i=0;i<HB_PTS;i++){ kW.push({transform:w0+(calm||!i?sc(i):sc(i)*1.22).toFixed(3)+')',offset:i/HB_PTS}); kW.push({transform:w0+sc(i).toFixed(3)+')',offset:(i+.65)/HB_PTS}); kW.push({transform:w0+sc(i).toFixed(3)+')',offset:(i+1)/HB_PTS}); }
+      play(wrap,kW);
+      if(!calm && !liteOn()) play(aura,[{transform:'scale(.9)',opacity:.35},{transform:'scale(1.7)',opacity:.85}]);
+      play(glow,[{opacity:0},{opacity:.95}]);
     }
-    if(board){ glow=document.createElement('div'); glow.className='hbGl'; board.appendChild(glow); }
   }catch(e){}
-  function burst(n,col,dist,dur){
-    if(calm || !sp.length || !sp[0].animate) return;
+  function burst(n,dist,dur){
+    if(calm || liteOn() || !sp.length || !sp[0].animate) return;
     for(var j=0;j<n;j++){ var e=sp[spI++%sp.length], a=Math.random()*Math.PI*2, d=dist*(0.6+Math.random()*0.6);
-      e.style.background=j%3?col:'#fff';
       e.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+(Math.cos(a)*d).toFixed(0)+'px,'+(Math.sin(a)*d+10).toFixed(0)+'px) scale(.3)',opacity:0}],
         {duration:dur+Math.random()*200,easing:'cubic-bezier(.2,.7,.4,1)'}); }
   }
-  function mv(){                                          /* letak titik bonus sekarang */
-    if(!svgLoc || !mvB) return;
-    var sx=null, now=performance.now();
-    if(pr.tempoOn && tp.run && tp.t0 && typeof tempoXAt==='function'){
-      var tpx=tempoXAt((now-tp.t0)/tp.beatMs); if(tpx && (G.row==null || tpx.row===G.row)) sx=tpx.x; }
-    if(sx==null){ var pp=h.t0 ? Math.min(1,Math.max(0,(now-h.t0)/Math.max(1,h.bonus-h.t0))) : 0; sx=G.x1+(G.xe-G.x1)*pp; }
-    sx=Math.max(G.x1, Math.min(G.xe, sx));
-    var P=svgLoc(sx,G.y+5), fx=Math.max(64, Math.min(P.x-26, Wl-84));   /* angka sedikit di KIRI garis (seperti lingkaran Ferdi), tidak keluar tepi */
-    mvB.style.transform='translate('+P.x.toFixed(1)+'px,'+P.y.toFixed(1)+'px)';
-    mvF.style.transform='translate('+fx.toFixed(1)+'px,'+P.y.toFixed(1)+'px)';
-  }
-  mv();
-  function level(v){                                      /* angka naik: makin besar, makin berwarna, desis makin keras */
-    var col=HB_COL[v];
-    if(num){ num.textContent='+'+v; num.style.color=col; if(num.animate && !calm) num.animate([{transform:'scale(1.45)'},{transform:'scale(1)'}],{duration:140,easing:'ease-out'}); }
-    if(lab && lab.textContent!==HB_LAB[v]){ lab.textContent=HB_LAB[v]; lab.style.color=col; }
-    if(wrap){ wrap.style.transform='translate(-50%,-100%) scale('+(1+v*0.06).toFixed(2)+')'; wrap.classList.toggle('jit',v>=6 && !calm); }
-    if(aura){ aura.style.background='radial-gradient(circle,'+col+' 0%,transparent 68%)'; aura.style.opacity=(0.35+v*0.05).toFixed(2); }
-    if(ring && ring.animate && !calm){ ring.style.borderColor=col; ring.animate([{transform:'translate(-50%,-50%) scale(.6)',opacity:.9},{transform:'translate(-50%,-50%) scale('+(2+v*0.12).toFixed(2)+')',opacity:0}],{duration:420,easing:'ease-out'}); }
-    if(glow){ glow.style.opacity=(v/10).toFixed(2); glow.style.color=col; }
-    if(top) top.textContent=fmtScore(arcTotal()+v);
+  if(box) burst(16,64,600);                                /* "Mantap!": kembang api warna-warni */
+  function level(v){                                      /* angka naik: hanya bunyi, getar, percikan, dan ⭐ di pojok */
+    if(strip && !strip.animate) strip.style.transform='translateY('+(-HB_H*v)+'px)';
+    if(wrap && v===6 && !calm) wrap.classList.add('jit');
+    if(ring && ring.animate && !calm && !liteOn()) ring.animate([{transform:'translate(-50%,-50%) scale(.6)',opacity:.9},{transform:'translate(-50%,-50%) scale('+(2+v*0.12).toFixed(2)+')',opacity:0}],{duration:420,easing:'ease-out'});
+    if(top) top.textContent=fmtScore(base+v);
     snd.lv(v);
-    try{ if(navigator.vibrate) navigator.vibrate(8+v*2); }catch(e){}
-    burst(Math.min(16,4+v),col,34+v*4,380);
+    if(v%3===0){ try{ if(navigator.vibrate) navigator.vibrate(10+v*2); }catch(e){} }
+    if(v%2) burst(3+(v>>1),34+v*4,380);
   }
   h.fx={end:function(val){
     cancelAnimationFrame(raf); snd.stop();
-    if(glow){ glow.style.opacity='0'; setTimeout(function(){ if(glow.parentNode) glow.parentNode.removeChild(glow); },300); }
+    var p=Math.min(1,Math.max(0,(performance.now()-h.t0)/span)), qF=PF&&PF(p), qB=PB&&PB(p), g1=glow?getComputedStyle(glow).opacity:0;
+    an.forEach(function(a){ try{ a.cancel(); }catch(e){} }); an=[];
+    if(glow){ glow.style.transition='none'; glow.style.opacity=g1; void glow.offsetWidth; glow.style.transition=''; glow.style.opacity='0'; setTimeout(function(){ if(glow.parentNode) glow.parentNode.removeChild(glow); },300); }
     if(!box) return;
-    function rm(ms){ [box,back].forEach(function(e){ if(e) e.classList.add('out'); });
-      setTimeout(function(){ [box,back].forEach(function(e){ if(e && e.parentNode) e.parentNode.removeChild(e); }); if(host && !host.querySelector('.hbBk')) host.classList.remove('hbOn'); },ms); }
+    mvF.style.transform='translate('+qF.x.toFixed(1)+'px,'+qF.y.toFixed(1)+'px)'; mvB.style.transform='translate('+qB.x.toFixed(1)+'px,'+qB.y.toFixed(1)+'px)';
+    strip.style.transform='translateY('+(-HB_H*val)+'px)'; wrap.classList.remove('jit');
+    function un(){ if(back.parentNode) back.parentNode.removeChild(back); if(host && !host.querySelector('.hbBk')) host.classList.remove('hbOn'); }
+    function rm(ms){ [box,back].forEach(function(e){ e.classList.add('out'); }); setTimeout(function(){ if(box.parentNode) box.parentNode.removeChild(box); un(); },ms); }
     if(!(val>0)){ rm(450); return; }
-    /* hasil akhir: angka membesar + ledakan, lalu memudar ke atas */
-    if(num) num.textContent='+'+val+(val>=HB_PTS?'!':'');
-    if(lab) lab.textContent=val>=HB_PTS?'MAKSIMAL! 👑':'BONUS ⭐';
-    box.classList.add('win'); if(val>=HB_PTS) box.classList.add('max');
-    if(wrap){ wrap.classList.remove('jit'); wrap.style.transform='translate(-50%,-100%) scale('+(val>=HB_PTS?1.3:1.45)+')'; }
-    burst(16,val>=HB_PTS?'#FF6FA8':'#FFD23F',val>=HB_PTS?90:60,620);
-    hbWhoosh(val>=HB_PTS);
+    /* hasil akhir: angka membesar + ledakan, lalu memudar */
+    var max=val>=HB_PTS, cell=strip.children[val], S=max?1.3:1.45, w0='translate(-50%,-100%) scale(';
+    cell.children[1].textContent='+'+val+(max?'!':''); if(!max) cell.children[0].textContent='BONUS ⭐';
+    wrap.style.transform=w0+S+')';
+    if(wrap.animate && !calm) wrap.animate([{transform:w0+(S*1.2)+')'},{transform:w0+S+')'}],{duration:260,easing:'cubic-bezier(.34,1.56,.64,1)'});
+    burst(16,max?90:60,620);
+    hbWhoosh(max);
     /* +10 (sempurna): angka TETAP tampil sampai soal berganti, berdenyut zoom in/out dengan bingkai bercahaya (diminta Ferdi,
        Nov 2026); cahaya & percikan di belakang tetap memudar */
-    if(val>=HB_PTS){ setTimeout(function(){ box.classList.add('keep'); if(back){ back.classList.add('out'); setTimeout(function(){ if(back.parentNode) back.parentNode.removeChild(back); if(host && !host.querySelector('.hbBk')) host.classList.remove('hbOn'); },500); } }, 650); return; }
+    if(max){ setTimeout(function(){ box.classList.add('keep'); back.classList.add('out'); setTimeout(un,500); }, 650); return; }
     setTimeout(function(){ rm(500); }, 500);
   }};
   (function loop(){
     if(h.awarded || !h.fx) return;
     if(!pr.holds || pr.holds.indexOf(h)<0){ hbAward(h,0); return; }   /* jeda / soal berganti / gagal: tanpa bonus */
-    if(!pr.paused){ mv(); var v=hbVal(h,performance.now()); if(v!==last){ last=v; h.val=v; if(v>0) level(v); } }
+    if(!pr.paused){ var v=hbVal(h,performance.now()); if(v!==last){ last=v; h.val=v; if(v>0) level(v); } }
     raf=requestAnimationFrame(loop);
   })();
 }
@@ -7260,7 +7280,8 @@ function hideHill(){
 }
 function arcRes(){ var r=activePlayer().res; return (r&&typeof r==='object')?r:{}; }
 function arcTotal(who){ var pl=who||activePlayer(), r=pl.res||{}, b=pl.bonus||{}, t=0, k; for(k in r) t+=(r[k]|0)*(b[Math.floor(+k/9)]?2:1); return t+(pl.hb|0); }   /* hb = bonus tahan not panjang */
-function fmtScore(n){ return Number(n).toLocaleString('id-ID'); }
+var fmtNF=null; try{ fmtNF=new Intl.NumberFormat('id-ID'); }catch(e){}   /* dibuat sekali: toLocaleString membuatnya lagi tiap angka */
+function fmtScore(n){ return fmtNF ? fmtNF.format(Number(n)) : Number(n).toLocaleString('id-ID'); }
 function refreshTop(){ var e=$('#ptop'); if(!e) return; e.hidden=!(pr.playing && pr.src==='arcade'); $('#ptopV').textContent=fmtScore(arcTotal()); }
 /* Satu huruf (9 level) semuanya 100: beri bonus skor x2 untuk huruf itu (sekali saja). Mengembalikan {perfect,newBonus,letter} */
 function arcCheckPerfect(played){
@@ -7424,7 +7445,7 @@ function perfectBurst(){
   try{ if(navigator.vibrate) navigator.vibrate([60,40,60,40,120]); }catch(e){}
 }
 function showHill(played,pct,cb,opt){
-  hideGrade(); opt=opt||{};
+  hbKeepClear(); hideGrade(); opt=opt||{};
   var h=$('#phill'), svg=$('#phsvg'), cap=$('#hcap'), calm=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var res=arcRes();
   var plr=activePlayer(), bon=plr.bonus||{}, L0=Math.floor(played/9), off=played%9;
@@ -7834,8 +7855,10 @@ function renderPractice(){
     };
     /* Partitur yang sama di ukuran layar yang sama: cukup ganti warna/sorotan not (class), tidak digambar ulang.
        Menggambar ulang (drawFit bisa mencoba belasan ukuran) tiap not benar membuat HP tersendat. */
+    /* selisih 1–3 px diabaikan: tinggi baris pesan berubah 1 px (emoji) membuat partitur digambar ulang di not pertama
+       -> tersendat & bilah tahan not pertama hilang (24 Des 2026) */
     var dk=pr.drawn, w=host.clientWidth, h=host.clientHeight;
-    if(dk && dk.sc===sc && dk.w===w && dk.h===h && dk.mode===app.mode && host.querySelector(':scope > svg')){   /* lapisan bonus tahan .hbX.hbBk ada di DEPAN svg: jangan dianggap partitur hilang (dulu partitur digambar ulang terus selama bonus tampil → efek tahan not berikutnya terhapus) */
+    if(dk && dk.sc===sc && Math.abs(dk.w-w)<4 && Math.abs(dk.h-h)<4 && dk.mode===app.mode && host.querySelector(':scope > svg')){   /* lapisan bonus tahan .hbX.hbBk ada di DEPAN svg: jangan dianggap partitur hilang (dulu partitur digambar ulang terus selama bonus tampil → efek tahan not berikutnya terhapus) */
       host.querySelectorAll('g[data-i]').forEach(function(g){
         var c=stFn(parseInt(g.getAttribute('data-i'),10));
         c='n'+(c ? ' '+c.split(' ').filter(Boolean).map(function(x){ return 'st-'+x; }).join(' ') : '');
@@ -7846,6 +7869,7 @@ function renderPractice(){
          disimpan dulu lalu dipasang lagi */
       var keepFx=Array.prototype.slice.call(host.querySelectorAll(':scope > .hbX'));
       drawFit(host,sc,stFn);
+      hbKeepClear();                                        /* ukuran/letak not berubah: angka lama tidak lagi di tempatnya */
       keepFx.forEach(function(e){ if(e.classList.contains('hbBk')) host.insertBefore(e,host.firstChild); else host.appendChild(e); });
       pr.drawn={sc:sc,w:host.clientWidth,h:host.clientHeight,mode:app.mode};
       redrawn=true;
@@ -12614,6 +12638,7 @@ function startArcade(){
   pr.arcLetter=a.letter; pr.arcSub=a.sub; arcSave();
   pr.prevSrc = pr.src==='arcade' ? 'random' : pr.src; pr.src='arcade';
   syncPracticeOpts(); newRound(); startPractice(); arcStageUI(); refreshTop(); arcMaybeIntro();
+  setTimeout(function(){ try{ hbNoise(ac()); }catch(e){} },300);   /* derau desis disiapkan sekarang, bukan saat hitungan bonus pertama */
 }
 function bindArcade(){
   $('#arcNext1').addEventListener('click',function(){ arcGo(2); });
