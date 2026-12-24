@@ -375,3 +375,8 @@ Tombol resmi Google (Google Identity Services, `#acctGsi`) + `signInWithIdToken`
 - **Benda bergerak tidak boleh di dalam SVG partitur**: garis tempo = `div.tpline` di atas partitur, bilah tahan di `svg.fxS` tersendiri (`fxLayer`; Materi tetap di SVG-nya sendiri).
 - **Partitur tidak digambar ulang di tengah permainan**: beda tinggi <4 px diabaikan (`pr.drawn`; dulu not pertama memicu gambar ulang dan bilah tahannya hilang), kartu hasil `#psum` melayang (`position:absolute`) sehingga papan tidak mengecil saat soal selesai (dulu "+10" terpotong di sana).
 - Uji scratch: MIDI tiruan 740×360, 412×915 diputar, 1366×768, UA FerTuneApp; lepas di 3/5/7 → bonus 3/5/7, jeda, tanpa Tempo, Latihan.
+
+## Piano di layar setinggi papan (24 Des 2026, `fertune-v265`, diminta Ferdi)
+- Saat **Piano di layar** dipakai (`vp.on`), `renderPkeys` memasang `#pboard.vpOn`: tuts `#pkeys` memanjang sampai dasar papan (separuh ruang; piano 2 tangan `.two` lebih pendek supaya dua paranada tetap terbaca), semua keterangan (`#pstatus`, `#pheld`) pindah ke ATAS notasi lewat CSS `order`. Tinggi baris keterangan TETAP, supaya partitur tidak digambar ulang di tengah permainan. PC: tombol Mute pindah ke kanan atas papan. Mikrofon/MIDI (tuts petunjuk) tidak berubah.
+- **Baru di WEB**: `VP_BARU` mati di aplikasi Capacitor (user agent `FerTuneApp/`), karena Ferdi: "untuk aplikasinya nanti dulu". Sesudah Ferdi bilang OK: buang syarat `VP_BARU`, naikkan `CACHE`, baru catat di catatan rilis Capacitor.
+- Uji scratch `vp.js` (`/mnt/project-files/uji-arcade/`): tanpa MIDI, robot mengetuk tuts layar; 0 gambar ulang selama bermain.

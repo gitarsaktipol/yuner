@@ -2362,6 +2362,18 @@ body.mob #tab-set .setRow small{white-space:normal;overflow:visible}
 body.mob .arcGame .tempoCard select{min-height:30px;padding:2px 6px}
 body.mob .play #pboard:has(.pkeys.vp:not([hidden])) #pmsg{display:none}
 
+/* Piano di layar dipakai (diminta Ferdi, 24 Des 2026): tuts setinggi mungkin sampai dasar papan, semua keterangan di ATAS notasi.
+   Kelas vpOn dipasang renderPkeys. Tinggi baris keterangan tetap supaya partitur tidak digambar ulang di tengah permainan. */
+.play .board.vpOn{padding-bottom:6px}
+.play .board.vpOn>*{order:3}
+.play .board.vpOn>.pstatus{order:1;flex:none;font-size:clamp(17px,5vmin,28px);height:1.3em;line-height:1.3;margin:0 8px}
+.play .board.vpOn>.held{order:2;flex:none;margin:0 8px}
+.play .board.vpOn>.level{display:none}
+.play .board.vpOn>.scorehost{flex:1 1 0}
+.play .board.vpOn>.pkeys.vp{order:4;flex:1 1 0;height:auto;min-height:88px;margin:4px 0 0}
+.play .board.vpOn>.pkeys.vp.two{flex-grow:.72}   /* piano 2 tangan: partiturnya dua baris, butuh tempat lebih */
+body.playing:not(.mob):has(.play .board.vpOn) .muteBtn{bottom:auto;top:66px;right:28px}   /* PC: jangan menutupi tuts paling kanan */
+
 /* ---------- HP dimiringkan: dua kolom, menu bawah tipis (tinggi layar hanya ±360 px) ---------- */
 @media (orientation:landscape) and (max-height:600px) and (min-width:520px){
   body.mob .app{padding-top:6px;padding-left:max(18px,calc(10px + var(--iL)));padding-right:max(18px,calc(10px + var(--iR)))}
@@ -6162,10 +6174,14 @@ function buildPkeys(box){
   box.innerHTML=h; box._sc=pr.score; box._keys=Array.prototype.slice.call(box.children);
 }
 var pkT=0;
+/* Piano di layar setinggi papan (.board.vpOn): BARU DI WEB. Ferdi, 24 Des 2026: "untuk aplikasinya nanti dulu".
+   Aplikasi Capacitor memuat situs yang sama, jadi dimatikan lewat user agent. Sesudah Ferdi bilang OK: hapus VP_BARU. */
+var VP_BARU=!/\bFerTuneApp\//.test(navigator.userAgent);
 function renderPkeys(){
   var box=$('#pkeys'); if(!box) return;
   var on = pr.playing && (pr.keysOn || vp.on) && pr.inst==='piano' && !!pr.score && pr.idx.length>0;
-  box.classList.toggle('vp', vp.on);
+  box.classList.toggle('vp', vp.on); box.classList.toggle('two', !!(pr.score && pr.score.grand));
+  $('#pboard').classList.toggle('vpOn', VP_BARU && vp.on && on);
   if(box.hidden===on) box.hidden=!on;
   if(!on) return;
   if(box._sc!==pr.score) buildPkeys(box);
@@ -7842,6 +7858,9 @@ var shownMsg=null;
 function renderPractice(){
   var sc=pr.score; if(!sc) return;
   renderPkeys();   /* tampilkan/sembunyikan tuts dulu, supaya ukuran partitur dihitung dengan ruang yang benar */
+  /* tombol pilihan cara bermain juga: dulu disembunyikan SESUDAH partitur digambar, jadi partitur digambar ulang di not pertama */
+  $('#pprebtns').hidden = !(pr.playing && !inputReady());
+  $('#pboard').classList.toggle('preOn', !$('#pprebtns').hidden);
   var curIds = pr.done ? [] : prIds(pr.idx[pr.pos]);
   var curBeat = pr.done ? Infinity : ((pr.at && pr.at[pr.idx[pr.pos]]) ? pr.at[pr.idx[pr.pos]].s : 0);
   var host=$('#pscore'), redrawn=false;
@@ -7889,8 +7908,6 @@ function renderPractice(){
     });
     followCur(host, redrawn);
   }
-  $('#pprebtns').hidden = !(pr.playing && !inputReady());
-  $('#pboard').classList.toggle('preOn', !$('#pprebtns').hidden);
   $('#pvpGo').hidden = pr.inst!=='piano';
   var st=$('#pstatus'), t, c='';
   if(!pr.idx.length){ t = pr.src==='custom' ? 'Pilih minimal 1 nada dulu di atas.' : 'Partitur ini belum punya not. Tambahkan not di menu Partitur.'; }
@@ -7898,7 +7915,7 @@ function renderPractice(){
   else if(pr.done){ var lp=pr.lastPct==null?100:pr.lastPct; t = lp>=100?'Sempurna!':lp>=80?'Bagus sekali!':lp>=50?'Lumayan, terus berlatih!':'Belum berhasil, ayo coba lagi!'; c = lp>=50?'ok':'bad'; }
   else if(pr.lastMsg){ t=pr.lastMsg.t; c=pr.lastMsg.c; }
   else if(midiConnected()){ t='Mainkan not yang disorot di keyboard MIDI.'; }
-  else if(vp.on && !mic.active){ t='Ketuk tuts piano di layar yang menyala biru 👇'; }
+  else if(vp.on && !mic.active){ t=VP_BARU?'Mainkan not yang disorot di piano bawah 👇':'Ketuk tuts piano di layar yang menyala biru 👇'; }
   else if(!mic.active){ t = pr.playing ? 'Pilih cara bermain 👇' : 'Ketuk Mulai berlatih untuk bermain.'; }
   else { t='Mainkan not yang disorot.'; }
   st.textContent=t; st.className='pstatus'+(c?' '+c:'');
