@@ -655,6 +655,7 @@ body.lg-on>.updGate{visibility:visible!important}
 .sv text{fill:currentColor;font-family:'Bricolage Grotesque',system-ui,sans-serif}
 .sv .stf{stroke:var(--muted);stroke-width:1.2}
 .sv text.chd{fill:var(--brassDeep);font-family:'Bricolage Grotesque',system-ui,sans-serif}
+.sv.cetak text.chd{fill:var(--ink)}   /* tata letak cetak: cord sewarna not, seperti di PDF */
 .sv text.tabf{font-weight:800;stroke:var(--panel);stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
 .sv .bar{stroke:var(--ink);stroke-width:1.6}
 .n{color:var(--ink);cursor:pointer}
@@ -725,6 +726,11 @@ body.playing{overflow:hidden}
 .playbar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px}
 .pclose{width:44px;height:44px;border-radius:50%;border:0;background:var(--pLilac);box-shadow:0 3px 0 var(--dLilac);font-size:18px;font-weight:800;color:var(--ink);cursor:pointer}
 .pstageLbl{margin-left:auto;background:var(--surf);border:3px solid var(--dMint);border-radius:22px;padding:4px 20px;font-weight:900;font-size:clamp(22px,7vh,34px);line-height:1.2;box-shadow:0 4px 0 var(--dMint);white-space:nowrap}
+.pjudul{flex:1;min-width:0;margin-right:54px;text-align:center;line-height:1.2;color:var(--ink)}   /* judul partitur yang dilatih; 54px = lebar ✕, supaya tepat di tengah */
+.pjudul[hidden]{display:none}
+.pjudul b,.pjudul small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pjudul b{font-size:17px;font-weight:800}
+.pjudul small{font-size:12.5px;font-weight:600;color:var(--muted)}
 .pstage{flex:1;min-height:0;display:flex;flex-direction:column}
 .play .board{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:8px 10px;position:relative}
 /* Mode Tempo: "Siap?" lalu hitung mundur 4 3 2 1 besar di tengah partitur */
@@ -2745,6 +2751,7 @@ body.playing:not(.mob):has(.play .board.vpOn) .muteBtn{bottom:auto;top:66px;righ
   <div class="pstageBan" id="pstageBan" hidden aria-hidden="true"></div>
   <div class="playbar">
     <button class="pclose" id="pclose" type="button" aria-label="Keluar dari latihan">✕</button>
+    <div class="pjudul" id="pjudul" hidden><b></b><small></small></div>
     <span class="ptop" id="ptop" hidden>⭐ <b id="ptopV">0</b></span>
     <span class="pstageLbl" id="pstageLbl" hidden></span>
   </div>
@@ -5170,8 +5177,10 @@ function drawScore(host,score,mode,stateFn,cursorAfter,editor){
           +'<line x1="'+(qx+3.9)+'" x2="'+(qx+3.9)+'" y1="'+(qy-1)+'" y2="'+(qy-14)+'" stroke="currentColor" stroke-width="1.3"/>'
           +'<text class="shM" x="'+(qx+11)+'" y="'+yy+'" font-size="13" font-weight="800">= '+clamp(score.bpm||90,30,240)+'</text>';
     hdr=yy+(num?4:10);
+    /* layar berlatih HP / lagu yang digulir: keterangan ini tampil di bilah atas (#pjudul), semua ruang untuk not */
+    if(drawScore.mini){ hdr=0; hdrOut=''; }
   }
-  var head = hdr + (num ? 26 : 0);
+  var mini=!!(drawScore.print && drawScore.mini), head = hdr + (num && !mini ? 26 : 0);
   var H = head + systems.length*sysH + 6;
   var out='';
   var EP=parts[editP], eNotes=EP.notes;
@@ -5182,7 +5191,7 @@ function drawScore(host,score,mode,stateFn,cursorAfter,editor){
   var cursorOnSlot = hasCursor && cursorAfter>=0 && eNotes[cursorAfter] && eNotes[cursorAfter].m===null;
   var cx=null, cy=null, startX=null, startY=null, ordOut='';
   out+=hdrOut;
-  if(num) out+='<text x="'+margin+'" y="'+(hdr+18)+'" font-size="15" font-weight="700">1 = '+KEY_NAMES[String(key)]+'   '+score.ts[0]+'/'+score.ts[1]+'</text>';
+  if(num && !mini) out+='<text x="'+margin+'" y="'+(hdr+18)+'" font-size="15" font-weight="700">1 = '+KEY_NAMES[String(key)]+'   '+score.ts[0]+'/'+score.ts[1]+'</text>';
 
   systems.forEach(function(sys,si){
     var yTop=head+si*sysH;
@@ -5464,7 +5473,7 @@ function drawScore(host,score,mode,stateFn,cursorAfter,editor){
   }
   drawScore.lay={head:head,sysH:sysH,n:systems.length,W:W,H:H};
   out+=ordOut;
-  host.innerHTML='<svg class="sv" viewBox="0 0 '+W+' '+H+'" width="'+Wpx+'" height="'+Math.round(H*scale)+'" role="img" aria-label="Partitur">'+out+'</svg>';
+  host.innerHTML='<svg class="sv'+(drawScore.print?' cetak':'')+'" viewBox="0 0 '+W+' '+H+'" width="'+Wpx+'" height="'+Math.round(H*scale)+'" role="img" aria-label="Partitur">'+out+'</svg>';
 }
 
 /* =====================================================================
@@ -5768,8 +5777,10 @@ function spellIn(m,key){
 }
 function curScoreCopy(){
   var s=curScore();
-  function cp(N){ return N.map(function(n){ var o={m:n.m,d:n.d,a:n.a||''}; if(n.x) o.x=n.x.map(function(p){ return {m:p.m,a:p.a}; }); if(n.tie) o.tie=true; if(n.e) o.e=true; if(n.bl) o.bl=n.bl; if(n.rs) o.rs=true; if(n.vt) o.vt=n.vt; if(n.sec) o.sec=n.sec; if(n.ly) o.ly=n.ly; if(n.str) o.str=n.str.slice(); if(n.ch) o.ch=n.ch; if(n.tp) o.tp=3; if(n.tsc) o.tsc=n.tsc.slice(); return o; }); }
-  var o={title:s.title,ts:s.ts.slice(),clef:s.clef,key:s.key||0,notes:cp(s.notes),voice:scoreVoice(s,0)};
+  function cp(N){ return N.map(function(n){ var o={m:n.m,d:n.d,a:n.a||''}; if(n.x) o.x=n.x.map(function(p){ return {m:p.m,a:p.a}; }); if(n.tie) o.tie=true; if(n.e) o.e=true; if(n.bl) o.bl=n.bl; if(n.rs) o.rs=true; if(n.vt) o.vt=n.vt; if(n.sec) o.sec=n.sec; if(n.ly) o.ly=n.ly; if(n.str) o.str=n.str.slice(); if(n.ch) o.ch=n.ch; if(n.tp) o.tp=3; if(n.tsc) o.tsc=n.tsc.slice(); if(dy && n.dyn) o.dyn=n.dyn; if(dy && n.hp) o.hp=n.hp; return o; }); }
+  /* tata letak cetak di layar berlatih: kepala lagu ikut; dinamika hanya di layar besar (di HP barisnya jadi terlalu kecil) */
+  var dy=LC_BARU && Math.min(window.innerWidth,window.innerHeight)>600;
+  var o={title:s.title,sub:s.sub,comp:s.comp,tempoTxt:s.tempoTxt,bpm:s.bpm,ts:s.ts.slice(),clef:s.clef,key:s.key||0,notes:cp(s.notes),voice:scoreVoice(s,0)};
   if(s.grand) o.voice2=scoreVoice(s,1);
   /* gitar: tablatur ikut tampil di Latihan */
   if(s.inst==='guitar'){ o.inst='guitar'; if(s.tab===false) o.tab=false; }
@@ -7705,10 +7716,42 @@ function previewScore(sc){
   if(sc.grand && sc.lh) o.lh=first2(sc.lh);
   return o;
 }
+/* ===== Partitur yang dilatih = tata letak CETAK (diminta Ferdi, 25 Des 2026: "rapikan seperti mode saat akan di Print") =====
+   Hanya sumber "Partitur saya": judul/komposer/tempo di atas, birama dibagi rata, semua baris penuh sampai pojok (sama dengan
+   ekspor PDF). BARU DI WEB: Ferdi mau mengecek dulu, jadi mati di aplikasi Capacitor (user agent). Sesudah OK: hapus LC_BARU. */
+var LC_BARU=!/\bFerTuneApp\//.test(navigator.userAgent);
+function lcOn(){ return LC_BARU && pr.playing && pr.src==='score'; }
+function drawFitCetak(host,sc,fn,mode,maxH,w){
+  var top=w>600?Math.min(2.2,w/520):1, f, L, two=0, one=0, o=Object.create(sc), J=$('#pjudul');
+  if(pr.tempoOn) o.bpm=pr.bpm;   /* tempo yang tertulis = tempo yang dipakai berlatih */
+  function draw(k){ drawScore.force=k; drawScore(host,o,mode,fn); L=drawScore.lay; return L.H*k<=maxH; }
+  drawScore.print=true; drawScore.balance=true; drawScore.fullLast=true; drawScore.mini=maxH<360;
+  try{
+    for(f=top; f>=0.7; f-=0.1){
+      if(draw(f)) break;                          /* seluruh lagu muat satu layar */
+      if(!two && 2*L.sysH*f<=maxH) two=f;
+      if(!one && L.sysH*f<=maxH) one=f;
+    }
+    /* lagu panjang (digulir): not sebesar mungkin asal dua baris — di HP satu baris — tampil utuh */
+    if(f<0.7){
+      drawScore.mini=true; f=two||one;
+      if(!f) for(f=0.7; f>0.56 && L.sysH*f>maxH; f-=0.03);
+      draw(f);
+    }
+    J.hidden=!drawScore.mini;
+    if(drawScore.mini){
+      J.firstChild.textContent=sc.title||'Partitur';
+      J.lastChild.textContent=[mode==='num' ? '1 = '+KEY_NAMES[String(sc.key||0)]+'  '+sc.ts[0]+'/'+sc.ts[1] : '', (sc.tempoTxt ? sc.tempoTxt+' ' : '')+clamp(o.bpm||90,30,240)+' bpm', sc.comp||''].filter(Boolean).join(' · ');
+    }
+  } finally { drawScore.force=0; drawScore.print=false; drawScore.balance=false; drawScore.fullLast=false; drawScore.mini=false; }
+  pr.lay=L;
+}
 /* Gambar partitur sebesar mungkin yang masih muat di tinggi tempatnya (layar berlatih). */
 function drawFit(host,sc,fn,mode){
   var maxH=host.clientHeight, w=host.clientWidth, f;
   mode=mode||app.mode;
+  $('#pjudul').hidden=true;
+  if(lcOn() && maxH>=60){ drawFitCetak(host,sc,fn,mode,maxH,w); return; }
   if(maxH<60){ drawScore(host,sc,mode,fn); return; }
   for(f=(w>600?Math.min(2.2,w/520):1); f>=0.7; f-=0.1){
     drawScore.force=f; drawScore(host,sc,mode,fn);
@@ -7931,12 +7974,23 @@ function followCur(host, now){
   if(host.scrollHeight <= host.clientHeight+2) return;
   var g = host.querySelector('g.st-cur');
   if(!g){ if(now) host.scrollTop=0; return; }
+  var smooth=!now && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  /* tata letak cetak: digulir per baris utuh (baris yang dimainkan di atas, baris berikutnya sudah terlihat), tidak terpotong */
+  if(lcOn() && pr.lay){
+    var sv=host.querySelector(':scope > svg'), Lh=boxLoc(host), B=svgBox(host,sv), r=(g.querySelector('rect.hl')||g).getBoundingClientRect();
+    var P=Lh((r.left+r.right)/2,(r.top+r.bottom)/2), Y=pr.lay, si=clamp(Math.floor(((P.y-B.y)/B.k-Y.head)/Y.sysH),0,Y.n-1);
+    var y0=B.y-host.clientTop+host.scrollTop, ty=si===0 && (Y.head+Y.sysH)*B.k<=host.clientHeight+2 ? 0 : y0+(Y.head+si*Y.sysH)*B.k;
+    ty=Math.max(0,Math.min(host.scrollHeight-host.clientHeight,ty));
+    if(!now && pr.layTo===ty) return;
+    pr.layTo=ty;
+    try{ host.scrollTo({top:ty, behavior: smooth?'smooth':'auto'}); }catch(e){ host.scrollTop=ty; }
+    return;
+  }
   var hb=host.getBoundingClientRect(), b=g.getBoundingClientRect(), H=host.clientHeight;
   var top=b.top-hb.top, bot=b.bottom-hb.top;
   if(top>=H*0.08 && bot<=H*0.7 && !now) return;   /* masih terlihat nyaman: jangan digulir (tidak goyang tiap not) */
   var to=Math.max(0, Math.min(host.scrollHeight-H, host.scrollTop+top-H*0.18));
   if(Math.abs(to-host.scrollTop)<4) return;
-  var smooth=!now && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   try{ host.scrollTo({top:to, behavior: smooth?'smooth':'auto'}); }catch(e){ host.scrollTop=to; }
 }
 function refreshPractice(){
