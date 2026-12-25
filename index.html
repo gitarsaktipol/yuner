@@ -742,6 +742,13 @@ body.playing{overflow:hidden}
 .play .scorehost{flex:1;min-height:0;overflow:auto;display:flex;align-items:flex-start}
 /* lagu panjang yang tidak muat: margin auto (bukan align-items:center) supaya bagian atas partitur tidak terpotong & bisa digulir */
 .play .scorehost>svg{margin:auto 0;flex:none}
+.play .scorehost.satu{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}   /* partitur satu baris yang berjalan ke samping */
+.play .scorehost.satu::-webkit-scrollbar{display:none}
+.play .scorehost.satu>svg{margin:auto}
+.play .scorehost.satu>.lcFix{order:-1;position:sticky;left:0;z-index:2;flex:none;margin:auto 0;background:var(--panel)}
+.lcFix svg{display:block}
+.lcFix::after{content:'';position:absolute;left:100%;top:0;bottom:0;width:10px;background:linear-gradient(90deg,var(--panel),transparent);opacity:0}
+.scorehost.jalan>.lcFix::after{opacity:1}   /* not memudar halus ke balik kunci saat partitur sudah bergeser */
 .play .pstatus{font-size:clamp(20px,6vh,32px);min-height:0;margin:2px 8px}
 /* Layar berlatih: baris tuts MIDI & pesan SELALU satu baris setinggi tetap. Dulu nama akor (piano 2 tangan) pindah ke baris
    sendiri dan pesan panjang terbungkus 2 baris -> tinggi partitur berubah -> seluruh partitur digambar ulang (drawFit)
@@ -5141,7 +5148,14 @@ function drawScore(host,score,mode,stateFn,cursorAfter,editor){
     if(cu.ms.length) sy.push(cu);
     return sy;
   }
-  var systems=breakLines(1e9);
+  /* layar berlatih "Partitur saya": SATU baris lurus ke kanan. Lebar gambar mengikuti panjang lagu (birama sedikit
+     direnggangkan; lagu yang sangat pendek dilebarkan sampai selebar layar) */
+  var one=!!(drawScore.print && drawScore.oneLine);
+  if(one){
+    var sumW=allLay.reduce(function(t,l){ return t+l.w; },0), padW=margin*2+clefW+tsW;
+    W=padW+sumW*clamp((W-padW)/sumW,1.15,2); Wpx=Math.round(W*scale);
+  }
+  var systems=breakLines(1e9), fixOut='';
   /* cetak/PDF: jumlah birama per baris ditentukan sendiri (seperti partitur cetak, mis. 4 birama per baris) */
   var perLine=(drawScore.print && drawScore.perLine)|0;
   if(perLine>0){
@@ -5202,6 +5216,7 @@ function drawScore(host,score,mode,stateFn,cursorAfter,editor){
     var xStart=margin+clefW+(si===0?tsW:0), i;
     var Y=parts.map(function(P){ return yTop+P.yOff; });
     if(si===0){ startX=xStart+10; startY=Y[editP]; }
+    var out0=out.length;
     /* piano 2 tangan di editor: latar tiap paranada bisa diketuk untuk memilih tangan; tangan yang sedang ditulis diberi warna */
     if(grand && editor) parts.forEach(function(P,p){
       out+='<rect class="handbg'+(p===editP?' act':'')+'" data-hand="'+(p?'lh':'rh')+'" x="1" y="'+(Y[p]-P.topM+6)+'" width="'+(W-2)+'" height="'+(P.topM+staffH+P.botM-12)+'" rx="12"/>';
@@ -5244,6 +5259,7 @@ function drawScore(host,score,mode,stateFn,cursorAfter,editor){
       out+='<path class="brace" d="M'+bxr+' '+bt+' C'+(bxl-2)+' '+(bt+6)+' '+(bxr+1)+' '+(bmid-10)+' '+bxl+' '+bmid+' C'+(bxr+1)+' '+(bmid+10)+' '+(bxl-2)+' '+(bb-6)+' '+bxr+' '+bb
           +' C'+(bxl+3)+' '+(bb-8)+' '+(bxr+4)+' '+(bmid+8)+' '+(bxl+1)+' '+bmid+' C'+(bxr+4)+' '+(bmid-8)+' '+(bxl+3)+' '+(bt+8)+' '+bxr+' '+bt+'Z" fill="currentColor"/>';
     }
+    if(one) fixOut=out.slice(out0);   /* kunci & tanda kunci: disalin ke lapisan yang diam di kiri (drawFitCetak) */
     var x=xStart;
     /* Edit urutan: latar tiap birama (bisa diketuk/diblok) + garis birama tujuan (pink) saat memilih tempat */
     var OD=(editor && drawScore.ord) ? drawScore.ord : null;
@@ -5471,7 +5487,7 @@ function drawScore(host,score,mode,stateFn,cursorAfter,editor){
     if(num) out+='<line class="caret" x1="'+cx+'" x2="'+cx+'" y1="'+(cy-24)+'" y2="'+(cy+24)+'"/>';
     else out+='<line class="caret" x1="'+cx+'" x2="'+cx+'" y1="'+(cy-10)+'" y2="'+(cy+4*S+10)+'"/>';
   }
-  drawScore.lay={head:head,sysH:sysH,n:systems.length,W:W,H:H};
+  drawScore.lay={head:head,sysH:sysH,n:systems.length,W:W,H:H,fix:one&&clefW ? {w:margin+clefW+3,o:fixOut} : null};
   out+=ordOut;
   host.innerHTML='<svg class="sv'+(drawScore.print?' cetak':'')+'" viewBox="0 0 '+W+' '+H+'" width="'+Wpx+'" height="'+Math.round(H*scale)+'" role="img" aria-label="Partitur">'+out+'</svg>';
 }
@@ -6051,6 +6067,7 @@ function tempoMove(t){
      seluruh partitur dihitung ulang -> patah-patah di HP (keluhan pengguna, Des 2026) */
   if(ln._row!==row){ ln._row=row; ln.style.height=((r.y2-r.y1)*g.k).toFixed(1)+'px'; ln._y=(g.oy+r.y1*g.k).toFixed(1); }
   ln.style.transform='translate('+(g.ox+x*g.k).toFixed(2)+'px,'+ln._y+'px)';
+  if(lcOn()){ var nw=performance.now(); lcScroll($('#pscore'), g.ox+x*g.k, g.at ? Math.min(100,nw-g.at) : 0); g.at=nw; }   /* partitur berjalan ke samping */
   var w=t<0; if(ln._w!==w){ ln._w=w; ln.classList.toggle('wait',w); }
 }
 /* posisi x garis pink pada ketukan t (sama dengan tempoMove); null bila belum ada */
@@ -7716,42 +7733,45 @@ function previewScore(sc){
   if(sc.grand && sc.lh) o.lh=first2(sc.lh);
   return o;
 }
-/* ===== Partitur yang dilatih = tata letak CETAK (diminta Ferdi, 25 Des 2026: "rapikan seperti mode saat akan di Print") =====
-   Hanya sumber "Partitur saya": judul/komposer/tempo di atas, birama dibagi rata, semua baris penuh sampai pojok (sama dengan
-   ekspor PDF). BARU DI WEB: Ferdi mau mengecek dulu, jadi mati di aplikasi Capacitor (user agent). Sesudah OK: hapus LC_BARU. */
-var LC_BARU=!/\bFerTuneApp\//.test(navigator.userAgent);
+/* ===== Partitur yang dilatih = tata letak CETAK, SATU BARIS yang berjalan ke samping (diminta Ferdi, 25 Des 2026: "rapikan
+   seperti mode saat akan di Print", lalu "hanya 1 baris dan lurus terus ke kanan, menyamping terus yang berjalan partiturnya") =====
+   Hanya sumber "Partitur saya". Judul/tempo/komposer di bilah atas (#pjudul), kunci & tanda kunci diam di kiri (.lcFix).
+   BARU DI WEB: Ferdi mau mengecek dulu, jadi mati di aplikasi Capacitor (user agent). Sesudah OK: hapus LC_BARU. */
+var LC_BARU=!/\bFerTuneApp\//.test(navigator.userAgent), LC_POS=0.3;   /* LC_POS = letak garis tempo/not sekarang di layar (bagian dari lebar) */
 function lcOn(){ return LC_BARU && pr.playing && pr.src==='score'; }
-function drawFitCetak(host,sc,fn,mode,maxH,w){
-  var top=w>600?Math.min(2.2,w/520):1, f, L, two=0, one=0, o=Object.create(sc), J=$('#pjudul');
+function drawFitCetak(host,sc,fn,mode,maxH){
+  var f=1, L, o=Object.create(sc), J=$('#pjudul');
   if(pr.tempoOn) o.bpm=pr.bpm;   /* tempo yang tertulis = tempo yang dipakai berlatih */
-  function draw(k){ drawScore.force=k; drawScore(host,o,mode,fn); L=drawScore.lay; return L.H*k<=maxH; }
-  drawScore.print=true; drawScore.balance=true; drawScore.fullLast=true; drawScore.mini=maxH<360;
+  function draw(k){ drawScore.force=k; drawScore(host,o,mode,fn); L=drawScore.lay; }
+  drawScore.print=drawScore.oneLine=drawScore.fullLast=drawScore.mini=true;
   try{
-    for(f=top; f>=0.7; f-=0.1){
-      if(draw(f)) break;                          /* seluruh lagu muat satu layar */
-      if(!two && 2*L.sysH*f<=maxH) two=f;
-      if(!one && L.sysH*f<=maxH) one=f;
-    }
-    /* lagu panjang (digulir): not sebesar mungkin asal dua baris — di HP satu baris — tampil utuh */
-    if(f<0.7){
-      drawScore.mini=true; f=two||one;
-      if(!f) for(f=0.7; f>0.56 && L.sysH*f>maxH; f-=0.03);
-      draw(f);
-    }
-    J.hidden=!drawScore.mini;
-    if(drawScore.mini){
-      J.firstChild.textContent=sc.title||'Partitur';
-      J.lastChild.textContent=[mode==='num' ? '1 = '+KEY_NAMES[String(sc.key||0)]+'  '+sc.ts[0]+'/'+sc.ts[1] : '', (sc.tempoTxt ? sc.tempoTxt+' ' : '')+clamp(o.bpm||90,30,240)+' bpm', sc.comp||''].filter(Boolean).join(' · ');
-    }
-  } finally { drawScore.force=0; drawScore.print=false; drawScore.balance=false; drawScore.fullLast=false; drawScore.mini=false; }
-  pr.lay=L;
+    /* tinggi gambar tidak bergantung skala: gambar sekali untuk tahu tingginya, lalu pakai ukuran terbesar yang muat */
+    draw(1); f=clamp(Math.floor(maxH/L.H*50)/50, 0.5, 2.2); if(f!==1) draw(f);
+  } finally { drawScore.force=0; drawScore.print=drawScore.oneLine=drawScore.fullLast=drawScore.mini=false; }
+  J.hidden=false;
+  J.firstChild.textContent=sc.title||'Partitur';
+  J.lastChild.textContent=[mode==='num' ? '1 = '+KEY_NAMES[String(sc.key||0)]+'  '+sc.ts[0]+'/'+sc.ts[1] : '', (sc.tempoTxt ? sc.tempoTxt+' ' : '')+clamp(o.bpm||90,30,240)+' bpm', sc.comp||''].filter(Boolean).join(' · ');
+  if(L.fix){
+    var d=document.createElement('div'), w=L.fix.w*f; d.className='lcFix'; d.setAttribute('aria-hidden','true'); d.style.width=w+'px'; d.style.marginRight=-w+'px';
+    d.innerHTML='<svg class="sv cetak" viewBox="0 0 '+L.fix.w+' '+L.H+'" width="'+w+'" height="'+Math.round(L.H*f)+'">'+L.fix.o+'</svg>';
+    host.appendChild(d);          /* sesudah svg partitur, supaya querySelector('svg') tetap partiturnya */
+  }
+}
+/* geser partitur ke samping sampai titik x (piksel isi) berada di LC_POS lebar layar. dt = ms sejak frame lalu; 0 = langsung */
+function lcTo(host,x){ return clamp(x-host.clientWidth*LC_POS,0,Math.max(0,host.scrollWidth-host.clientWidth)); }
+function lcJalan(host,to){ if(host._jl!==(to>4)){ host._jl=to>4; host.classList.toggle('jalan',host._jl); } }
+function lcScroll(host,x,dt){
+  var to=lcTo(host,x);
+  if(dt && pr.lcX!=null) to=pr.lcX+(to-pr.lcX)*(1-Math.exp(-dt/220));   /* dihaluskan: jarak antar not tidak sama, tanpa ini jalannya tersentak */
+  pr.lcX=to; host.scrollLeft=to; lcJalan(host,to);
 }
 /* Gambar partitur sebesar mungkin yang masih muat di tinggi tempatnya (layar berlatih). */
 function drawFit(host,sc,fn,mode){
   var maxH=host.clientHeight, w=host.clientWidth, f;
   mode=mode||app.mode;
   $('#pjudul').hidden=true;
-  if(lcOn() && maxH>=60){ drawFitCetak(host,sc,fn,mode,maxH,w); return; }
+  host.classList.toggle('satu', lcOn());
+  if(lcOn() && maxH>=60){ drawFitCetak(host,sc,fn,mode,maxH); return; }
   if(maxH<60){ drawScore(host,sc,mode,fn); return; }
   for(f=(w>600?Math.min(2.2,w/520):1); f>=0.7; f-=0.1){
     drawScore.force=f; drawScore(host,sc,mode,fn);
@@ -7970,22 +7990,25 @@ function renderPractice(){
   $('#pwarn').hidden = !tooLow;
 }
 /* Lagu panjang yang tidak muat satu layar: gulir partitur mengikuti not yang sedang dimainkan (seperti halaman buku berganti). */
+/* satu baris: dengan Tempo partitur berjalan sendiri (tempoMove); tanpa Tempo bergeser ke not yang harus dimainkan */
+function lcFollow(host,now){
+  if(tp.run && tp.geo && !now) return;
+  var g=host.querySelector('g.st-cur'), sv=host.querySelector(':scope > svg');
+  if(!g || !sv){ if(now){ host.scrollLeft=0; pr.lcX=0; lcJalan(host,0); } return; }
+  var b=(g.querySelector('rect.hl')||g).getBBox(), B=svgBox(host,sv), x=B.x-host.clientLeft+host.scrollLeft+(b.x+b.width/2)*B.k;
+  if(now){ lcScroll(host,x,0); return; }
+  var to=lcTo(host,x);
+  if(pr.lcX===to) return;
+  pr.lcX=to; lcJalan(host,to);
+  var calm=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try{ host.scrollTo({left:to, behavior: calm?'auto':'smooth'}); }catch(e){ host.scrollLeft=to; }
+}
 function followCur(host, now){
+  if(lcOn()){ lcFollow(host,now); return; }
   if(host.scrollHeight <= host.clientHeight+2) return;
   var g = host.querySelector('g.st-cur');
   if(!g){ if(now) host.scrollTop=0; return; }
   var smooth=!now && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  /* tata letak cetak: digulir per baris utuh (baris yang dimainkan di atas, baris berikutnya sudah terlihat), tidak terpotong */
-  if(lcOn() && pr.lay){
-    var sv=host.querySelector(':scope > svg'), Lh=boxLoc(host), B=svgBox(host,sv), r=(g.querySelector('rect.hl')||g).getBoundingClientRect();
-    var P=Lh((r.left+r.right)/2,(r.top+r.bottom)/2), Y=pr.lay, si=clamp(Math.floor(((P.y-B.y)/B.k-Y.head)/Y.sysH),0,Y.n-1);
-    var y0=B.y-host.clientTop+host.scrollTop, ty=si===0 && (Y.head+Y.sysH)*B.k<=host.clientHeight+2 ? 0 : y0+(Y.head+si*Y.sysH)*B.k;
-    ty=Math.max(0,Math.min(host.scrollHeight-host.clientHeight,ty));
-    if(!now && pr.layTo===ty) return;
-    pr.layTo=ty;
-    try{ host.scrollTo({top:ty, behavior: smooth?'smooth':'auto'}); }catch(e){ host.scrollTop=ty; }
-    return;
-  }
   var hb=host.getBoundingClientRect(), b=g.getBoundingClientRect(), H=host.clientHeight;
   var top=b.top-hb.top, bot=b.bottom-hb.top;
   if(top>=H*0.08 && bot<=H*0.7 && !now) return;   /* masih terlihat nyaman: jangan digulir (tidak goyang tiap not) */
