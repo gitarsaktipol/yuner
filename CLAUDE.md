@@ -388,3 +388,11 @@ Tombol resmi Google (Google Identity Services, `#acctGsi`) + `signInWithIdToken`
 - Kunci, tanda kunci, tulisan TAB, dan kurung kurawal diam di kiri: `.lcFix` (sticky, salinan dari `drawScore.lay.fix`), ditaruh SESUDAH svg partitur supaya `querySelector('svg')` tetap partiturnya.
 - `curScoreCopy` membawa `sub/comp/tempoTxt/bpm`; dinamika hanya di layar besar. Tempo yang tertulis = tempo berlatih bila Tempo nyala.
 - **Baru di WEB**: `LC_BARU` mati di aplikasi Capacitor (user agent `FerTuneApp/`), Ferdi mengecek dulu. Sesudah OK: buang syarat `LC_BARU`, naikkan `CACHE`, catat di catatan rilis Capacitor.
+
+## Toko suara (26 Des 2026, `fertune-v268`, diminta Ferdi)
+- Arcade › tombol 🛒 **Toko suara** (`#agShop`, bilah atas) → halaman `#agShopPg` (`arc.sub='shop'`, ikut `navSync`): String, Suara awal (`synth`), Terompet (`trumpet`, sampel FluidR3 baru), masing-masing `SHOP_PRICE`=100.000 skor. Tiap suara bisa didengar dulu; Beli = dua ketukan ("Yakin beli?" 4 dtk).
+- Data per karakter di `yg.arcPlayers`: `own` (sudah dibeli), `spent` (skor dibelanjakan), `voice` (dipakai). Skor total `arcTotal` TIDAK berkurang; yang bisa dipakai = `shopBal` = `arcTotal - spent`. Hanya tersimpan di perangkat ini (seperti karakter), belum ke cloud.
+- Suara yang dipakai berlaku di Arcade & Latihan (`shopVoice` di `practiceVoice`). **Partitur & Pengaturan ikut dikunci** (diputuskan Ferdi; dulu string & suara lama gratis): `voiceOpen(v)` = dibeli salah satu karakter di akun ini. Partitur yang sudah memakai suara terkunci berbunyi dengan suara lain, `s.voice` tidak dihapus.
+- `loopSmooth` (hanya suara ber-`xf`): sambungan loop terompet dileburkan saat dimuat supaya tidak berbunyi "tek".
+- Batas skor: nilai stage saja paling banyak 234 × 100 × 2 = 46.800; selebihnya hanya dari bonus tahan (MIDI / Piano di layar).
+- **Baru di WEB**: `SHOP_BARU` mati di aplikasi Capacitor (di sana string & suara lama tetap terbuka). Sesudah Ferdi bilang OK: buang syarat `SHOP_BARU`, naikkan `CACHE`, catat di catatan rilis Capacitor.

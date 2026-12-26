@@ -1674,6 +1674,24 @@ body.on-arcade .tabs,body.on-arcade .instCard{display:none!important}   /* seper
 .agTop{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;position:relative;z-index:2}
 .agIco{border:0;border-radius:16px;width:46px;height:42px;font-size:22px;background:var(--surf);box-shadow:0 4px 0 var(--line);cursor:pointer}
 .agStar{font-weight:800;font-size:clamp(14px,4.2vmin,18px);background:var(--pLemon);box-shadow:0 4px 0 var(--dLemon);border-radius:999px;padding:6px 14px;color:var(--ink)}
+/* Toko suara */
+.agTopR{display:flex;align-items:center;gap:8px}
+.agShopBtn{width:auto;padding:0 14px;font-size:clamp(13px,4vmin,16px);font-weight:800;color:var(--ink);font-family:inherit;white-space:nowrap}
+.agShopBtn[hidden]{display:none}
+.shopBal b{color:var(--ink)}
+.shopList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,16px);width:100%}
+.shopIt{background:var(--surf);border-radius:22px;box-shadow:0 5px 0 var(--line);padding:clamp(6px,2.4vmin,16px) clamp(6px,1.2vw,14px);display:flex;flex-direction:column;align-items:center;gap:clamp(2px,1vmin,8px);text-align:center;min-width:0;border:3px solid transparent}
+.shopIt.on{border-color:var(--brass)}
+.shopIt.lock .shIc{opacity:.55}
+.shopIt .shIc{font-size:clamp(28px,8.5vmin,60px);line-height:1.1}
+.shopIt b{font-size:clamp(14px,4.6vmin,20px);line-height:1.15}
+.shopIt small{font-size:clamp(11px,3.2vmin,14px);color:var(--muted);line-height:1.15}
+.shopIt .shPr{font-weight:800;font-size:clamp(12px,3.8vmin,16px);background:var(--pLemon);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.shopIt button{width:100%;margin:0;padding:clamp(6px,2vmin,11px) 4px;font-size:clamp(12.5px,3.8vmin,16px);white-space:nowrap}
+.shopIt button:disabled{opacity:.6}
+.shopFoot{flex-wrap:nowrap}
+.shopMsg{margin:0;min-height:2.6em;display:flex;align-items:center;font-weight:700;font-size:clamp(12.5px,3.8vmin,16px);color:var(--ink);flex:0 1 460px}
+.shopMsg.bad{color:var(--bad)}
 .arcGame .adots i{width:clamp(26px,6vw,46px);height:10px}
 .agPage{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(6px,2.4vmin,14px);position:relative;z-index:1;max-width:980px;width:100%;margin:0 auto}
 .agPage[hidden]{display:none}
@@ -2803,7 +2821,7 @@ body.playing:not(.mob):has(.play .board.vpOn) .muteBtn{bottom:auto;top:66px;righ
   <div class="agTop">
     <button class="agIco" id="agHome" type="button" aria-label="Keluar dari Arcade">🏠</button>
     <div class="adots" id="arcDots" aria-hidden="true"></div>
-    <div class="agStar" id="agStar">⭐ 0</div>
+    <div class="agTopR"><button class="agIco agShopBtn" id="agShop" type="button" hidden>🛒 Toko suara</button><div class="agStar" id="agStar">⭐ 0</div></div>
   </div>
   <div class="agPage card lockCard" id="arcLock" hidden>
     <div style="font-size:42px" aria-hidden="true">⭐</div>
@@ -2837,6 +2855,13 @@ body.playing:not(.mob):has(.play .board.vpOn) .muteBtn{bottom:auto;top:66px;righ
       <input class="txt" id="pcharName" type="text" enterkeyhint="done" maxlength="12" placeholder="Nama karakter" autocomplete="off" aria-label="Nama karakter">
       <button class="start agGo" id="agRenOk" type="button">Simpan ✓</button>
     </div>
+  </div>
+
+  <div class="astep agPage agSub" id="agShopPg" hidden>
+    <h2 class="atitle">🛒 Toko suara</h2>
+    <p class="hint shopBal" id="shopBal"></p>
+    <div class="shopList" id="shopList"></div>
+    <div class="agRow shopFoot"><button class="sound agBack" id="shopBack" type="button">◀ Kembali</button><p class="shopMsg" id="shopMsg" role="status" aria-live="polite"></p></div>
   </div>
 
   <div class="astep agPage" id="arcS2" hidden>
@@ -4087,24 +4112,54 @@ var VOICES={
   elec:{name:'Gitar elektrik clean',ic:'🎸',lo:36,hi:90,rel:0.18},
   piano:{name:'Piano',ic:'🎹',lo:21,hi:105,rel:0.14},
   string:{name:'String (biola, cello)',ic:'🎻',lo:24,hi:99,rel:0.3,loop:[1.2,2.9]},
+  trumpet:{name:'Terompet',ic:'🎺',lo:36,hi:96,rel:0.12,loop:[1.2,2.9],xf:0.12},
   synth:{name:'Suara lama (sintetis)',ic:'🔔'}
 };
-var VOICE_ORDER=['nylon','steel','elec','piano','string','synth'];
+var VOICE_ORDER=['nylon','steel','elec','piano','string','trumpet','synth'];
+/* ===== Toko suara (diminta Ferdi, 26 Des 2026) =====
+   Suara tambahan dibeli dengan skor Arcade yang terkumpul, SHOP_PRICE per suara, per karakter: x.own = daftar suara yang
+   sudah dibeli, x.spent = skor yang sudah dibelanjakan, x.voice = suara yang dipakai di Arcade & Latihan ('' = bawaan).
+   Skor total (arcTotal) TIDAK berkurang; yang bisa dibelanjakan = arcTotal - spent (shopBal).
+   Partitur & Pengaturan ikut dikunci (diputuskan Ferdi, 26 Des 2026; dulu string & suara lama gratis di sana): partitur yang
+   sudah memakai suara terkunci berbunyi dengan suara lain, s.voice TIDAK dihapus, jadi kembali sendiri sesudah dibeli.
+   BARU DI WEB: aplikasi Capacitor menunggu (user agent). Sesudah Ferdi bilang OK: hapus syarat SHOP_BARU. */
+var SHOP_BARU=!/\bFerTuneApp\//.test(navigator.userAgent);
+var SHOP_PRICE=100000, SHOP=[
+  {v:'string',name:'String',sub:'biola & cello'},
+  {v:'synth',name:'Suara awal',sub:'suara pertama FerTune'},
+  {v:'trumpet',name:'Terompet',sub:'trumpet'}
+];
+function shopItem(v){ return SHOP.filter(function(x){ return x.v===v; })[0]||null; }
+function shopBal(p){ p=p||activePlayer(); return Math.max(0,arcTotal(p)-(p.spent|0)); }
+function shopOwn(v,p){ return ((p||activePlayer()).own||[]).indexOf(v)>=0; }
+/* suara yang dipakai karakter aktif di Arcade & Latihan, '' = bawaan (piano / gitar) */
+function shopVoice(){ if(!SHOP_BARU) return ''; var p=activePlayer(); return p.voice && shopOwn(p.voice,p) ? p.voice : ''; }
+/* boleh dipilih di Partitur / Pengaturan? (dibeli oleh salah satu karakter di akun ini) */
+var shopMemo={raw:null,own:{}};   /* daftar suara milik akun ini; dibaca ulang hanya bila data karakter berubah */
+function voiceOpen(v){
+  if(!shopItem(v)) return true;
+  if(!SHOP_BARU) return v!=='trumpet';
+  var raw=store.get('yg.arcPlayers','');
+  if(raw!==shopMemo.raw){ shopMemo.raw=raw; shopMemo.own={}; loadPlayers().forEach(function(p){ (p.own||[]).forEach(function(k){ shopMemo.own[k]=1; }); }); }
+  return !!shopMemo.own[v];
+}
+/* daftar pilihan suara di Pengaturan & Partitur mengikuti suara yang sudah dibeli */
+function shopSync(){ try{ var d=$('#voiceDef'); voiceOpts(d); d.value=voiceDef(); syncVoiceUI(); syncInfoSum(); }catch(e){} }
 var vx={buf:{},st:{},p:{},n:{},tot:{}};
 function voiceOk(v){ return typeof v==='string' && !!VOICES[v]; }
-function voiceDef(){ var v=store.get('yg.voice','nylon'); return voiceOk(v) ? v : 'nylon'; }
+function voiceDef(){ var v=store.get('yg.voice','nylon'); return voiceOk(v) && voiceOpen(v) ? v : 'nylon'; }
 function voiceName(v){ return voiceOk(v) ? VOICES[v].name : ''; }
 function voiceGuitar(){ var v=voiceDef(); return /^(nylon|steel|elec)$/.test(v) ? v : 'nylon'; }
 /* partitur: bagian 0 = partitur / tangan kanan / Gitar 1, bagian 1 = tangan kiri / Gitar 2 */
 function scoreVoice(s,part){
   if(!s) return voiceDef();
   var v=part ? (s.voice2||s.voice) : s.voice;
-  if(voiceOk(v)) return v;
+  if(voiceOk(v) && voiceOpen(v)) return v;
   return s.inst==='piano' ? 'piano' : voiceDef();
 }
 function practiceVoice(){
-  if(pr.src==='score' && pr.score && voiceOk(pr.score.voice)) return pr.score.voice;
-  return pr.inst==='piano' ? 'piano' : voiceGuitar();
+  if(pr.src==='score' && pr.score && voiceOk(pr.score.voice) && voiceOpen(pr.score.voice)) return pr.score.voice;
+  return shopVoice() || (pr.inst==='piano' ? 'piano' : voiceGuitar());
 }
 function curVoice(){
   if(app.tab==='score' || app.tab==='lib') return scoreVoice(curScore(), (curScore().grand && hand==='lh') ? 1 : 0);
@@ -4126,7 +4181,7 @@ function voiceLoad(v){
   vx.p[v]=Promise.all(ms.map(function(m){
     return fetch('vendor/voices/'+v+'/'+m+'.mp3').then(function(r){ if(!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
       .then(function(ab){ return new Promise(function(ok,no){ var p=c.decodeAudioData(ab,ok,no); if(p && p.then) p.then(ok,no); }); })
-      .then(function(b){ vx.buf[v][m]=b; vx.n[v]++; voiceUI(); return 1; })
+      .then(function(b){ if(V.xf) loopSmooth(b,V); vx.buf[v][m]=b; vx.n[v]++; voiceUI(); return 1; })
       .catch(function(){ vx.n[v]++; voiceUI(); return 0; });
   })).then(function(r){
     var got=r.filter(Boolean).length;
@@ -4155,6 +4210,16 @@ function voiceUI(){
   var vs=document.querySelectorAll('[data-vxst]');
   for(var i=0;i<vs.length;i++){ var k=vs[i].getAttribute('data-vxst'); vs[i].textContent = vx.st[k]==='ok' ? '✓ siap' : vx.st[k]==='loading' ? '⏳' : ''; }
 }
+/* Sambungan loop dihaluskan (terompet: nadanya rata, sambungan kasar terdengar "tek"): ujung loop digeser ke titik yang
+   gelombangnya paling mirip dengan awal loop, lalu dileburkan sepanjang V.xf detik. Hasil: b.ftLoop = [mulai,selesai] detik. */
+function loopSmooth(b,V){
+  var sr=b.sampleRate, n=Math.round(V.xf*sr), a=Math.round(V.loop[0]*sr), e0=Math.round(V.loop[1]*sr), R=Math.round(sr*0.016), w=Math.round(sr*0.03);
+  if(b.length<e0+R+w) return;
+  var x=b.getChannelData(0), best=-Infinity, e=e0, s, i, c, q;
+  for(s=-R;s<=R;s++){ c=0; q=0; for(i=-w;i<0;i+=3){ c+=x[a+i]*x[e0+s+i]; q+=x[e0+s+i]*x[e0+s+i]; } c/=Math.sqrt(q)||1; if(c>best){ best=c; e=e0+s; } }
+  for(i=0;i<n;i++){ var k=(i+1)/n; x[e-n+i]=x[e-n+i]*(1-k)+x[a-n+i]*k; }
+  b.ftLoop=[a/sr,e/sr];
+}
 /* sampel terdekat yang sudah termuat */
 function voicePick(v,m){
   var V=VOICES[v], B=vx.buf[v]; if(!B) return null;
@@ -4168,7 +4233,7 @@ function sampStart(v,m,when,gain,dest){
   var sp=voicePick(v,m); if(!sp) return null;
   var c=ac(), V=VOICES[v], src=c.createBufferSource(), g=c.createGain();
   src.buffer=sp.b; src.playbackRate.value=Math.pow(2,(m-sp.m)/12);
-  if(V.loop && sp.b.duration>V.loop[1]){ src.loop=true; src.loopStart=V.loop[0]; src.loopEnd=V.loop[1]; }
+  if(V.loop && sp.b.duration>V.loop[1]){ src.loop=true; src.loopStart=(sp.b.ftLoop||V.loop)[0]; src.loopEnd=(sp.b.ftLoop||V.loop)[1]; }
   g.gain.setValueAtTime(0.0001,when);
   g.gain.linearRampToValueAtTime(gain,when+0.004);
   src.connect(g); g.connect(vout('nada',dest));
@@ -4197,8 +4262,11 @@ function voicePrep(){
 }
 function voiceOpts(sel,withDef){
   var h=withDef ? '<option value="">'+withDef+'</option>' : '';
-  VOICE_ORDER.forEach(function(k){ h+='<option value="'+k+'">'+VOICES[k].ic+' '+VOICES[k].name+'</option>'; });
-  if(sel.innerHTML!==h) sel.innerHTML=h;
+  VOICE_ORDER.forEach(function(k){
+    var open=voiceOpen(k); if(!open && !SHOP_BARU) return;   /* aplikasi: suara toko belum ditampilkan */
+    h+='<option value="'+k+'"'+(open?'':' disabled')+'>'+(open?'':'🔒 ')+VOICES[k].ic+' '+VOICES[k].name+(open?'':' (beli di Arcade › Toko suara)')+'</option>';
+  });
+  if(sel._vxH!==h){ sel.innerHTML=h; sel._vxH=h; }
 }
 
 /* Bunyi "ting" seperti lonceng kecil: nada dasar + nada atas tak-harmonis (khas lonceng), cepat meredup. */
@@ -4405,11 +4473,11 @@ function midiNoteOff(n){
   renderHeld();
 }
 /* Synth sederhana polifonik: satu "suara" per tuts, bisa ditahan dengan pedal sustain. */
-function synthOn(n,v){
+function synthOn(n,v,voice){
   synthOff(n,true);
   var c=ac(), t=c.currentTime, f=freqOf(n), vel=0.14+0.32*(v/127);   /* dinaikkan (Nov 2026) supaya setara bunyi akhir permainan */
   /* suara instrumen asli (Voice) bila sudah termuat; ditahan selama tuts/pedal ditekan, dilepas lewat synthOff */
-  var vc=curVoice();
+  var vc=voice||curVoice();
   if(vc!=='synth'){
     var sh=sampStart(vc,n,t,vel*1.25);
     if(sh){ midi.voices[n]=sh; return; }
@@ -7182,6 +7250,8 @@ function loadPlayers(){
     x.letter=clamp(parseInt(x.letter,10)||0,0,25); x.sub=clamp(parseInt(x.sub,10)||1,1,9);
     if(!x.res || typeof x.res!=='object') x.res={};
     if(x.hb!==undefined) x.hb=Math.max(0,parseInt(x.hb,10)||0);
+    if(x.spent!==undefined) x.spent=Math.max(0,parseInt(x.spent,10)||0);
+    if(x.own!==undefined) x.own=Array.isArray(x.own)?x.own.filter(function(v){ return !!shopItem(v); }):[];
     if(x.name!==undefined && typeof x.name!=='string') x.name='';
     return x;
   });
@@ -7285,10 +7355,10 @@ function bindPlayers(){
   $('#pDelPl').addEventListener('click',function(){
     var l=loadPlayers(); if(l.length<=1) return;
     var a=activePlayer();
-    if(!confirm('Hapus pemain "'+charName()+'"? Level dan nilainya ikut terhapus.')) return;
+    if(!confirm('Hapus pemain "'+charName()+'"? Level dan nilainya'+((a.own||[]).length?', juga suara yang sudah dibeli,':'')+' ikut terhapus.')) return;
     l=l.filter(function(x){ return x.id!==a.id; }); savePlayers(l);
     store.set('yg.arcActive',String(l[0].id)); pr.arcLetter=l[0].letter; pr.arcSub=l[0].sub; arcSave();
-    buildChars(); syncPracticeOpts();
+    buildChars(); syncPracticeOpts(); shopSync();
   });
 }
 /* Karakter Arcade milik AKUN (keluhan Ferdi, Nov 2026: ganti akun tapi karakter sama). Data pemain tetap di HP ini,
@@ -7311,7 +7381,7 @@ function arcOwnerSwitch(uid){
   if(!l){ l=arcFresh(); act='1'; }
   savePlayers(l); store.set('yg.arcActive',act||String(l[0].id));
   var a=activePlayer(); pr.arcLetter=a.letter; pr.arcSub=a.sub; arcSave();
-  try{ buildChars(); syncPracticeOpts(); if(app.tab==='arcade') renderArcade(); }catch(e){}
+  try{ buildChars(); syncPracticeOpts(); shopSync(); if(app.tab==='arcade') renderArcade(); }catch(e){}
 }
 /* ===== Halaman bukit Arcade ===== */
 var hillT=[], hillRaf=0, hillDone=null;
@@ -9159,7 +9229,7 @@ function syncVoiceUI(){
   voiceUI();
 }
 function setScoreVoice(part,v){
-  if(!voiceOk(v)) return;
+  if(!voiceOk(v) || !voiceOpen(v)) return;
   var s=curScore();
   if(part) s.voice2=v; else s.voice=v;   /* bagian 2 tanpa pilihan sendiri ikut bagian 1 */
   saveScores(); syncVoiceUI(); syncInfoSum();
@@ -12646,6 +12716,9 @@ function renderArcade(){
   [1,2,3,4,5].forEach(function(n){ $('#arcS'+n).hidden = lock || !!arc.sub || arc.step!==n; });
   $('#pNewPl').hidden = lock || arc.sub!=='new';
   $('#agRenPg').hidden = lock || arc.sub!=='ren';
+  if(arc.sub==='shop' && !SHOP_BARU) arc.sub=null;
+  $('#agShopPg').hidden = lock || arc.sub!=='shop'; $('#agShop').hidden = lock || !SHOP_BARU || !!arc.sub;
+  if(arc.sub==='shop') renderShop(); else shopHush();
   if(lock) return;
   if(!arc.sub) kbHide();
   var dn=Math.min(4,arc.step);
@@ -12659,6 +12732,67 @@ function renderArcade(){
   $('#agHero').innerHTML='<svg viewBox="-24 -80 48 86" aria-hidden="true">'+charBody(c)+'</svg>';
   $('#agStar').textContent='⭐ '+fmtScore(arcTotal());
   arcHist();
+}
+/* ===== Halaman Toko suara (lihat SHOP) ===== */
+var shop={ask:'',askT:0,t:[],keys:[],n:0};
+function shopHush(){ shop.n++; shop.t.forEach(clearTimeout); shop.t=[]; shop.keys.forEach(function(k){ synthOff(k); }); shop.keys=[]; shop.ask=''; clearTimeout(shop.askT); }
+function shopSay(t,bad){ var m=$('#shopMsg'); m.textContent=t||''; m.classList.toggle('bad',!!bad); }
+/* dengar contoh sebelum membeli: do mi sol do' lalu akor, dengan bunyi yang sama seperti saat bermain */
+function shopPlay(v){
+  shopHush(); renderShop(); var id=shop.n;
+  function go(){
+    if(id!==shop.n || arc.sub!=='shop') return;
+    [[60,0,330],[64,350,330],[67,700,330],[72,1050,700],[60,1850,1300],[64,1850,1300],[67,1850,1300]].forEach(function(q){
+      shop.t.push(setTimeout(function(){ shop.keys.push(q[0]); synthOn(q[0],80,v); },q[1]+120));
+      shop.t.push(setTimeout(function(){ synthOff(q[0]); },q[1]+120+q[2]));
+    });
+  }
+  ac();
+  if(v==='synth') go(); else voiceLoad(v).then(function(ok){ if(ok) go(); else if(id===shop.n) shopSay('Suara belum bisa dimuat. Cek internet, lalu coba lagi.',true); });
+}
+function renderShop(){
+  var p=activePlayer(), bal=shopBal(p), use=shopVoice(), base=pr.inst==='guitar'?voiceGuitar():'piano';
+  $('#shopBal').innerHTML='Skor '+charName().replace(/[<&]/g,'')+' yang bisa dipakai: <b>⭐ '+fmtScore(bal)+'</b>';
+  var h='<div class="shopIt'+(use?'':' on')+'"><span class="shIc" aria-hidden="true">'+VOICES[base].ic+'</span><b>Bawaan</b><small>'+(pr.inst==='guitar'?'gitar':'piano')+'</small><span class="shPr">Gratis</span>'+
+    '<button class="sound" type="button" data-play="'+base+'" aria-label="Dengar suara bawaan">▶ Dengar</button><button class="start" type="button" data-use=""'+(use?'>Pakai':' disabled>✓ Dipakai')+'</button></div>';
+  SHOP.forEach(function(x){
+    var own=shopOwn(x.v,p), on=use===x.v, can=bal>=SHOP_PRICE;
+    h+='<div class="shopIt'+(on?' on':'')+(own||can?'':' lock')+'"><span class="shIc" aria-hidden="true">'+VOICES[x.v].ic+'</span><b>'+x.name+'</b><small>'+x.sub+'</small>'+
+      (own ? '<span class="shPr">✓ Milikmu</span>' : '<span class="shPr">⭐ '+fmtScore(SHOP_PRICE)+'</span>')+
+      '<button class="sound" type="button" data-play="'+x.v+'" aria-label="Dengar suara '+x.name+'">▶ Dengar</button>'+
+      (own ? '<button class="start" type="button" data-use="'+x.v+'"'+(on?' disabled>✓ Dipakai':'>Pakai')+'</button>'
+           : '<button class="start" type="button" data-buy="'+x.v+'">'+(shop.ask===x.v?'Yakin beli?':can?'Beli':'🔒 Beli')+'</button>')+'</div>';
+  });
+  $('#shopList').innerHTML=h;
+}
+function shopUse(v){
+  if(v && !shopOwn(v)) return;
+  arcSetPl({voice:v}); shopHush(); voicePrep(); renderShop();
+  shopSay(v ? shopItem(v).name+' dipakai di Arcade dan Latihan.' : 'Kembali ke suara bawaan.');
+}
+/* ketuk pertama = "Yakin beli?" (4 dtk), ketuk kedua = dibeli dan langsung dipakai */
+function shopBuy(v){
+  var x=shopItem(v), p=activePlayer(), bal=shopBal(p); if(!x || shopOwn(v,p)) return;
+  if(bal<SHOP_PRICE){ shopSay('Skor belum cukup, kurang ⭐ '+fmtScore(SHOP_PRICE-bal)+' lagi.',true); return; }
+  if(shop.ask!==v){
+    shop.ask=v; clearTimeout(shop.askT); shop.askT=setTimeout(function(){ shop.ask=''; if(arc.sub==='shop'){ renderShop(); shopSay(''); } },4000);
+    renderShop(); shopSay('Beli '+x.name+' seharga ⭐ '+fmtScore(SHOP_PRICE)+'? Ketuk sekali lagi.'); return;
+  }
+  arcSetPl({own:(p.own||[]).concat(v),spent:(p.spent|0)+SHOP_PRICE});
+  if(!shopOwn(v)){ shopHush(); renderShop(); shopSay('Belum tersimpan, penyimpanan HP penuh. Skormu tidak berkurang.',true); return; }
+  shopUse(v); shopSay('🎉 '+x.name+' jadi milikmu dan langsung dipakai!');
+  try{ confetti(); }catch(e){}
+  shopSync();
+}
+function bindShop(){
+  $('#agShop').addEventListener('click',function(){ arc.sub='shop'; shopSay(''); renderArcade(); });
+  $('#shopBack').addEventListener('click',navStep(function(){ arc.sub=null; renderArcade(); }));
+  $('#shopList').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b || b.disabled) return;
+    if(b.hasAttribute('data-play')) shopPlay(b.getAttribute('data-play'));
+    else if(b.hasAttribute('data-use')) shopUse(b.getAttribute('data-use'));
+    else shopBuy(b.getAttribute('data-buy'));
+  });
 }
 /* pemilih level Arcade (kotak huruf A–Z + stage 1–9) — pengganti <select> bawaan browser */
 function renderLvPick(){
@@ -12719,6 +12853,7 @@ function arcEnter(){
   else agRotT=setTimeout(go,1200);
 }
 function arcLeave(){
+  shopHush();
   document.body.classList.remove('on-arcade'); clearTimeout(agLoadT); clearTimeout(agRotT); var L=$('#agLoad'); if(L) L.hidden=true; var B=$('#agBlack'); if(B) B.hidden=true;
   if(!pr.playing){ try{ if(screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); }catch(e){} }
 }
@@ -12754,6 +12889,7 @@ function bindArcade(){
   $('#arcNext2').addEventListener('click',function(){ arcGo(3); });
   $('#arcNext3').addEventListener('click',function(){ arcGo(4); });
   $('#arcPlay').addEventListener('click',startArcade);
+  bindShop();
   /* animasi tekan + bunyi untuk semua tombol di layar game */
   $('#tab-arcade').addEventListener('pointerdown',function(e){
     var el=e.target.closest('button, label.chk'); if(!el || el.disabled) return;
@@ -13313,7 +13449,7 @@ bindMidi();
 bindVol();
 bindSettings();
 (function(){ var d=document.getElementById('voiceDef'); if(!d) return; voiceOpts(d); d.value=voiceDef();
-  d.addEventListener('change',function(){ if(!voiceOk(d.value)) return; store.set('yg.voice',d.value); try{ syncVoiceUI(); syncInfoSum(); }catch(e){} var v=d.value; voiceLoad(v).then(function(ok){ if(ok) try{ notePlay(60,ac().currentTime+0.02,0.8,null,0.8,v); }catch(e){} }); });
+  d.addEventListener('change',function(){ if(!voiceOk(d.value) || !voiceOpen(d.value)) return; store.set('yg.voice',d.value); try{ syncVoiceUI(); syncInfoSum(); }catch(e){} var v=d.value; voiceLoad(v).then(function(ok){ if(ok) try{ notePlay(60,ac().currentTime+0.02,0.8,null,0.8,v); }catch(e){} }); });
 })();
 (function(){ var b=document.getElementById('muteBtn'); if(b){ b.addEventListener('click',function(){ setMute(!muted); }); } var c=document.getElementById('muteSet'); if(c) c.addEventListener('click',function(){ setMute(!muted); }); syncMute(); })();
 bindMetro();
