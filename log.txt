@@ -1,0 +1,29 @@
+{
+  webview: 'Current WebView Update Service state,  Current WebView package (name, version): (com.google.android.webview, 133.0.6943.137)',
+  sdk: '16'
+}
+buka fetch failed
+buka fetch failed
+BELI string {"own":["string"],"spent":100000,"pakai":"string","saldo":"Skor Dina yang bisa dipakai: ⭐ 250.000","pesan":"🎉 String jadi milikmu dan langsung dipakai!"}
+BELI trumpet {"own":["string","trumpet"],"spent":200000,"pakai":"trumpet","saldo":"Skor Dina yang bisa dipakai: ⭐ 150.000","pesan":"🎉 Terompet jadi milikmu dan langsung dipakai!"}
+BELI synth {"own":["string","trumpet","synth"],"spent":300000,"pakai":"synth","saldo":"Skor Dina yang bisa dipakai: ⭐ 50.000","pesan":"🎉 Suara awal jadi milikmu dan langsung dipakai!"}
+DENGAR bawaan {"bingkai":78,"tengah":67,"p95":167,"p99":383,"maks":383,">50":59,">100":9,"tugasPanjang":4,"ltMaks":239,"tekanMs":null,"tekanMaks":null,"osc":2,"sampel":7,"suaraBersamaan":3,"sisaHidup":0,"puncak":0.61,"pecah":0,"err":[],"lite":false}
+MAIN bawaan sentuhan 1 {"bingkai":151,"tengah":100,"p95":417,"p99":1000,"maks":1100,">50":139,">100":67,"tugasPanjang":24,"ltMaks":669,"tekanMs":null,"tekanMaks":null,"osc":30,"sampel":4,"suaraBersamaan":13,"sisaHidup":0,"puncak":0.59,"pecah":0,"err":[],"lite":false,"hijau":0,"stage":"🌄Stage A2","nilai":null}
+DENGAR string {"bingkai":77,"tengah":67,"p95":167,"p99":683,"maks":683,">50":67,">100":6,"tugasPanjang":4,"ltMaks":102,"tekanMs":null,"tekanMaks":null,"osc":2,"sampel":7,"suaraBersamaan":4,"sisaHidup":0,"puncak":0.71,"pecah":0,"err":[],"lite":false}
+MAIN string sentuhan 3 {"bingkai":181,"tengah":100,"p95":283,"p99":683,"maks":1000,">50":176,">100":72,"tugasPanjang":16,"ltMaks":234,"tekanMs":null,"tekanMaks":null,"osc":30,"sampel":3,"suaraBersamaan":11,"sisaHidup":0,"puncak":0.45,"pecah":0,"err":[],"lite":true,"hijau":1,"stage":"🌄Stage A3","nilai":null}
+DENGAR trumpet {"bingkai":97,"tengah":67,"p95":100,"p99":100,"maks":100,">50":57,">100":0,"tugasPanjang":1,"ltMaks":61,"tekanMs":null,"tekanMaks":null,"osc":2,"sampel":7,"suaraBersamaan":4,"sisaHidup":0,"puncak":0.93,"pecah":0,"err":[],"lite":true}
+MAIN trumpet sentuhan 3 {"bingkai":251,"tengah":83,"p95":200,"p99":450,"maks":767,">50":193,">100":53,"tugasPanjang":10,"ltMaks":142,"tekanMs":null,"tekanMaks":null,"osc":36,"sampel":31,"suaraBersamaan":42,"sisaHidup":0,"puncak":0.71,"pecah":0,"err":[],"lite":true,"hijau":1,"stage":"🌄Stage A4","nilai":null}
+DENGAR synth {"bingkai":88,"tengah":67,"p95":100,"p99":133,"maks":133,">50":53,">100":4,"tugasPanjang":1,"ltMaks":54,"tekanMs":null,"tekanMaks":null,"osc":16,"sampel":0,"suaraBersamaan":8,"sisaHidup":0,"puncak":0.93,"pecah":0,"err":[],"lite":true}
+MAIN synth sentuhan 5 {"bingkai":288,"tengah":67,"p95":133,"p99":183,"maks":217,">50":216,">100":40,"tugasPanjang":6,"ltMaks":112,"tekanMs":null,"tekanMaks":null,"osc":38,"sampel":0,"suaraBersamaan":13,"sisaHidup":0,"puncak":0.64,"pecah":0,"err":[],"lite":true,"hijau":1,"stage":"🌄Stage A5","nilai":null}
+buka fetch failed
+BELI string {"own":["string"],"spent":100000,"pakai":"string","saldo":"Skor Dina yang bisa dipakai: ⭐ 250.190","pesan":"🎉 String jadi milikmu dan langsung dipakai!"}
+BELI trumpet {"own":["string","trumpet"],"spent":200000,"pakai":"trumpet","saldo":"Skor Dina yang bisa dipakai: ⭐ 150.190","pesan":"🎉 Terompet jadi milikmu dan langsung dipakai!"}
+BELI synth {"own":["string","trumpet","synth"],"spent":300000,"pakai":"synth","saldo":"Skor Dina yang bisa dipakai: ⭐ 50.190","pesan":"🎉 Suara awal jadi milikmu dan langsung dipakai!"}
+DENGAR bawaan {"bingkai":92,"tengah":67,"p95":100,"p99":133,"maks":133,">50":53,">100":2,"tugasPanjang":4,"ltMaks":69,"tekanMs":null,"tekanMaks":null,"osc":2,"sampel":7,"suaraBersamaan":3,"sisaHidup":0,"puncak":0.61,"pecah":0,"err":[],"lite":false}
+MAIN bawaan sentuhan 3 {"bingkai":249,"tengah":67,"p95":150,"p99":567,"maks":900,">50":195,">100":34,"tugasPanjang":5,"ltMaks":91,"tekanMs":null,"tekanMaks":null,"osc":27,"sampel":3,"suaraBersamaan":11,"sisaHidup":0,"puncak":0.42,"pecah":0,"err":[],"lite":false,"hijau":0,"stage":"🌄Stage A6","nilai":null}
+DENGAR string {"bingkai":98,"tengah":50,"p95":100,"p99":117,"maks":117,">50":52,">100":1,"tugasPanjang":0,"ltMaks":0,"tekanMs":null,"tekanMaks":null,"osc":2,"sampel":7,"suaraBersamaan":4,"sisaHidup":0,"puncak":0.71,"pecah":0,"err":[],"lite":false}
+MAIN string sentuhan 5 {"bingkai":329,"tengah":67,"p95":133,"p99":217,"maks":283,">50":226,">100":41,"tugasPanjang":8,"ltMaks":88,"tekanMs":null,"tekanMaks":null,"osc":31,"sampel":7,"suaraBersamaan":12,"sisaHidup":0,"puncak":0.52,"pecah":0,"err":[],"lite":true,"hijau":1,"stage":"🌄Stage A7","nilai":null}
+DENGAR trumpet {"bingkai":100,"tengah":50,"p95":83,"p99":117,"maks":117,">50":48,">100":2,"tugasPanjang":1,"ltMaks":53,"tekanMs":null,"tekanMaks":null,"osc":2,"sampel":7,"suaraBersamaan":4,"sisaHidup":0,"puncak":0.93,"pecah":0,"err":[],"lite":true}
+MAIN trumpet sentuhan 5 {"bingkai":295,"tengah":67,"p95":133,"p99":200,"maks":233,">50":212,">100":50,"tugasPanjang":4,"ltMaks":132,"tekanMs":null,"tekanMaks":null,"osc":28,"sampel":7,"suaraBersamaan":10,"sisaHidup":0,"puncak":0.71,"pecah":0,"err":[],"lite":true,"hijau":1,"stage":"🌄Stage A8","nilai":null}
+DENGAR synth {"bingkai":100,"tengah":50,"p95":100,"p99":117,"maks":117,">50":52,">100":3,"tugasPanjang":0,"ltMaks":0,"tekanMs":null,"tekanMaks":null,"osc":16,"sampel":0,"suaraBersamaan":8,"sisaHidup":0,"puncak":0.92,"pecah":0,"err":[],"lite":true}
+MAIN synth sentuhan 5 {"bingkai":301,"tengah":67,"p95":133,"p99":167,"maks":217,">50":218,">100":34,"tugasPanjang":7,"ltMaks":103,"tekanMs":null,"tekanMaks":null,"osc":38,"sampel":0,"suaraBersamaan":13,"sisaHidup":0,"puncak":0.41,"pecah":0,"err":[],"lite":true,"hijau":1,"stage":"🌄Stage A9","nilai":null}
