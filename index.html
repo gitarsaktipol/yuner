@@ -1961,6 +1961,9 @@ body.lite :is(.pkeys .tgt,.hbX .hbW.jit,.holdfx .hfGlow,.pstageLbl .stPips i.cur
 .scCloud{animation:scCloud 30s linear infinite alternate}
 @keyframes scCloud{100%{transform:translateX(34px)}}
 .phill .harm1,.phill .harm2{transform-box:fill-box;transform-origin:50% 0}
+.phill .hhair{transform-box:fill-box;transform-origin:60% 0}
+.phill .walk .hhair{animation:hHair .64s ease-in-out infinite alternate}
+@keyframes hHair{from{transform:rotate(-2deg)}to{transform:rotate(5deg)}}
 .phill .walk .harm1{animation:hArm .32s ease-in-out infinite reverse}
 .phill .walk .harm2{animation:hArm .32s ease-in-out infinite}
 @keyframes hArm{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-14deg)}}
@@ -7238,12 +7241,32 @@ function showGrade(pct,ms){
 
 /* ===== Karakter Arcade ===== */
 var CHARS=[
-  {id:0,name:'Dina',shirt:'#FF6FA8',hair:'#5A3E2B',skin:'#FFD9B8',pack:'#FFB300'},
+  {id:0,name:'Dina',shirt:'#FF6FA8',hair:'#5A3E2B',skin:'#FFD9B8',pack:'#FFB300',long:'lurus'},
   {id:1,name:'Raka',shirt:'#4AB3FF',hair:'#2B2B3A',skin:'#E8B88F',pack:'#FF9248'},
-  {id:2,name:'Mimi',shirt:'#2FC58A',hair:'#C0561E',skin:'#FFE0C8',pack:'#A78BFA'},
+  {id:2,name:'Mimi',shirt:'#2FC58A',hair:'#C0561E',skin:'#FFE0C8',pack:'#A78BFA',long:'kuncir'},
   {id:3,name:'Bagas',shirt:'#FFB300',hair:'#3B2A1C',skin:'#C99068',pack:'#4AB3FF'},
-  {id:4,name:'Luna',shirt:'#A78BFA',hair:'#E0457F',skin:'#F6CBA6',pack:'#2FC58A'}
+  {id:4,name:'Luna',shirt:'#A78BFA',hair:'#E0457F',skin:'#F6CBA6',pack:'#2FC58A',long:'ombak'}
 ];
+/* Rambut panjang (diminta Ferdi, 26 Des 2026: "rambutnya pendek semua"). [0] = di belakang kepala (menutupi ransel),
+   [1] = di depan wajah. BARU DI WEB: aplikasi Capacitor memuat situs yang sama, jadi dimatikan lewat user agent.
+   Sesudah Ferdi bilang OK: hapus RP_BARU. */
+var RP_BARU=!/\bFerTuneApp\//.test(navigator.userAgent);
+function charHair(c){
+  if(!RP_BARU || !c.long) return ['',''];
+  var f=' fill="'+c.hair+'"/>', sh=' fill="none" stroke="rgba(0,0,0,.15)" stroke-width="1.3" stroke-linecap="round"/>',
+      side='<path d="M-12.6,-61 Q-13.5,-52 -10.5,-46 Q-7,-49 -7.6,-56 Q-7.6,-61 -3,-66 L-12,-66Z"'+f;
+  if(c.long==='kuncir') return [
+    '<g class="hhair"><path d="M-7,-70 Q-17,-76 -21,-66 Q-24,-56 -20.5,-46 Q-19,-38 -22,-32 Q-13,-34 -12,-44 Q-11.5,-52 -13,-58 Q-13,-63 -7,-64Z"'+f+'<path d="M-15,-68 Q-19,-60 -16.5,-50 Q-15.5,-44 -17,-39"'+sh+'</g>',
+    '<path d="M-12.6,-61 Q-12.8,-55 -10.8,-51.5 Q-8.6,-55 -4,-66 L-12,-66Z"'+f+'<circle cx="-10.5" cy="-67.5" r="3" fill="'+c.pack+'"/>'];
+  if(c.long==='ombak') return [
+    '<path d="M7,-56 Q14,-52 12.5,-46 Q11,-42 13.5,-37 Q12,-32 7.5,-34 Q5,-42 5,-50Z"'+f+
+    '<g class="hhair"><path d="M-10,-68 Q-17,-62 -15.5,-55 Q-14.5,-50 -18,-45 Q-20.5,-40 -17.5,-35 Q-15.5,-31 -19,-25 Q-13,-20 -7,-24 Q-2,-28 -3,-36 L-2,-50Z"'+f+'<path d="M-12,-50 Q-15,-43 -12.5,-37 Q-11,-32 -13,-27 M-7,-46 Q-9,-39 -7,-33"'+sh+'</g>',
+    side+'<g transform="translate(-7.5,-68) rotate(-35)" fill="'+c.pack+'"><ellipse cx="-3.4" cy="0" rx="3.6" ry="2.6"/><ellipse cx="3.4" cy="0" rx="3.6" ry="2.6"/><circle r="1.9" stroke="rgba(0,0,0,.2)" stroke-width=".8"/></g>'];
+  return [
+    '<path d="M7,-55 Q13.5,-52 12.8,-38 Q10,-34.5 7,-37 L5,-50Z"'+f+
+    '<g class="hhair"><path d="M-10,-67 Q-15.5,-62 -16,-48 Q-16.5,-36 -17.5,-25 Q-11,-21 -4,-25 Q-3,-38 -2,-50Z"'+f+'<path d="M-12,-49 Q-12.5,-37 -13,-28 M-7.5,-46 Q-8,-37 -8,-29"'+sh+'</g>',
+    side+'<path d="M-1.5,-71.6 Q-7.5,-69.5 -8.2,-62.5" fill="none" stroke="'+c.pack+'" stroke-width="2.8" stroke-linecap="round"/>'];
+}
 function loadPlayers(){
   var l; try{ l=JSON.parse(store.get('yg.arcPlayers','null')); }catch(e){ l=null; }
   if(Array.isArray(l)) l=l.filter(function(x){ return x && typeof x==='object' && typeof x.id==='number'; }).map(function(x){
@@ -7279,13 +7302,14 @@ function arcSave(){
   savePlayers(l);
 }
 function charBody(c){
+  var hr=charHair(c);
   /* pendaki: ransel, tongkat, sepatu, dua mata + pipi merona (diminta Ferdi, Nov 2026: gambar orang naik gunung lebih bagus) */
   return '<g class="harm2"><line x1="8" y1="-41" x2="14" y2="-25" stroke="'+c.skin+'" stroke-width="5" stroke-linecap="round"/><line x1="14" y1="-27" x2="18" y2="1" stroke="#8A6A4A" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="-26" r="3" fill="'+c.skin+'"/></g>'+
     '<g class="hleg1"><line x1="-5" y1="-20" x2="-5" y2="-4" stroke="#4A4270" stroke-width="6" stroke-linecap="round"/><ellipse cx="-3.5" cy="-1.5" rx="5.5" ry="3" fill="#2E2848"/></g><g class="hleg2"><line x1="5" y1="-20" x2="5" y2="-4" stroke="#4A4270" stroke-width="6" stroke-linecap="round"/><ellipse cx="6.5" cy="-1.5" rx="5.5" ry="3" fill="#2E2848"/></g>'+
     '<rect x="-19" y="-46" width="11" height="25" rx="4.5" fill="'+c.pack+'"/><rect x="-19" y="-38" width="11" height="3" fill="rgba(0,0,0,.14)"/>'+
     '<rect x="-12" y="-46" width="24" height="30" rx="10" fill="'+c.shirt+'"/><path d="M-7,-45 Q-9,-32 -11,-22" fill="none" stroke="rgba(0,0,0,.16)" stroke-width="2.4" stroke-linecap="round"/><rect x="-12" y="-24" width="24" height="4" rx="2" fill="rgba(0,0,0,.14)"/>'+
-    '<g class="harm1"><line x1="-6" y1="-41" x2="-9" y2="-25" stroke="'+c.skin+'" stroke-width="5" stroke-linecap="round"/></g>'+
-    '<circle cx="0" cy="-58" r="12" fill="'+c.skin+'"/><path d="M-12.5,-59 Q-12,-75 2,-72 Q14,-71 12.5,-58 Q5,-67 -6,-64 Q-11,-63 -12.5,-59Z" fill="'+c.hair+'"/>'+
+    hr[0]+'<g class="harm1"><line x1="-6" y1="-41" x2="-9" y2="-25" stroke="'+c.skin+'" stroke-width="5" stroke-linecap="round"/></g>'+
+    '<circle cx="0" cy="-58" r="12" fill="'+c.skin+'"/><path d="M-12.5,-59 Q-12,-75 2,-72 Q14,-71 12.5,-58 Q5,-67 -6,-64 Q-11,-63 -12.5,-59Z" fill="'+c.hair+'"/>'+hr[1]+
     '<circle cx="1.5" cy="-57.5" r="1.9" fill="#3B3355"/><circle cx="8" cy="-57.5" r="1.9" fill="#3B3355"/><circle cx="2.1" cy="-58.2" r=".6" fill="#fff"/><circle cx="8.6" cy="-58.2" r=".6" fill="#fff"/>'+
     '<circle cx="-3" cy="-52.5" r="2.4" fill="#FF8FA3" opacity=".55"/><circle cx="10" cy="-52.5" r="2.2" fill="#FF8FA3" opacity=".55"/><path d="M2,-52.5 q3,3 6,0" fill="none" stroke="#3B3355" stroke-width="1.6" stroke-linecap="round"/>';
 }
