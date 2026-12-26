@@ -32,7 +32,10 @@
     app:true,
     googleSignIn:function(clientId,nonce){ return call('FerGoogle','signIn',{clientId:clientId,nonce:nonce}); },
     openSettings:function(){ return call('FerDevice','openSettings'); },
-    info:function(){ return call('FerDevice','info'); }
+    info:function(){ return call('FerDevice','info'); },
+    updateInfo:function(){ return call('FerDevice','updateInfo'); },   /* {available,code} dari Google Play (aplikasi sesudah 2.0.11) */
+    openStore:function(){ return call('FerDevice','openStore'); },
+    hideKeyboard:function(){ call('FerDevice','hideKeyboard').catch(function(){}); }   /* aplikasi lama: tidak ada, cukup blur() */
   };
 
   /* ---------- MIDI ---------- */
@@ -57,8 +60,11 @@
       A._l.forEach(function(f){ try{ f(ev); }catch(e){} });
     });
   }
+  /* Keyboard yang sudah dicolok dibuka Android sesaat SESUDAH start() menjawab, jadi daftarnya ditanya lagi beberapa kali */
+  function midiScan(){ return call('FerMidi','start').then(function(r){ if(midiAcc && r && r.devices) midiDevices(r.devices); },function(){}); }
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden && midiP) midiP.then(midiScan,function(){}); });
   navigator.requestMIDIAccess=function(){
-    if(midiP) return midiP;
+    if(midiP) return midiP.then(function(a){ return midiScan().then(function(){ return a; }); });   /* "Cari ulang": tanya Android lagi */
     var M; try{ M=plug('FerMidi'); }catch(e){ return Promise.reject(e); }
     midiAcc={inputs:new Map(), outputs:new Map(), sysexEnabled:false, onstatechange:null, _l:[],
       addEventListener:function(t,f){ if(t==='statechange') this._l.push(f); },
@@ -70,7 +76,8 @@
     })).then(function(){
       return M.addListener('devices',function(r){ midiDevices(r.devices); });
     }).then(function(){ return M.start(); }).then(function(r){
-      (r.devices||[]).forEach(function(d){ midiAcc.inputs.set(String(d.id),mkInput(d)); });
+      (r.devices||[]).forEach(function(d){ var id=String(d.id); if(!midiAcc.inputs.has(id)) midiAcc.inputs.set(id,mkInput(d)); });
+      [300,1000,2200].forEach(function(t){ setTimeout(midiScan,t); });
       return midiAcc;
     }).catch(function(e){
       midiP=null;

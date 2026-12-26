@@ -69,3 +69,9 @@ Supabase tidak perlu diubah.
 - Ubah kode Android → jalankan `npx cap sync android` di folder `app/` (Node 24) lalu push; build di GitHub Actions
   (lingkungan Claude tidak punya Android SDK).
 - `assetlinks.json` hanya untuk TWA; dibiarkan (tidak mengganggu).
+
+## Update wajib
+Aplikasi menampilkan jendela "Ada versi baru FerTune" dan tidak bisa dipakai sebelum diperbarui.
+1. Mulai versi sesudah 2.0.11, aplikasi bertanya sendiri ke Google Play. Tidak ada yang perlu diatur.
+2. Untuk versi 2.0.11 ke bawah: naikkan `min` di `app-version.json` ke versionCode baru (100 + nomor jalan workflow), lalu push ke `main`.
+   Lakukan HANYA setelah versi baru sudah bisa diunduh di Play Store oleh semua pengguna. Kalau terlalu cepat, mereka terkunci.
