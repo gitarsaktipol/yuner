@@ -1,9 +1,14 @@
 Suara instrumen FerTune (vendor/voices/*)
 
-Sampel diambil dari FluidR3_GM soundfont oleh Frank Wen, melalui konversi MIDI.js
+Semua suara KECUALI folder gamelan/ diambil dari FluidR3_GM soundfont oleh Frank Wen, melalui konversi MIDI.js
 (https://github.com/gleitz/midi-js-soundfonts, folder FluidR3_GM), lalu diubah:
 satu sampel tiap 3 semitone, mono, 64 kbps MP3, volume puncak disamakan.
 
 Lisensi: Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/)
 Instrumen: acoustic_guitar_nylon (nylon), acoustic_guitar_steel (steel),
 electric_guitar_clean (elec), acoustic_grand_piano (piano), string_ensemble_1 (string), trumpet (trumpet).
+violin (violin), flute (flute), alto_sax (sax), church_organ (organ), glockenspiel (bell).
+Khusus violin, flute, sax, organ, bell: awal yang pelan dipotong, nada diluruskan, keras disamakan;
+bell memakai rekaman glockenspiel tinggi yang diturunkan nadanya.
+
+Folder gamelan/: bukan dari FluidR3. Lihat gamelan/README.txt dan gamelan/LICENSE.txt (Artistic License 2.0).
