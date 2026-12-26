@@ -1923,6 +1923,9 @@ body.lite :is(.pkeys .tgt,.hbX .hbW.jit,.holdfx .hfGlow,.pstageLbl .stPips i.cur
 .pgrade .gx2{margin-top:8px;padding:6px 22px 8px;border-radius:24px;font-weight:900;font-size:clamp(22px,8vh,40px);color:#fff;
   background:linear-gradient(90deg,#FF6FA8,#FFB300,#4ED8A0,#4AB3FF,#A78BFA);background-size:300% 100%;box-shadow:0 6px 0 rgba(0,0,0,.18);text-shadow:0 2px 0 rgba(0,0,0,.2)}
 .pgrade .gx2[hidden]{display:none}
+/* ada papan SKOR ×2: angka nilai dikecilkan & semuanya naik, supaya papan tidak menutupi kartu hasil #psum (26 Des 2026) */
+.pgrade.x2 .gv{font-size:min(31vh,30vw)}
+.pgrade.x2 .gm{font-size:min(8vh,6vw);margin-top:.1em}
 .pgrade .gx2 small{font-size:.6em}
 .pgrade .gx2.go{animation:gx2In .6s var(--bounce) .45s both,gx2Rb 1.2s linear infinite}
 @keyframes gx2In{0%{transform:scale(0) rotate(-12deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
@@ -4004,6 +4007,15 @@ var actx=null, masterOut=null;
    Semua bunyi aplikasi lewat ac(); "destination" AudioContext itu diganti satu penguat utama (masterOut),
    jadi satu saklar membungkam pemutaran partitur, metronom, synth MIDI, piano di layar, efek & suara Materi.
    Jam AudioContext tetap berjalan, jadi Tempo/metronom/penilaian tidak berubah. Tersimpan di yg.mute. */
+/* Pengaman suara pecah (26 Des 2026: akor 4+ nada dengan Suara awal / Terompet melewati batas keras). Di bawah 80% bunyi TIDAK
+   diubah; di atasnya dilengkungkan halus sehingga tidak pernah melewati batas. Tanpa jeda (bukan kompresor). */
+function softOut(c,from,to){
+  try{
+    var R=4, N=8193, k=0.8, cv=new Float32Array(N), pre=c.createGain(), sh=c.createWaveShaper(), i, x, a;
+    for(i=0;i<N;i++){ x=(2*i/(N-1)-1)*R; a=Math.abs(x); cv[i]= a<=k ? x : (x<0?-1:1)*(k+(1-k)*Math.tanh((a-k)/(1-k))); }
+    pre.gain.value=1/R; sh.curve=cv; from.connect(pre); pre.connect(sh); sh.connect(to);
+  }catch(e){ from.connect(to); }
+}
 var muted=false;
 try{ muted=localStorage.getItem('yg.mute')==='1'; }catch(e){}
 function ac(){
@@ -4011,7 +4023,7 @@ function ac(){
   if(!actx){
     actx=new AC();
     try{
-      masterOut=actx.createGain(); masterOut.gain.value=muted?0:1; masterOut.connect(actx.destination);
+      masterOut=actx.createGain(); masterOut.gain.value=muted?0:1; softOut(actx,masterOut,actx.destination);
       Object.defineProperty(actx,'destination',{value:masterOut,configurable:true});
     }catch(e){ masterOut=null; }
   }
@@ -4114,7 +4126,7 @@ var VOICES={
   steel:{name:'Gitar akustik (steel)',ic:'🪕',lo:36,hi:90,rel:0.22},
   elec:{name:'Gitar elektrik clean',ic:'🎸',lo:36,hi:90,rel:0.18},
   piano:{name:'Piano',ic:'🎹',lo:21,hi:105,rel:0.14},
-  string:{name:'String (biola, cello)',ic:'🎻',lo:24,hi:99,rel:0.3,loop:[1.2,2.9]},
+  string:{name:'String (biola, cello)',ic:'🎻',lo:24,hi:96,rel:0.3,loop:[1.2,2.9],xf:0.3,eq:1,att:0.03},
   trumpet:{name:'Terompet',ic:'🎺',lo:36,hi:96,rel:0.12,loop:[1.2,2.9],xf:0.12},
   synth:{name:'Suara lama (sintetis)',ic:'🔔'}
 };
@@ -4181,7 +4193,7 @@ function voiceLoad(v){
   vx.p[v]=Promise.all(ms.map(function(m){
     return fetch('vendor/voices/'+v+'/'+m+'.mp3').then(function(r){ if(!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
       .then(function(ab){ return new Promise(function(ok,no){ var p=c.decodeAudioData(ab,ok,no); if(p && p.then) p.then(ok,no); }); })
-      .then(function(b){ if(V.xf) loopSmooth(b,V); vx.buf[v][m]=b; vx.n[v]++; voiceUI(); return 1; })
+      .then(function(b){ if(V.xf) loopSmooth(b,V); if(V.att) skipSlow(b,V); vx.buf[v][m]=b; vx.n[v]++; voiceUI(); return 1; })
       .catch(function(){ vx.n[v]++; voiceUI(); return 0; });
   })).then(function(r){
     var got=r.filter(Boolean).length;
@@ -4217,8 +4229,17 @@ function loopSmooth(b,V){
   if(b.length<e0+R+w) return;
   var x=b.getChannelData(0), best=-Infinity, e=e0, s, i, c, q;
   for(s=-R;s<=R;s++){ c=0; q=0; for(i=-w;i<0;i+=3){ c+=x[a+i]*x[e0+s+i]; q+=x[e0+s+i]*x[e0+s+i]; } c/=Math.sqrt(q)||1; if(c>best){ best=c; e=e0+s; } }
-  for(i=0;i<n;i++){ var k=(i+1)/n; x[e-n+i]=x[e-n+i]*(1-k)+x[a-n+i]*k; }
+  for(i=0;i<n;i++){ var k=(i+1)/n; x[e-n+i]= V.eq ? x[e-n+i]*Math.cos(k*Math.PI/2)+x[a-n+i]*Math.sin(k*Math.PI/2) : x[e-n+i]*(1-k)+x[a-n+i]*k; }   /* eq: string = banyak biola, gelombangnya tidak seragam */
   b.ftLoop=[a/sr,e/sr];
+}
+/* String: gesekannya masuk pelan (0,1-0,5 dtk baru terdengar) sehingga terasa telat. Awal yang pelan dilewati: diputar mulai
+   dari saat kerasnya sudah 60% bunyi tetapnya (b.ftOff detik), lalu dimunculkan V.att detik supaya tidak "tek". */
+function skipSlow(b,V){
+  var x=b.getChannelData(0), sr=b.sampleRate, w=Math.round(sr*0.02), r=[], i, j, q, m=Math.min(x.length,Math.round(sr*V.loop[0]));
+  for(i=0;i+w<=m;i+=w){ q=0; for(j=0;j<w;j++) q+=x[i+j]*x[i+j]; r.push(Math.sqrt(q/w)); }
+  var s=r.slice().sort(function(p,q){ return p-q; }), md=s[s.length>>1]||0;
+  for(i=0;i<r.length;i++) if((r[i]+(r[i+1]||0)+(r[i+2]||0))/3>=0.6*md) break;
+  b.ftOff=Math.min(0.6,i*0.02);
 }
 /* sampel terdekat yang sudah termuat */
 function voicePick(v,m){
@@ -4235,9 +4256,9 @@ function sampStart(v,m,when,gain,dest){
   src.buffer=sp.b; src.playbackRate.value=Math.pow(2,(m-sp.m)/12);
   if(V.loop && sp.b.duration>V.loop[1]){ src.loop=true; src.loopStart=(sp.b.ftLoop||V.loop)[0]; src.loopEnd=(sp.b.ftLoop||V.loop)[1]; }
   g.gain.setValueAtTime(0.0001,when);
-  g.gain.linearRampToValueAtTime(gain,when+0.004);
+  g.gain.linearRampToValueAtTime(gain,when+(V.att||0.004));
   src.connect(g); g.connect(vout('nada',dest));
-  src.start(when);
+  src.start(when,sp.b.ftOff||0);
   return {g:g,o:[src],v:v};
 }
 /* Pengganti pluck() untuk NADA MUSIK (putar partitur, ketuk not, tuts layar, materi, nada acuan tuner).
@@ -4293,14 +4314,18 @@ function applause(dur,vol){
   if(!noiseBuf){ noiseBuf=c.createBuffer(1,c.sampleRate*2,c.sampleRate); var d=noiseBuf.getChannelData(0); for(i=0;i<d.length;i++) d[i]=Math.random()*2-1; }
   var master=c.createGain(); master.gain.value=vol||0.9; master.connect(vout('efek'));
   function burst(at,len,vol,f){
+    at=Math.max(at,c.currentTime);
     var src=c.createBufferSource(), bp=c.createBiquadFilter(), g=c.createGain();
     src.buffer=noiseBuf; bp.type='bandpass'; bp.frequency.value=f; bp.Q.value=0.8;
     g.gain.setValueAtTime(0.0001,at); g.gain.linearRampToValueAtTime(vol,at+0.004); g.gain.exponentialRampToValueAtTime(0.0001,at+len);
     src.connect(bp); bp.connect(g); g.connect(master); src.start(at,Math.random()*1.5,len+0.05);
   }
   var n=Math.round(dur*22);
-  for(i=0;i<n;i++){
-    var x=Math.random(), at=t0+x*dur, fade=1-x*0.75;   /* makin ke belakang makin jarang & pelan */
+  /* disusun sedikit demi sedikit (urut waktu) supaya layar tidak tersendat saat nilai muncul */
+  var xs=[]; for(i=0;i<n;i++) xs.push(Math.random()); xs.sort(function(a,b){ return a-b; });
+  (function some(k){ xs.slice(k,k+7).forEach(clap); if(k+7<n) setTimeout(function(){ some(k+7); },50); })(0);
+  function clap(x){
+    var at=t0+x*dur, fade=1-x*0.75;   /* makin ke belakang makin jarang & pelan */
     if(Math.random()<fade) burst(at,0.04+Math.random()*0.05,(0.25+Math.random()*0.35)*fade,1200+Math.random()*2600);
   }
   /* dengung penonton */
@@ -4475,9 +4500,10 @@ function midiNoteOff(n){
 /* Synth sederhana polifonik: satu "suara" per tuts, bisa ditahan dengan pedal sustain. */
 function synthOn(n,v,voice){
   synthOff(n,true);
-  var c=ac(), t=c.currentTime, f=freqOf(n), vel=0.14+0.32*(v/127);   /* dinaikkan (Nov 2026) supaya setara bunyi akhir permainan */
+  var c=ac(), t=c.currentTime, f=freqOf(n), vel=0.14+0.32*(v/127), nh=Object.keys(midi.voices).length;   /* dinaikkan (Nov 2026) supaya setara bunyi akhir permainan */
   /* suara instrumen asli (Voice) bila sudah termuat; ditahan selama tuts/pedal ditekan, dilepas lewat synthOff */
   var vc=voice||curVoice();
+  if(vc==='synth' || vc==='trumpet') vel/=Math.sqrt(1+0.3*nh);   /* akor: nada berikutnya sedikit dikecilkan supaya jumlahnya tidak pecah */
   if(vc!=='synth'){
     var sh=sampStart(vc,n,t,vel*1.25);
     if(sh){ midi.voices[n]=sh; return; }
@@ -7187,10 +7213,12 @@ function bindIntro(){
 }
 
 /* Nilai besar + kembang api saat satu soal selesai (animasi di atas partitur) */
-var gradeT=null, fwRaf=0;
+var gradeT=null, fwRaf=0, gradeN=0;
+/* perayaan dimulai sesaat SESUDAH nilai tergambar (dulu semuanya dalam satu langkah -> layar tersendat); batal bila nilai sudah ditutup */
+function gradeSoon(f,ms){ var id=gradeN; setTimeout(function(){ if(id===gradeN && !document.hidden) f(); },ms); }
 function hideGrade(){
   { var ppg=$('#pplay'); if(ppg) ppg.classList.remove('grading'); }
-  clearTimeout(gradeT); cancelAnimationFrame(fwRaf);
+  gradeN++; clearTimeout(gradeT); cancelAnimationFrame(fwRaf);
   var g=$('#pgrade'); if(g){ g.hidden=true; g.classList.remove('out'); var c=$('#pfw'); c.width=c.width; }
 }
 function fireworks(cv,bursts,pal){
@@ -7228,7 +7256,7 @@ function showGrade(pct,ms){
     if(k<1) requestAnimationFrame(count);
   })(t0);
   if(!calm && pct>=80){
-    fireworks($('#pfw'), pct>=100?9:5, pct>=100?['#FF6FA8','#FFD23F','#4ED8A0','#4AB3FF','#A78BFA','#FF9248']:['#F5B800','#FFD93D','#FFC107','#FFE680']);
+    gradeSoon(function(){ fireworks($('#pfw'), pct>=100?9:5, pct>=100?['#FF6FA8','#FFD23F','#4ED8A0','#4AB3FF','#A78BFA','#FF9248']:['#F5B800','#FFD93D','#FFC107','#FFE680']); },140);
   }
   gradeT=setTimeout(function(){ g.classList.add('out'); gradeT=setTimeout(hideGrade,460); },Math.max(800,ms-500));
 }
@@ -7543,10 +7571,17 @@ function arcStageUI(){
     var bn=$('#pstageBan');
     if(bn){
       bn.innerHTML='<b>STAGE '+lab+'</b><small>'+(newWorld?th.ic+' Dunia '+ARC_LETTERS[L]+': '+th.name:'Stage '+s+' dari 9')+'</small>';
-      bn.hidden=false; bn.style.animation='none'; void bn.offsetWidth; bn.style.animation='';
-      clearTimeout(arcStageUI.t); arcStageUI.t=setTimeout(function(){ bn.hidden=true; },newWorld?2300:1500);
+      bn.hidden=true;
     }
-    sl.classList.remove('stNew'); void sl.offsetWidth; sl.classList.add('stNew');
+    sl.classList.remove('stNew');
+    /* animasi dimulai SESUDAH partitur tergambar (gambar berikutnya), tanpa memaksa hitung tata letak di tengah persiapan soal
+       (dulu ±setengah dari sendatan awal stage) */
+    clearTimeout(arcStageUI.t);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      if(stageShown!==lab || !pr.playing) return;
+      sl.classList.add('stNew');
+      if(bn){ bn.hidden=false; clearTimeout(arcStageUI.t); arcStageUI.t=setTimeout(function(){ bn.hidden=true; },newWorld?2300:1500); }
+    }); });
   }
 }
 function hillDing(i,p){
@@ -7784,11 +7819,11 @@ function finishRound(){
   if(pr.src==='arcade' && pr.hbMax){ x2=pct+(pr.hbRound|0); arcSetPl({hb:(activePlayer().hb|0)+x2}); refreshTop(); $('#psumD').textContent+=' Bonus tahan sempurna: skor ×2 (+'+x2+')!'; }
   var board=$('#pboard');
   showGrade(pct, pct>=100?2200:1800);
-  var gx=$('#pgx2'); if(gx){ gx.hidden=!x2; if(x2){ gx.innerHTML='SKOR ×2! <small>+'+x2+' ⭐</small>'; gx.classList.remove('go'); void gx.offsetWidth; gx.classList.add('go');
+  var gx=$('#pgx2'); if(gx){ gx.hidden=!x2; $('#pgrade').classList.toggle('x2',!!x2); $('#pgrade').style.paddingBottom = x2 ? ($('#psum').offsetHeight+34)+'px' : ''; if(x2){ gx.innerHTML='SKOR ×2! <small>+'+x2+' ⭐</small>'; gx.classList.remove('go'); void gx.offsetWidth; gx.classList.add('go');
     hbWhoosh(true,0.45);
     var te=$('#ptop'); if(te){ te.classList.remove('hbBump'); void te.offsetWidth; te.classList.add('hbBump'); } } }
   if(pct>=100){
-    board.classList.add('glow'); practiceWin();
+    board.classList.add('glow'); gradeSoon(practiceWin,60);
     setTimeout(function(){ board.classList.remove('glow'); },1400);
     if(pr.src==='arcade'){
       $('#psumD').textContent+=' Naik ke level berikutnya...';
@@ -8005,7 +8040,7 @@ function closePractice(fromPop){
 }
 var shownMsg=null;
 function renderPractice(){
-  var sc=pr.score; if(!sc) return;
+  var sc=pr.score; if(!sc || pr.noDraw) return;
   renderPkeys();   /* tampilkan/sembunyikan tuts dulu, supaya ukuran partitur dihitung dengan ruang yang benar */
   /* tombol pilihan cara bermain juga: dulu disembunyikan SESUDAH partitur digambar, jadi partitur digambar ulang di not pertama */
   $('#pprebtns').hidden = !(pr.playing && !inputReady());
@@ -12746,6 +12781,7 @@ function renderArcade(){
   $('#arcSum').innerHTML='<b>'+charName().replace(/[<&]/g,'')+'</b><span>Level '+ARC_LETTERS[a.letter]+a.sub+'</span><span>'+(pr.inst==='guitar'?'🎸 Gitar':'🎹 Piano')+' · '+(app.mode==='num'?'Not angka':'Not balok')+'</span>';
   $('#agHero').innerHTML='<svg viewBox="-24 -80 48 86" aria-hidden="true">'+charBody(c)+'</svg>';
   $('#agStar').textContent='⭐ '+fmtScore(arcTotal());
+  if(arc.step===4 && !arc.sub) setTimeout(voicePrep,250);   /* suara dimuat di halaman siap main, bukan saat ▶ PLAY ditekan (ikut membuat awal stage tersendat) */
   arcHist();
 }
 /* ===== Halaman Toko suara (lihat SHOP) ===== */
@@ -12881,7 +12917,8 @@ function startArcade(){
   if(!freeLetterOk(a.letter)){ showPaywall('arcade'); arcGo(5); return; }
   pr.arcLetter=a.letter; pr.arcSub=a.sub; arcSave();
   pr.prevSrc = pr.src==='arcade' ? 'random' : pr.src; pr.src='arcade';
-  syncPracticeOpts(); newRound(); startPractice(); arcStageUI(); refreshTop(); arcMaybeIntro();
+  syncPracticeOpts(); pr.noDraw=true; try{ newRound(); }finally{ pr.noDraw=false; }   /* hanya membuat soal; digambar sekali oleh startPractice (dulu dua kali -> tersendat) */
+  startPractice(); refreshTop(); arcMaybeIntro();
   setTimeout(function(){ try{ hbNoise(ac()); }catch(e){} },300);   /* derau desis disiapkan sekarang, bukan saat hitungan bonus pertama */
 }
 function bindArcade(){
