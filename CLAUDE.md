@@ -366,8 +366,8 @@ Tombol resmi Google (Google Identity Services, `#acctGsi`) + `signInWithIdToken`
 - **Keyboard HP** (`kbHide`): Enter/✓ di kotak nama karakter, ketuk di luar kotak, dan pindah halaman Arcade menutup keyboard (blur + `FTNative.hideKeyboard` → `FerDevicePlugin.hideKeyboard`). "Ganti nama" di HP tidak lagi langsung memunculkan keyboard.
 
 ## Letak tombol Partitur HP (23 Des 2026, `fertune-v263`, diminta Ferdi lewat coretan di tangkapan layar)
-- `body.mob` + `PT_BARU`, dipindah oleh `mobMove`: `#splay` = tombol bulat (hanya lambang ▶ / ■ / 🔁, nama lengkap di `aria-label`) di `#snav` antara Naik & Turun; `.skbOct` (Oktaf) di atas tuts piano; `#sdelnote` = "Hapus" ringkas di ujung kanan baris `#shand` (piano/2 gitar) atau baris Urungkan/Ulangi (gitar/vokal, `mobDelPos`). Kolom sempit: "(atas)/(bawah)" (`.hp`) disembunyikan. PC tidak berubah.
-- **Baru di WEB**: `PT_BARU` mati bila user agent berisi `FerTuneApp/`, karena aplikasi Capacitor memuat situs yang sama dan Ferdi mau mengecek di web dulu. Sesudah Ferdi bilang OK: buang syarat `PT_BARU`, naikkan `CACHE`, baru catat di catatan rilis Capacitor.
+- `body.mob`, dipindah oleh `mobMove`: `#splay` = tombol bulat (hanya lambang ▶ / ■ / 🔁, nama lengkap di `aria-label`) di `#snav` antara Naik & Turun; `.skbOct` (Oktaf) di atas tuts piano; `#sdelnote` = "Hapus" ringkas di ujung kanan baris `#shand` (piano/2 gitar) atau baris Urungkan/Ulangi (gitar/vokal, `mobDelPos`). Kolom sempit: "(atas)/(bawah)" (`.hp`) disembunyikan. PC tidak berubah.
+- Sejak 26 Des 2026 (`fertune-v270`) juga menyala di aplikasi Capacitor (syarat `PT_BARU` dibuang, izin Ferdi).
 
 ## Hitungan bonus tahan mulus & "+10" di lapisan paling luar (24 Des 2026, `fertune-v264`, keluhan pengguna lewat Ferdi)
 - **Angka bonus +1…+10 di `#hbOut`** (anak `#pplay`, z 40; hanya dialog jeda z 50 di atasnya; saat nilai besar z 4, saat gunung disembunyikan), BUKAN lagi di dalam `#pscore` yang memotong isinya. Posisi lewat `svgBox`/`boxLoc` (tepat juga saat layar diputar 90°), dijepit supaya selalu utuh di dalam layar, ikut bergeser saat partitur digulir (`hbScroll`). Cahaya & percikan tetap di belakang notasi (`.hbBk`).
@@ -378,7 +378,7 @@ Tombol resmi Google (Google Identity Services, `#acctGsi`) + `signInWithIdToken`
 
 ## Piano di layar setinggi papan (24 Des 2026, `fertune-v265`, diminta Ferdi)
 - Saat **Piano di layar** dipakai (`vp.on`), `renderPkeys` memasang `#pboard.vpOn`: tuts `#pkeys` memanjang sampai dasar papan (separuh ruang; piano 2 tangan `.two` lebih pendek supaya dua paranada tetap terbaca), semua keterangan (`#pstatus`, `#pheld`) pindah ke ATAS notasi lewat CSS `order`. Tinggi baris keterangan TETAP, supaya partitur tidak digambar ulang di tengah permainan. PC: tombol Mute pindah ke kanan atas papan. Mikrofon/MIDI (tuts petunjuk) tidak berubah.
-- **Baru di WEB**: `VP_BARU` mati di aplikasi Capacitor (user agent `FerTuneApp/`), karena Ferdi: "untuk aplikasinya nanti dulu". Sesudah Ferdi bilang OK: buang syarat `VP_BARU`, naikkan `CACHE`, baru catat di catatan rilis Capacitor.
+- Sejak 26 Des 2026 (`fertune-v270`) juga menyala di aplikasi Capacitor (syarat `VP_BARU` dibuang, izin Ferdi).
 - Uji scratch `vp.js` (`/mnt/project-files/uji-arcade/`): tanpa MIDI, robot mengetuk tuts layar; 0 gambar ulang selama bermain.
 
 ## Partitur yang dilatih = tata letak cetak, SATU BARIS berjalan ke samping (25 Des 2026, `fertune-v267`, diminta Ferdi)
@@ -387,7 +387,7 @@ Tombol resmi Google (Google Identity Services, `#acctGsi`) + `signInWithIdToken`
 - Wadah `#pscore.satu` digeser lewat `scrollLeft`: dengan Tempo tiap frame dari `tempoMove` (`lcScroll`, dihaluskan) sehingga garis pink diam di ±30% lebar layar (`LC_POS`) dan partiturnya yang berjalan; di awal & akhir lagu garisnya yang berjalan. Tanpa Tempo `lcFollow` bergeser halus ke not yang harus dimainkan.
 - Kunci, tanda kunci, tulisan TAB, dan kurung kurawal diam di kiri: `.lcFix` (sticky, salinan dari `drawScore.lay.fix`), ditaruh SESUDAH svg partitur supaya `querySelector('svg')` tetap partiturnya.
 - `curScoreCopy` membawa `sub/comp/tempoTxt/bpm`; dinamika hanya di layar besar. Tempo yang tertulis = tempo berlatih bila Tempo nyala.
-- **Baru di WEB**: `LC_BARU` mati di aplikasi Capacitor (user agent `FerTuneApp/`), Ferdi mengecek dulu. Sesudah OK: buang syarat `LC_BARU`, naikkan `CACHE`, catat di catatan rilis Capacitor.
+- Sejak 26 Des 2026 (`fertune-v270`) juga menyala di aplikasi Capacitor (syarat `LC_BARU` dibuang, izin Ferdi).
 
 ## Toko suara (26 Des 2026, `fertune-v268`, diminta Ferdi)
 - Arcade › tombol 🛒 **Toko suara** (`#agShop`, bilah atas) → halaman `#agShopPg` (`arc.sub='shop'`, ikut `navSync`): String, Suara awal (`synth`), Terompet (`trumpet`, sampel FluidR3 baru), masing-masing `SHOP_PRICE`=100.000 skor. Tiap suara bisa didengar dulu; Beli = dua ketukan ("Yakin beli?" 4 dtk).
@@ -395,8 +395,8 @@ Tombol resmi Google (Google Identity Services, `#acctGsi`) + `signInWithIdToken`
 - Suara yang dipakai berlaku di Arcade & Latihan (`shopVoice` di `practiceVoice`). **Partitur & Pengaturan ikut dikunci** (diputuskan Ferdi; dulu string & suara lama gratis): `voiceOpen(v)` = dibeli salah satu karakter di akun ini. Partitur yang sudah memakai suara terkunci berbunyi dengan suara lain, `s.voice` tidak dihapus.
 - `loopSmooth` (hanya suara ber-`xf`): sambungan loop terompet dileburkan saat dimuat supaya tidak berbunyi "tek".
 - Batas skor: nilai stage saja paling banyak 234 × 100 × 2 = 46.800; selebihnya hanya dari bonus tahan (MIDI / Piano di layar).
-- **Baru di WEB**: `SHOP_BARU` mati di aplikasi Capacitor (di sana string & suara lama tetap terbuka). Sesudah Ferdi bilang OK: buang syarat `SHOP_BARU`, naikkan `CACHE`, catat di catatan rilis Capacitor.
+- Sejak 26 Des 2026 (`fertune-v270`) juga menyala di aplikasi Capacitor (syarat `SHOP_BARU` dibuang, izin Ferdi).
 
 ## Karakter Arcade berambut panjang (26 Des 2026, diminta Ferdi: "rambutnya pendek semua, buat ada yang rambutnya panjang")
 - `CHARS[].long`: Dina `lurus` (terurai + bando), Mimi `kuncir` (ekor kuda), Luna `ombak` (bergelombang + pita); Raka & Bagas tetap pendek. Digambar `charHair(c)` → [belakang kepala, depan wajah], dipakai `charBody` sehingga semua tempat ikut (pilih karakter, siap main, gunung). `id`/`look` tidak berubah, jadi pemain lama aman. Rambut (`.hhair`) berayun saat mendaki. Tetap di dalam viewBox `-24 -80 48 86`.
-- **Baru di WEB**: `RP_BARU` mati di aplikasi Capacitor (user agent `FerTuneApp/`). Sesudah Ferdi bilang OK: buang syarat `RP_BARU`, naikkan `CACHE`, catat di catatan rilis Capacitor.
+- Sejak 26 Des 2026 (`fertune-v270`) juga menyala di aplikasi Capacitor (syarat `RP_BARU` dibuang, izin Ferdi).

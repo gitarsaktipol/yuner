@@ -2287,7 +2287,7 @@ body.mob #tab-score.mrec :is(#mscPanel,#mscMore,#stools){display:none !important
 body.mob #tab-score:not(.mrec) #smidiW{display:none !important}
 body.mob #srecCard>#smidiW{display:block;width:100%;margin-top:10px;flex:none}
 body.mob .mNotePanel #sdelnote{flex:1 !important}
-/* letak tombol baru (lihat PT_BARU di mobMove) */
+/* letak tombol baru (lihat mobMove) */
 body.mob #snav #splay{flex:none;align-self:center;width:46px;height:46px;margin:2px 0 4px;padding:0;border-radius:50%;font-size:19px;line-height:1;
   box-shadow:0 4px 0 var(--brassDeep)}
 body.mob #tab-score[data-mph="edit"] #snav:has(#splay) .chip{min-width:0;white-space:nowrap;padding-left:1px;padding-right:1px;font-size:clamp(12px,3.55vw,14px)}
@@ -4124,9 +4124,7 @@ var VOICE_ORDER=['nylon','steel','elec','piano','string','trumpet','synth'];
    sudah dibeli, x.spent = skor yang sudah dibelanjakan, x.voice = suara yang dipakai di Arcade & Latihan ('' = bawaan).
    Skor total (arcTotal) TIDAK berkurang; yang bisa dibelanjakan = arcTotal - spent (shopBal).
    Partitur & Pengaturan ikut dikunci (diputuskan Ferdi, 26 Des 2026; dulu string & suara lama gratis di sana): partitur yang
-   sudah memakai suara terkunci berbunyi dengan suara lain, s.voice TIDAK dihapus, jadi kembali sendiri sesudah dibeli.
-   BARU DI WEB: aplikasi Capacitor menunggu (user agent). Sesudah Ferdi bilang OK: hapus syarat SHOP_BARU. */
-var SHOP_BARU=!/\bFerTuneApp\//.test(navigator.userAgent);
+   sudah memakai suara terkunci berbunyi dengan suara lain, s.voice TIDAK dihapus, jadi kembali sendiri sesudah dibeli. */
 var SHOP_PRICE=100000, SHOP=[
   {v:'string',name:'String',sub:'biola & cello'},
   {v:'synth',name:'Suara awal',sub:'suara pertama FerTune'},
@@ -4136,12 +4134,11 @@ function shopItem(v){ return SHOP.filter(function(x){ return x.v===v; })[0]||nul
 function shopBal(p){ p=p||activePlayer(); return Math.max(0,arcTotal(p)-(p.spent|0)); }
 function shopOwn(v,p){ return ((p||activePlayer()).own||[]).indexOf(v)>=0; }
 /* suara yang dipakai karakter aktif di Arcade & Latihan, '' = bawaan (piano / gitar) */
-function shopVoice(){ if(!SHOP_BARU) return ''; var p=activePlayer(); return p.voice && shopOwn(p.voice,p) ? p.voice : ''; }
+function shopVoice(){ var p=activePlayer(); return p.voice && shopOwn(p.voice,p) ? p.voice : ''; }
 /* boleh dipilih di Partitur / Pengaturan? (dibeli oleh salah satu karakter di akun ini) */
 var shopMemo={raw:null,own:{}};   /* daftar suara milik akun ini; dibaca ulang hanya bila data karakter berubah */
 function voiceOpen(v){
   if(!shopItem(v)) return true;
-  if(!SHOP_BARU) return v!=='trumpet';
   var raw=store.get('yg.arcPlayers','');
   if(raw!==shopMemo.raw){ shopMemo.raw=raw; shopMemo.own={}; loadPlayers().forEach(function(p){ (p.own||[]).forEach(function(k){ shopMemo.own[k]=1; }); }); }
   return !!shopMemo.own[v];
@@ -4266,7 +4263,7 @@ function voicePrep(){
 function voiceOpts(sel,withDef){
   var h=withDef ? '<option value="">'+withDef+'</option>' : '';
   VOICE_ORDER.forEach(function(k){
-    var open=voiceOpen(k); if(!open && !SHOP_BARU) return;   /* aplikasi: suara toko belum ditampilkan */
+    var open=voiceOpen(k);
     h+='<option value="'+k+'"'+(open?'':' disabled')+'>'+(open?'':'🔒 ')+VOICES[k].ic+' '+VOICES[k].name+(open?'':' (beli di Arcade › Toko suara)')+'</option>';
   });
   if(sel._vxH!==h){ sel.innerHTML=h; sel._vxH=h; }
@@ -5866,7 +5863,7 @@ function curScoreCopy(){
   var s=curScore();
   function cp(N){ return N.map(function(n){ var o={m:n.m,d:n.d,a:n.a||''}; if(n.x) o.x=n.x.map(function(p){ return {m:p.m,a:p.a}; }); if(n.tie) o.tie=true; if(n.e) o.e=true; if(n.bl) o.bl=n.bl; if(n.rs) o.rs=true; if(n.vt) o.vt=n.vt; if(n.sec) o.sec=n.sec; if(n.ly) o.ly=n.ly; if(n.str) o.str=n.str.slice(); if(n.ch) o.ch=n.ch; if(n.tp) o.tp=3; if(n.tsc) o.tsc=n.tsc.slice(); if(dy && n.dyn) o.dyn=n.dyn; if(dy && n.hp) o.hp=n.hp; return o; }); }
   /* tata letak cetak di layar berlatih: kepala lagu ikut; dinamika hanya di layar besar (di HP barisnya jadi terlalu kecil) */
-  var dy=LC_BARU && Math.min(window.innerWidth,window.innerHeight)>600;
+  var dy=Math.min(window.innerWidth,window.innerHeight)>600;
   var o={title:s.title,sub:s.sub,comp:s.comp,tempoTxt:s.tempoTxt,bpm:s.bpm,ts:s.ts.slice(),clef:s.clef,key:s.key||0,notes:cp(s.notes),voice:scoreVoice(s,0)};
   if(s.grand) o.voice2=scoreVoice(s,1);
   /* gitar: tablatur ikut tampil di Latihan */
@@ -6273,14 +6270,12 @@ function buildPkeys(box){
   box.innerHTML=h; box._sc=pr.score; box._keys=Array.prototype.slice.call(box.children);
 }
 var pkT=0;
-/* Piano di layar setinggi papan (.board.vpOn): BARU DI WEB. Ferdi, 24 Des 2026: "untuk aplikasinya nanti dulu".
-   Aplikasi Capacitor memuat situs yang sama, jadi dimatikan lewat user agent. Sesudah Ferdi bilang OK: hapus VP_BARU. */
-var VP_BARU=!/\bFerTuneApp\//.test(navigator.userAgent);
+/* Piano di layar setinggi papan (.board.vpOn), diminta Ferdi, 24 Des 2026. */
 function renderPkeys(){
   var box=$('#pkeys'); if(!box) return;
   var on = pr.playing && (pr.keysOn || vp.on) && pr.inst==='piano' && !!pr.score && pr.idx.length>0;
   box.classList.toggle('vp', vp.on); box.classList.toggle('two', !!(pr.score && pr.score.grand));
-  $('#pboard').classList.toggle('vpOn', VP_BARU && vp.on && on);
+  $('#pboard').classList.toggle('vpOn', vp.on && on);
   if(box.hidden===on) box.hidden=!on;
   if(!on) return;
   if(box._sc!==pr.score) buildPkeys(box);
@@ -7248,11 +7243,9 @@ var CHARS=[
   {id:4,name:'Luna',shirt:'#A78BFA',hair:'#E0457F',skin:'#F6CBA6',pack:'#2FC58A',long:'ombak'}
 ];
 /* Rambut panjang (diminta Ferdi, 26 Des 2026: "rambutnya pendek semua"). [0] = di belakang kepala (menutupi ransel),
-   [1] = di depan wajah. BARU DI WEB: aplikasi Capacitor memuat situs yang sama, jadi dimatikan lewat user agent.
-   Sesudah Ferdi bilang OK: hapus RP_BARU. */
-var RP_BARU=!/\bFerTuneApp\//.test(navigator.userAgent);
+   [1] = di depan wajah. */
 function charHair(c){
-  if(!RP_BARU || !c.long) return ['',''];
+  if(!c.long) return ['',''];
   var f=' fill="'+c.hair+'"/>', sh=' fill="none" stroke="rgba(0,0,0,.15)" stroke-width="1.3" stroke-linecap="round"/>',
       side='<path d="M-12.6,-61 Q-13.5,-52 -10.5,-46 Q-7,-49 -7.6,-56 Q-7.6,-61 -3,-66 L-12,-66Z"'+f;
   if(c.long==='kuncir') return [
@@ -7829,10 +7822,9 @@ function previewScore(sc){
 }
 /* ===== Partitur yang dilatih = tata letak CETAK, SATU BARIS yang berjalan ke samping (diminta Ferdi, 25 Des 2026: "rapikan
    seperti mode saat akan di Print", lalu "hanya 1 baris dan lurus terus ke kanan, menyamping terus yang berjalan partiturnya") =====
-   Hanya sumber "Partitur saya". Judul/tempo/komposer di bilah atas (#pjudul), kunci & tanda kunci diam di kiri (.lcFix).
-   BARU DI WEB: Ferdi mau mengecek dulu, jadi mati di aplikasi Capacitor (user agent). Sesudah OK: hapus LC_BARU. */
-var LC_BARU=!/\bFerTuneApp\//.test(navigator.userAgent), LC_POS=0.3;   /* LC_POS = letak garis tempo/not sekarang di layar (bagian dari lebar) */
-function lcOn(){ return LC_BARU && pr.playing && pr.src==='score'; }
+   Hanya sumber "Partitur saya". Judul/tempo/komposer di bilah atas (#pjudul), kunci & tanda kunci diam di kiri (.lcFix). */
+var LC_POS=0.3;   /* LC_POS = letak garis tempo/not sekarang di layar (bagian dari lebar) */
+function lcOn(){ return pr.playing && pr.src==='score'; }
 function drawFitCetak(host,sc,fn,mode,maxH){
   var f=1, L, o=Object.create(sc), J=$('#pjudul');
   if(pr.tempoOn) o.bpm=pr.bpm;   /* tempo yang tertulis = tempo yang dipakai berlatih */
@@ -8072,7 +8064,7 @@ function renderPractice(){
   else if(pr.done){ var lp=pr.lastPct==null?100:pr.lastPct; t = lp>=100?'Sempurna!':lp>=80?'Bagus sekali!':lp>=50?'Lumayan, terus berlatih!':'Belum berhasil, ayo coba lagi!'; c = lp>=50?'ok':'bad'; }
   else if(pr.lastMsg){ t=pr.lastMsg.t; c=pr.lastMsg.c; }
   else if(midiConnected()){ t='Mainkan not yang disorot di keyboard MIDI.'; }
-  else if(vp.on && !mic.active){ t=VP_BARU?'Mainkan not yang disorot di piano bawah 👇':'Ketuk tuts piano di layar yang menyala biru 👇'; }
+  else if(vp.on && !mic.active){ t='Mainkan not yang disorot di piano bawah 👇'; }
   else if(!mic.active){ t = pr.playing ? 'Pilih cara bermain 👇' : 'Ketuk Mulai berlatih untuk bermain.'; }
   else { t='Mainkan not yang disorot.'; }
   st.textContent=t; st.className='pstatus'+(c?' '+c:'');
@@ -12740,8 +12732,7 @@ function renderArcade(){
   [1,2,3,4,5].forEach(function(n){ $('#arcS'+n).hidden = lock || !!arc.sub || arc.step!==n; });
   $('#pNewPl').hidden = lock || arc.sub!=='new';
   $('#agRenPg').hidden = lock || arc.sub!=='ren';
-  if(arc.sub==='shop' && !SHOP_BARU) arc.sub=null;
-  $('#agShopPg').hidden = lock || arc.sub!=='shop'; $('#agShop').hidden = lock || !SHOP_BARU || !!arc.sub;
+  $('#agShopPg').hidden = lock || arc.sub!=='shop'; $('#agShop').hidden = lock || !!arc.sub;
   if(arc.sub==='shop') renderShop(); else shopHush();
   if(lock) return;
   if(!arc.sub) kbHide();
@@ -13218,29 +13209,25 @@ var MOB_Q='(max-width:899px), (max-height:600px)';
 var mob={on:false,init:false,lst:1,ph:'home',formFrom:'home',rec:false,ly:false,lyi:false,more:false,moved:[],leave:null,toHome:false,pcfgOpen:false,libTxt:''};
 function mobQ(){ return !!(window.matchMedia && matchMedia(MOB_Q).matches); }
 /* Tombol Partitur HP (diminta Ferdi, 23 Des 2026): Putar bulat di antara Naik & Turun, Oktaf di atas tuts piano, Hapus di ujung
-   kanan baris tangan. Ferdi mengecek di WEB dulu: aplikasi Capacitor (memuat situs yang sama) masih memakai letak lama.
-   Sesudah Ferdi bilang OK: hapus PT_BARU supaya aplikasi ikut. */
-var PT_BARU=!/\bFerTuneApp\//.test(navigator.userAgent);
+   kanan baris tangan. */
 /* Hapus: di baris tangan kanan/kiri; partitur satu paranada tidak punya baris itu -> ujung kanan baris Urungkan/Ulangi */
 function mobDelPos(){
-  if(!PT_BARU || !mob.moved.length) return;
+  if(!mob.moved.length) return;
   var d=$('#sdelnote'), to=curScore().grand ? $('#shand') : $('#sundo').parentNode;
   if(d.parentNode!==to) to.appendChild(d);
 }
 function mobMove(on){
   if(on){
     if(mob.moved.length) return;
-    var panel=$('#mscPanel'), list=[$('#shand'),$('#sdur'),$('#sdot').parentNode,PT_BARU?null:$('#sdelnote').parentNode,$('#sundo').parentNode,$('#sclip'),$('#tab-score .sside > .seg')];
+    var panel=$('#mscPanel'), list=[$('#shand'),$('#sdur'),$('#sdot').parentNode,$('#sundo').parentNode,$('#sclip'),$('#tab-score .sside > .seg')];
     list.forEach(function(el){ if(!el) return; mob.moved.push({el:el,p:el.parentNode,n:el.nextSibling}); panel.appendChild(el); });
     /* MIDI ON/OFF hanya di mode Rekam (diminta Ferdi, Nov 2026): pindah ke kartu rekam, di bawah baris Sambungkan/Putar/Rekam */
     var mw=$('#smidiW'), rc=$('#srecCard'), r1=rc && rc.querySelector('.row');
     if(mw && r1){ mob.moved.push({el:mw,p:mw.parentNode,n:mw.nextSibling}); r1.parentNode.insertBefore(mw,r1.nextSibling); }
-    if(PT_BARU){
-      var mv=function(el,to,bef){ mob.moved.push({el:el,p:el.parentNode,n:el.nextSibling}); to.insertBefore(el,bef||null); };
-      mv($('#splay'),$('#snav'),$('#sdown'));
-      mv($('#tab-score .skbOct'),$('#tab-score .skb'),$('#tab-score .skb').firstChild);
-      mv($('#sdelnote'),$('#shand')); mobDelPos();
-    }
+    var mv=function(el,to,bef){ mob.moved.push({el:el,p:el.parentNode,n:el.nextSibling}); to.insertBefore(el,bef||null); };
+    mv($('#splay'),$('#snav'),$('#sdown'));
+    mv($('#tab-score .skbOct'),$('#tab-score .skb'),$('#tab-score .skb').firstChild);
+    mv($('#sdelnote'),$('#shand')); mobDelPos();
   } else {
     for(var i=mob.moved.length-1;i>=0;i--){ var m=mob.moved[i]; m.p.insertBefore(m.el,m.n); }
     mob.moved=[];
