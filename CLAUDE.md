@@ -396,3 +396,8 @@ Tombol resmi Google (Google Identity Services, `#acctGsi`) + `signInWithIdToken`
 - `loopSmooth` (hanya suara ber-`xf`): sambungan loop terompet dileburkan saat dimuat supaya tidak berbunyi "tek".
 - Batas skor: nilai stage saja paling banyak 234 × 100 × 2 = 46.800; selebihnya hanya dari bonus tahan (MIDI / Piano di layar).
 - **Baru di WEB**: `SHOP_BARU` mati di aplikasi Capacitor (di sana string & suara lama tetap terbuka). Sesudah Ferdi bilang OK: buang syarat `SHOP_BARU`, naikkan `CACHE`, catat di catatan rilis Capacitor.
+- **Baru di WEB**: `LC_BARU` mati di aplikasi Capacitor (user agent `FerTuneApp/`), Ferdi mengecek dulu. Sesudah OK: buang syarat `LC_BARU`, naikkan `CACHE`, catat di catatan rilis Capacitor.
+
+## Karakter Arcade berambut panjang (26 Des 2026, diminta Ferdi: "rambutnya pendek semua, buat ada yang rambutnya panjang")
+- `CHARS[].long`: Dina `lurus` (terurai + bando), Mimi `kuncir` (ekor kuda), Luna `ombak` (bergelombang + pita); Raka & Bagas tetap pendek. Digambar `charHair(c)` → [belakang kepala, depan wajah], dipakai `charBody` sehingga semua tempat ikut (pilih karakter, siap main, gunung). `id`/`look` tidak berubah, jadi pemain lama aman. Rambut (`.hhair`) berayun saat mendaki. Tetap di dalam viewBox `-24 -80 48 86`.
+- **Baru di WEB**: `RP_BARU` mati di aplikasi Capacitor (user agent `FerTuneApp/`). Sesudah Ferdi bilang OK: buang syarat `RP_BARU`, naikkan `CACHE`, catat di catatan rilis Capacitor.
