@@ -1679,10 +1679,13 @@ body.on-arcade .tabs,body.on-arcade .instCard{display:none!important}   /* seper
 .agShopBtn{width:auto;padding:0 14px;font-size:clamp(13px,4vmin,16px);font-weight:800;color:var(--ink);font-family:inherit;white-space:nowrap}
 .agShopBtn[hidden]{display:none}
 .shopBal b{color:var(--ink)}
-.shopList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,16px);width:100%}
+.shopList{display:flex;gap:clamp(8px,1.6vw,16px);width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:0 2px 9px}   /* HP: digeser ke samping, kartu ke-5 mengintip */
+.shopList .shopIt{flex:1 0 21.5%}
+@media (min-width:900px) and (min-height:600px){ .shopList{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible} .shopList .shopIt .shIc{font-size:44px} .shopList .shopIt{padding:10px 12px;gap:5px} .shMore{display:none} }
 .shopIt{background:var(--surf);border-radius:22px;box-shadow:0 5px 0 var(--line);padding:clamp(6px,2.4vmin,16px) clamp(6px,1.2vw,14px);display:flex;flex-direction:column;align-items:center;gap:clamp(2px,1vmin,8px);text-align:center;min-width:0;border:3px solid transparent}
 .shopIt.on{border-color:var(--brass)}
 .shopIt.lock .shIc{opacity:.55}
+.shopIt .shIc svg{width:1.1em;height:1.1em;display:block;transform:scale(1.15)}
 .shopIt .shIc{font-size:clamp(28px,8.5vmin,60px);line-height:1.1}
 .shopIt b{font-size:clamp(14px,4.6vmin,20px);line-height:1.15}
 .shopIt small{font-size:clamp(11px,3.2vmin,14px);color:var(--muted);line-height:1.15}
@@ -4127,21 +4130,35 @@ var VOICES={
   elec:{name:'Gitar elektrik clean',ic:'🎸',lo:36,hi:90,rel:0.18},
   piano:{name:'Piano',ic:'🎹',lo:21,hi:105,rel:0.14},
   string:{name:'String (biola, cello)',ic:'🎻',lo:24,hi:96,rel:0.3,loop:[1.2,2.9],xf:0.3,eq:1,att:0.03},
-  trumpet:{name:'Terompet',ic:'🎺',lo:36,hi:96,rel:0.12,loop:[1.2,2.9],xf:0.12},
-  synth:{name:'Suara lama (sintetis)',ic:'🔔'}
+  trumpet:{name:'Terompet',ic:'🎺',lo:36,hi:96,rel:0.12,sus:1,loop:[1.2,2.9],xf:0.12},
+  violin:{name:'Biola',ic:'🎻',lo:36,hi:96,rel:0.16,sus:1,loop:[1.2,2.2],xf:0.3,lp:[[1000,2688],[850,2268],[750,2342],[1200,2193],[1100,2227],[1200,2650],[1050,2264],[1200,2412],[950,2110],[1100,2015],[1200,1913],[1200,2196],[1200,2386],[1200,2463],[1100,2467],[1200,2209],[1050,2665],[1050,2443],[1100,2705],[1100,2618],[1200,2182]]},
+  flute:{name:'Flute',ic:'🎵',lo:36,hi:96,rel:0.14,sus:1,loop:[1.2,2.2],xf:0.3,lp:[[1200,2745],[1200,1945],[1200,2087],[1200,2510],[1150,2237],[1150,2051],[1000,2136],[1100,2055],[1100,2171],[1200,1992],[1100,2063],[1150,2203],[1200,2008],[1050,2180],[1200,2162],[1100,2720],[1200,2120],[1100,2026],[800,2613],[1200,2288],[1200,2298]]},
+  sax:{name:'Saksofon',ic:'🎷',lo:36,hi:84,rel:0.12,sus:1,loop:[1.2,2.2],xf:0.3,lp:[[1200,2268],[1050,1948],[1150,2286],[1100,2688],[1150,2221],[1200,2101],[1000,2160],[1000,2045],[1100,2451],[1050,2078],[1050,2658],[950,2024],[1000,2213],[900,2704],[800,2240],[800,2332],[1150,1955]]},
+  organ:{name:'Organ',ic:'🎹',lo:24,hi:96,rel:0.2,sus:1,loop:[1.2,2.2],xf:0.3,lp:[[1200,1930],[1100,2717],[900,2238],[750,2694],[1050,2723],[900,2352],[1100,1998],[1200,2709],[750,2554],[1200,2267],[900,2128],[1150,2041],[1000,2570],[1200,2328],[1150,2706],[1150,2533],[750,2747],[1200,2453],[1050,2613],[1050,2740],[750,2635],[1200,1911],[1200,2465],[1100,2382],[1050,2573]]},
+  bell:{name:'Bell (lonceng)',ic:'🔔',lo:36,hi:96,rel:0.5},
+  gamelan:{name:'Gamelan',ic:'🎶',lo:36,hi:96,rel:0.45,sus:1},
+  synth:{name:'Suara lama (sintetis)',ic:'🎛️'}
 };
-var VOICE_ORDER=['nylon','steel','elec','piano','string','trumpet','synth'];
+var VOICE_ORDER=['nylon','steel','elec','piano','string','violin','flute','sax','trumpet','organ','bell','gamelan','synth'];
 /* ===== Toko suara (diminta Ferdi, 26 Des 2026) =====
    Suara tambahan dibeli dengan skor Arcade yang terkumpul, SHOP_PRICE per suara, per karakter: x.own = daftar suara yang
    sudah dibeli, x.spent = skor yang sudah dibelanjakan, x.voice = suara yang dipakai di Arcade & Latihan ('' = bawaan).
    Skor total (arcTotal) TIDAK berkurang; yang bisa dibelanjakan = arcTotal - spent (shopBal).
    Partitur & Pengaturan ikut dikunci (diputuskan Ferdi, 26 Des 2026; dulu string & suara lama gratis di sana): partitur yang
    sudah memakai suara terkunci berbunyi dengan suara lain, s.voice TIDAK dihapus, jadi kembali sendiri sesudah dibeli. */
+var SV_BARU=!/FerTuneApp\//.test(navigator.userAgent);   /* enam suara tambahan: web dulu, aplikasi menunggu terkumpul 5 pembaruan (aturan Ferdi) */
 var SHOP_PRICE=10000, SHOP=[
   {v:'string',name:'String',sub:'biola & cello'},
   {v:'synth',name:'Suara awal',sub:'suara pertama FerTune'},
-  {v:'trumpet',name:'Terompet',sub:'trumpet'}
-];
+  {v:'trumpet',name:'Terompet',sub:'trumpet'},
+  {v:'gamelan',name:'Gamelan',sub:'saron, nada do re mi',baru:1,svg:'<path d="M5 45h54l-5 9H10z" fill="#A9542F"/><path d="M5 45h54v3H5z" fill="#C96F42"/><g fill="#F2B632" stroke="#B97A12" stroke-width="1.4"><rect x="7" y="22" width="7.6" height="24" rx="2.4"/><rect x="16.2" y="24" width="7.6" height="21" rx="2.4"/><rect x="25.4" y="26" width="7.6" height="18" rx="2.4"/><rect x="34.6" y="28" width="7.6" height="16" rx="2.4"/><rect x="43.8" y="30" width="7.6" height="14" rx="2.4"/></g><path d="M58 8 40 22" stroke="#8A4B2A" stroke-width="3" stroke-linecap="round"/><rect x="32" y="17" width="13" height="8" rx="3" transform="rotate(-38 38 21)" fill="#C96F42"/>'},
+  {v:'bell',name:'Bell',sub:'lonceng kecil',baru:1},
+  {v:'violin',name:'Biola',sub:'satu biola',baru:1},
+  {v:'flute',name:'Flute',sub:'suling logam',baru:1,svg:'<g transform="rotate(-32 32 32)"><rect x="2" y="28" width="60" height="8" rx="4" fill="#A9B7D6" stroke="#6F7FA8" stroke-width="1.4"/><path d="M17 28v8" stroke="#6F7FA8" stroke-width="1.6"/><ellipse cx="10" cy="31" rx="3" ry="1.8" fill="#4B5A85"/><g fill="#E9EFFC" stroke="#6F7FA8" stroke-width="1.2"><circle cx="26" cy="31" r="2.7"/><circle cx="33" cy="31" r="2.7"/><circle cx="40" cy="31" r="2.7"/><circle cx="47" cy="31" r="2.7"/><circle cx="54" cy="31" r="2.7"/></g></g>'},
+  {v:'sax',name:'Saksofon',sub:'alto sax',baru:1},
+  {v:'organ',name:'Organ',sub:'organ pipa',baru:1}
+].filter(function(x){ return !x.baru || SV_BARU; });
+var SHOP_FREE=['nylon','steel','elec','piano'];   /* selain ini harus dibeli dulu (atau belum ada di versi ini) */
 function shopItem(v){ return SHOP.filter(function(x){ return x.v===v; })[0]||null; }
 function shopBal(p){ p=p||activePlayer(); return Math.max(0,arcTotal(p)-(p.spent|0)); }
 function shopOwn(v,p){ return ((p||activePlayer()).own||[]).indexOf(v)>=0; }
@@ -4150,7 +4167,7 @@ function shopVoice(){ var p=activePlayer(); return p.voice && shopOwn(p.voice,p)
 /* boleh dipilih di Partitur / Pengaturan? (dibeli oleh salah satu karakter di akun ini) */
 var shopMemo={raw:null,own:{}};   /* daftar suara milik akun ini; dibaca ulang hanya bila data karakter berubah */
 function voiceOpen(v){
-  if(!shopItem(v)) return true;
+  if(!shopItem(v)) return SHOP_FREE.indexOf(v)>=0;
   var raw=store.get('yg.arcPlayers','');
   if(raw!==shopMemo.raw){ shopMemo.raw=raw; shopMemo.own={}; loadPlayers().forEach(function(p){ (p.own||[]).forEach(function(k){ shopMemo.own[k]=1; }); }); }
   return !!shopMemo.own[v];
@@ -4193,7 +4210,7 @@ function voiceLoad(v){
   vx.p[v]=Promise.all(ms.map(function(m){
     return fetch('vendor/voices/'+v+'/'+m+'.mp3').then(function(r){ if(!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
       .then(function(ab){ return new Promise(function(ok,no){ var p=c.decodeAudioData(ab,ok,no); if(p && p.then) p.then(ok,no); }); })
-      .then(function(b){ if(V.xf) loopSmooth(b,V); if(V.att) skipSlow(b,V); vx.buf[v][m]=b; vx.n[v]++; voiceUI(); return 1; })
+      .then(function(b){ if(V.xf) loopSmooth(b,V,m); if(V.att) skipSlow(b,V); vx.buf[v][m]=b; vx.n[v]++; voiceUI(); return 1; })
       .catch(function(){ vx.n[v]++; voiceUI(); return 0; });
   })).then(function(r){
     var got=r.filter(Boolean).length;
@@ -4224,12 +4241,16 @@ function voiceUI(){
 }
 /* Sambungan loop dihaluskan (terompet: nadanya rata, sambungan kasar terdengar "tek"): ujung loop digeser ke titik yang
    gelombangnya paling mirip dengan awal loop, lalu dileburkan sepanjang V.xf detik. Hasil: b.ftLoop = [mulai,selesai] detik. */
-function loopSmooth(b,V){
-  var sr=b.sampleRate, n=Math.round(V.xf*sr), a=Math.round(V.loop[0]*sr), e0=Math.round(V.loop[1]*sr), R=Math.round(sr*0.016), w=Math.round(sr*0.03);
+/* V.lp (suara Des 2026): titik loop tiap sampel [mulai,selesai] ms, dicari saat sampel dibuat supaya fase getaran (vibrato) di
+   ujung loop sama dengan di awalnya; peleburannya dijaga sama keras menurut kemiripan kedua ujung (best). */
+function loopSmooth(b,V,m){
+  var L=V.lp ? V.lp[(m-V.lo)/3].map(function(t){ return t/1000; }) : V.loop;
+  var sr=b.sampleRate, n=Math.round(V.xf*sr), a=Math.round(L[0]*sr), e0=Math.round(L[1]*sr), R=Math.round(sr*0.016), w=Math.round(sr*0.03);
   if(b.length<e0+R+w) return;
   var x=b.getChannelData(0), best=-Infinity, e=e0, s, i, c, q;
   for(s=-R;s<=R;s++){ c=0; q=0; for(i=-w;i<0;i+=3){ c+=x[a+i]*x[e0+s+i]; q+=x[e0+s+i]*x[e0+s+i]; } c/=Math.sqrt(q)||1; if(c>best){ best=c; e=e0+s; } }
-  for(i=0;i<n;i++){ var k=(i+1)/n; x[e-n+i]= V.eq ? x[e-n+i]*Math.cos(k*Math.PI/2)+x[a-n+i]*Math.sin(k*Math.PI/2) : x[e-n+i]*(1-k)+x[a-n+i]*k; }   /* eq: string = banyak biola, gelombangnya tidak seragam */
+  if(V.lp){ q=0; for(i=-w;i<0;i+=3) q+=x[a+i]*x[a+i]; best=clamp(best/(Math.sqrt(q)||1),0,1); }
+  for(i=0;i<n;i++){ var k=(i+1)/n; x[e-n+i]= V.lp ? (x[e-n+i]*(1-k)+x[a-n+i]*k)/Math.sqrt(1-2*k*(1-k)*(1-best)) : V.eq ? x[e-n+i]*Math.cos(k*Math.PI/2)+x[a-n+i]*Math.sin(k*Math.PI/2) : x[e-n+i]*(1-k)+x[a-n+i]*k; }   /* eq: string = banyak biola, gelombangnya tidak seragam */
   b.ftLoop=[a/sr,e/sr];
 }
 /* String: gesekannya masuk pelan (0,1-0,5 dtk baru terdengar) sehingga terasa telat. Awal yang pelan dilewati: diputar mulai
@@ -4254,7 +4275,7 @@ function sampStart(v,m,when,gain,dest){
   var sp=voicePick(v,m); if(!sp) return null;
   var c=ac(), V=VOICES[v], src=c.createBufferSource(), g=c.createGain();
   src.buffer=sp.b; src.playbackRate.value=Math.pow(2,(m-sp.m)/12);
-  if(V.loop && sp.b.duration>V.loop[1]){ src.loop=true; src.loopStart=(sp.b.ftLoop||V.loop)[0]; src.loopEnd=(sp.b.ftLoop||V.loop)[1]; }
+  if(V.loop && (sp.b.ftLoop || sp.b.duration>V.loop[1])){ src.loop=true; src.loopStart=(sp.b.ftLoop||V.loop)[0]; src.loopEnd=(sp.b.ftLoop||V.loop)[1]; }
   g.gain.setValueAtTime(0.0001,when);
   g.gain.linearRampToValueAtTime(gain,when+(V.att||0.004));
   src.connect(g); g.connect(vout('nada',dest));
@@ -4284,7 +4305,7 @@ function voicePrep(){
 function voiceOpts(sel,withDef){
   var h=withDef ? '<option value="">'+withDef+'</option>' : '';
   VOICE_ORDER.forEach(function(k){
-    var open=voiceOpen(k);
+    var open=voiceOpen(k); if(!open && !shopItem(k)) return;
     h+='<option value="'+k+'"'+(open?'':' disabled')+'>'+(open?'':'🔒 ')+VOICES[k].ic+' '+VOICES[k].name+(open?'':' (beli di Arcade › Toko suara)')+'</option>';
   });
   if(sel._vxH!==h){ sel.innerHTML=h; sel._vxH=h; }
@@ -4503,7 +4524,7 @@ function synthOn(n,v,voice){
   var c=ac(), t=c.currentTime, f=freqOf(n), vel=0.14+0.32*(v/127), nh=Object.keys(midi.voices).length;   /* dinaikkan (Nov 2026) supaya setara bunyi akhir permainan */
   /* suara instrumen asli (Voice) bila sudah termuat; ditahan selama tuts/pedal ditekan, dilepas lewat synthOff */
   var vc=voice||curVoice();
-  if(vc==='synth' || vc==='trumpet') vel/=Math.sqrt(1+0.3*nh);   /* akor: nada berikutnya sedikit dikecilkan supaya jumlahnya tidak pecah */
+  if(vc==='synth' || VOICES[vc].sus) vel/=Math.sqrt(1+0.3*nh);   /* akor: nada berikutnya sedikit dikecilkan supaya jumlahnya tidak pecah */
   if(vc!=='synth'){
     var sh=sampStart(vc,n,t,vel*1.25);
     if(sh){ midi.voices[n]=sh; return; }
@@ -12803,18 +12824,18 @@ function shopPlay(v){
 }
 function renderShop(){
   var p=activePlayer(), bal=shopBal(p), use=shopVoice(), base=pr.inst==='guitar'?voiceGuitar():'piano';
-  $('#shopBal').innerHTML='Skor '+charName().replace(/[<&]/g,'')+' yang bisa dipakai: <b>⭐ '+fmtScore(bal)+'</b>';
+  $('#shopBal').innerHTML='Skor '+charName().replace(/[<&]/g,'')+' yang bisa dipakai: <b>⭐ '+fmtScore(bal)+'</b>'+(SHOP.length>3?'<span class="shMore"> · geser untuk suara lain ▶</span>':'');
   var h='<div class="shopIt'+(use?'':' on')+'"><span class="shIc" aria-hidden="true">'+VOICES[base].ic+'</span><b>Bawaan</b><small>'+(pr.inst==='guitar'?'gitar':'piano')+'</small><span class="shPr">Gratis</span>'+
     '<button class="sound" type="button" data-play="'+base+'" aria-label="Dengar suara bawaan">▶ Dengar</button><button class="start" type="button" data-use=""'+(use?'>Pakai':' disabled>✓ Dipakai')+'</button></div>';
   SHOP.forEach(function(x){
     var own=shopOwn(x.v,p), on=use===x.v, can=bal>=SHOP_PRICE;
-    h+='<div class="shopIt'+(on?' on':'')+(own||can?'':' lock')+'"><span class="shIc" aria-hidden="true">'+VOICES[x.v].ic+'</span><b>'+x.name+'</b><small>'+x.sub+'</small>'+
+    h+='<div class="shopIt'+(on?' on':'')+(own||can?'':' lock')+'"><span class="shIc" aria-hidden="true">'+(x.svg?'<svg viewBox="0 0 64 64">'+x.svg+'</svg>':VOICES[x.v].ic)+'</span><b>'+x.name+'</b><small>'+x.sub+'</small>'+
       (own ? '<span class="shPr">✓ Milikmu</span>' : '<span class="shPr">⭐ '+fmtScore(SHOP_PRICE)+'</span>')+
       '<button class="sound" type="button" data-play="'+x.v+'" aria-label="Dengar suara '+x.name+'">▶ Dengar</button>'+
       (own ? '<button class="start" type="button" data-use="'+x.v+'"'+(on?' disabled>✓ Dipakai':'>Pakai')+'</button>'
            : '<button class="start" type="button" data-buy="'+x.v+'">'+(shop.ask===x.v?'Yakin beli?':can?'Beli':'🔒 Beli')+'</button>')+'</div>';
   });
-  $('#shopList').innerHTML=h;
+  var L=$('#shopList'), sl=L.scrollLeft; L.innerHTML=h; L.scrollLeft=sl;
 }
 function shopUse(v){
   if(v && !shopOwn(v)) return;
