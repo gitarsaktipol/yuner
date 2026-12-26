@@ -1,0 +1,104 @@
+{
+  webview: 'Current WebView Update Service state,  Current WebView package (name, version): (com.google.android.webview, 133.0.6943.137)',
+  sdk: '16'
+}
+buka fetch failed
+buka fetch failed
+buka fetch failed
+buka fetch failed
+## kecil-potret tuner 360x556 aman 0,0,0,0
+    TEKS TERPOTONG #start   
+## kecil-potret latihan-3 360x556 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## kecil-potret latihan-4-partitur 360x556 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## kecil-potret latihan-5-partitur 360x556 aman 0,0,0,0
+    TEKS TERPOTONG #pgo   
+## kecil-potret latihan-1-pernah 360x556 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## kecil-potret partitur-ekspor-format 360x556 aman 0,0,0,0
+    TERTUTUP #wxPaper button.chip "A421 × 29,7 cm" 4/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 269, 217, 322 ]
+    TERTUTUP #wxPaper button.chip "F421,5 × 33 cm" 4/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 223, 269, 316, 322 ]
+    TERTUTUP #wxOrient button.chip "Tegak" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 279, 217, 313 ]
+    TERTUTUP #wxOrient button.chip "Mendatar" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 223, 279, 316, 313 ]
+    TERTUTUP #wxMode button.chip "Not balok" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 279, 217, 313 ]
+    TERTUTUP #wxMode button.chip "Not angka" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 223, 279, 316, 313 ]
+    TERTUTUP #wxOv button.ctl "Lebih kecil" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 132, 279, 166, 313 ]
+    TERTUTUP #wxOv button.ctl "Lebih besar" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 274, 279, 308, 313 ]
+    TERTUTUP #wxOv button.ctl "Judul lebih kecil" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 132, 279, 166, 313 ]
+    TERTUTUP #wxOv button.ctl "Judul lebih besar" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 274, 279, 308, 313 ]
+    TERTUTUP #wxOv button.ctl "Kurangi" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 132, 279, 166, 313 ]
+    TERTUTUP #wxOv button.ctl "Tambah" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 274, 279, 308, 313 ]
+    TERTUTUP #wxOv button.ctl "Kurangi" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 132, 279, 166, 313 ]
+    TERTUTUP #wxOv button.ctl "Tambah" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 274, 279, 308, 313 ]
+    TERTUTUP #wxOv button.ctl "Lebih sedikit" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 132, 279, 166, 313 ]
+    TERTUTUP #wxOv button.ctl "Lebih banyak" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 274, 279, 308, 313 ]
+    TERTUTUP #wxStd 4/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 270, 316, 323 ]
+    TERTUTUP #wxOv button.ctl "Rapatkan" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 132, 279, 166, 313 ]
+    TERTUTUP #wxOv button.ctl "Renggangkan" 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 274, 279, 308, 313 ]
+    TERTUTUP #wxFill 4/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 269, 316, 323 ]
+    TERTUTUP #wxBal 4/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 270, 316, 323 ]
+    TERTUTUP #wxLast 5/5 <= #wxFmt small "gambar per halaman" [ 124, 321, 316, 374 ]
+## kecil-potret partitur-saya 360x556 aman 0,0,0,0
+    TEKS TERPOTONG #libNew   
+## kecil-potret setelan-acct 360x556 aman 0,0,0,0
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+## kecil-potret keluar-arcade 360x556 aman 0,0,0,0
+    TEKS TERPOTONG #start   
+buka fetch failed
+## kecil-lanskap latihan-2 556x332 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## kecil-lanskap latihan-4-acak 556x332 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## kecil-lanskap partitur-edit-piano 556x332 aman 0,0,0,0
+    TEKS TERPOTONG #mscInfo   
+## kecil-lanskap partitur-edit-isi 556x332 aman 0,0,0,0
+    TEKS TERPOTONG #mscInfo   
+    TEKS TERPOTONG #splay   
+## kecil-lanskap partitur-cord 556x332 aman 0,0,0,0
+    TEKS TERPOTONG #mscInfo   
+## kecil-lanskap partitur-urutan 556x332 aman 0,0,0,0
+    TEKS TERPOTONG #mscInfo   
+    TEKS TERPOTONG #splay   
+## kecil-lanskap partitur-alat-lain 556x332 aman 0,0,0,0
+    TEKS TERPOTONG #mscInfo   
+## kecil-lanskap partitur-rekam 556x332 aman 0,0,0,0
+    TEKS TERPOTONG #mscInfo   
+## kecil-lanskap partitur-ekspor-format 556x332 aman 0,0,0,0
+    TERTUTUP #wxPaper button.chip "A421 × 29,7 cm" 5/5 <= #wxFmt button "🖼️ JPGgambar per " [ 361, 58, 449, 107 ]
+    TERTUTUP #wxPaper button.chip "F421,5 × 33 cm" 5/5 <= #wxFmt [ 361, 113, 449, 162 ]
+    TERTUTUP #wxOrient button.chip "Tegak" 5/5 <= #wxFmt small "untuk aplikasi mus" [ 361, 162, 449, 194 ]
+    TERTUTUP #wxOrient button.chip "Mendatar" 5/5 <= #wxFmt small "untuk aplikasi mus" [ 361, 162, 449, 194 ]
+    TERTUTUP #wxMode button.chip "Not balok" 5/5 <= #wxFmt small "untuk aplikasi mus" [ 361, 162, 449, 194 ]
+    TERTUTUP #wxMode button.chip "Not angka" 5/5 <= #wxFmt small "untuk aplikasi mus" [ 361, 162, 449, 194 ]
+    TERTUTUP #wxOv button.ctl "Lebih kecil" 5/5 <= #wxFmt small "untuk aplikasi mus" [ 369, 161, 403, 195 ]
+    TERTUTUP #wxOv button.ctl "Lebih besar" 1/5 <= #wxFmt [ 443, 161, 477, 195 ]
+    TERTUTUP #wxOv button.ctl "Judul lebih kecil" 5/5 <= #wxFmt small "untuk aplikasi mus" [ 369, 161, 403, 195 ]
+    TERTUTUP #wxOv button.ctl "Kurangi" 5/5 <= #wxFmt small "untuk aplikasi mus" [ 369, 161, 403, 195 ]
+    TERTUTUP #wxOv button.ctl "Kurangi" 5/5 <= #wxFmt small "untuk aplikasi mus" [ 369, 161, 403, 195 ]
+    TERTUTUP #wxOv button.ctl "Lebih sedikit" 5/5 <= #wxFmt small "untuk aplikasi mus" [ 369, 161, 403, 195 ]
+    TERTUTUP #wxStd 5/5 <= #wxFmt small "untuk aplikasi mus" [ 361, 118, 449, 237 ]
+    TERTUTUP #wxOv button.ctl "Rapatkan" 5/5 <= #wxFmt small "untuk aplikasi mus" [ 369, 161, 403, 195 ]
+    TERTUTUP #wxFill 5/5 <= #wxFmt small "untuk aplikasi mus" [ 361, 127, 449, 229 ]
+    TERTUTUP #wxBal 5/5 <= #wxFmt small "untuk aplikasi mus" [ 361, 136, 449, 220 ]
+    TERTUTUP #wxLast 5/5 <= #wxFmt small "untuk aplikasi mus" [ 361, 127, 449, 229 ]
+## kecil-lanskap partitur-edit-gitar 556x332 aman 0,0,0,0
+    TEKS TERPOTONG #mscInfo   
+## kecil-lanskap partitur-edit-vokal 556x332 aman 0,0,0,0
+    TEKS TERPOTONG #mscInfo   
+## kecil-lanskap partitur-lirik 556x332 aman 0,0,0,0
+    TEKS TERPOTONG #mscInfo   
+## kecil-lanskap setelan-acct 556x332 aman 0,0,0,0
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+## kecil-lanskap keluar-arcade 556x332 aman 0,0,0,0
+    TEKS TERPOTONG #start   
