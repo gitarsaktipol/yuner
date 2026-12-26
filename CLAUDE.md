@@ -390,7 +390,7 @@ Tombol resmi Google (Google Identity Services, `#acctGsi`) + `signInWithIdToken`
 - Sejak 26 Des 2026 (`fertune-v270`) juga menyala di aplikasi Capacitor (syarat `LC_BARU` dibuang, izin Ferdi).
 
 ## Toko suara (26 Des 2026, `fertune-v268`, diminta Ferdi)
-- Arcade › tombol 🛒 **Toko suara** (`#agShop`, bilah atas) → halaman `#agShopPg` (`arc.sub='shop'`, ikut `navSync`): String, Suara awal (`synth`), Terompet (`trumpet`, sampel FluidR3 baru), masing-masing `SHOP_PRICE`=100.000 skor. Tiap suara bisa didengar dulu; Beli = dua ketukan ("Yakin beli?" 4 dtk).
+- Arcade › tombol 🛒 **Toko suara** (`#agShop`, bilah atas) → halaman `#agShopPg` (`arc.sub='shop'`, ikut `navSync`): String, Suara awal (`synth`), Terompet (`trumpet`, sampel FluidR3 baru), masing-masing `SHOP_PRICE`=10.000 skor (diputuskan Ferdi, 26 Des 2026, `fertune-v272`; sebelumnya 100.000, tak terjangkau pemain mikrofon; yang telanjur membeli dengan harga lama mendapat selisihnya kembali di `loadPlayers`). Tiap suara bisa didengar dulu; Beli = dua ketukan ("Yakin beli?" 4 dtk).
 - Data per karakter di `yg.arcPlayers`: `own` (sudah dibeli), `spent` (skor dibelanjakan), `voice` (dipakai). Skor total `arcTotal` TIDAK berkurang; yang bisa dipakai = `shopBal` = `arcTotal - spent`. Hanya tersimpan di perangkat ini (seperti karakter), belum ke cloud.
 - Suara yang dipakai berlaku di Arcade & Latihan (`shopVoice` di `practiceVoice`). **Partitur & Pengaturan ikut dikunci** (diputuskan Ferdi; dulu string & suara lama gratis): `voiceOpen(v)` = dibeli salah satu karakter di akun ini. Partitur yang sudah memakai suara terkunci berbunyi dengan suara lain, `s.voice` tidak dihapus.
 - `loopSmooth` (hanya suara ber-`xf`): sambungan loop terompet dileburkan saat dimuat supaya tidak berbunyi "tek".
