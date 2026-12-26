@@ -1,0 +1,76 @@
+{
+  webview: 'Current WebView Update Service state,  Current WebView package (name, version): (com.google.android.webview, 113.0.5672.136)',
+  sdk: '14'
+}
+buka fetch failed
+## besar-potret metronome 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #metGo   
+## besar-potret latihan-4-custom 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## besar-potret latihan-5-custom 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #pgo   
+## besar-potret latihan-4-partitur 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## besar-potret partitur-form-piano 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #mscFormGo   
+## besar-potret partitur-cord 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #splay   
+## besar-potret partitur-ekspor 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #wxGo   
+## besar-potret partitur-ekspor-format 412x815 aman 0,0,0,0
+    TERTUTUP #wxBal 5/5 <= #wxFmt div.wxFmtT "Unduh sebagai…" [ 124, 541, 368, 575 ]
+    TERTUTUP #wxLast 5/5 <= #wxFmt small "gambar per halaman" [ 124, 581, 368, 634 ]
+## besar-potret partitur-form-gitar 412x815 aman 0,0,0,0
+    TEKS TERPOTONG #mscFormGo   
+## besar-potret setelan-acct 412x815 aman 0,0,0,0
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+## besar-potret arcade-1 815x384 aman 0,0,0,0
+    TEKS TERPOTONG #arcNext1   
+buka fetch failed
+## besar-lanskap tuner 815x384 aman 0,0,0,0
+    TEKS TERPOTONG #start   
+## besar-lanskap latihan-3 815x384 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## besar-lanskap latihan-4-partitur 815x384 aman 0,0,0,0
+    TEKS TERPOTONG #mlatNext   
+## besar-lanskap latihan-5-partitur 815x384 aman 0,0,0,0
+    TEKS TERPOTONG #pgo   
+## besar-lanskap partitur-form-piano 815x384 aman 0,0,0,0
+    TEKS TERPOTONG #mscFormGo   
+## besar-lanskap partitur-edit-isi 815x384 aman 0,0,0,0
+    TEKS TERPOTONG #splay   
+## besar-lanskap partitur-ekspor 815x384 aman 0,0,0,0
+    TEKS TERPOTONG #wxGo   
+## besar-lanskap partitur-ekspor-format 815x384 aman 0,0,0,0
+    TERTUTUP #wxMode button.chip "Not balok" 4/5 <= #wxFmt [ 132, 113, 273, 140 ]
+    TERTUTUP #wxMode button.chip "Not angka" 4/5 <= #wxFmt [ 279, 113, 420, 140 ]
+    TERTUTUP #wxOv button.ctl "Lebih kecil" 5/5 <= #wxFmt [ 139, 146, 167, 174 ]
+    TERTUTUP #wxOv button.ctl "Lebih besar" 5/5 <= #wxFmt [ 385, 146, 413, 174 ]
+    TERTUTUP #wxOv button.ctl "Judul lebih kecil" 5/5 <= #wxFmt small "siap cetak" [ 139, 184, 167, 212 ]
+    TERTUTUP #wxOv button.ctl "Judul lebih besar" 5/5 <= #wxFmt button "🖼️ JPGgambar per " [ 385, 184, 413, 212 ]
+    TERTUTUP #wxOv button.ctl "Kurangi" 5/5 <= #wxFmt small "siap cetak" [ 139, 192, 167, 220 ]
+    TERTUTUP #wxOv button.ctl "Tambah" 5/5 <= #wxFmt button "🖼️ JPGgambar per " [ 385, 192, 413, 220 ]
+    TERTUTUP #wxOv button.ctl "Kurangi" 5/5 <= #wxFmt small "siap cetak" [ 139, 192, 167, 220 ]
+    TERTUTUP #wxOv button.ctl "Tambah" 5/5 <= #wxFmt button "🖼️ JPGgambar per " [ 385, 192, 413, 220 ]
+    TERTUTUP #wxOv button.ctl "Lebih sedikit" 5/5 <= #wxFmt small "siap cetak" [ 139, 192, 167, 220 ]
+    TERTUTUP #wxOv button.ctl "Lebih banyak" 5/5 <= #wxFmt button "🖼️ JPGgambar per " [ 385, 192, 413, 220 ]
+    TERTUTUP #wxStd 5/5 <= #wxFmt [ 32, 192, 420, 220 ]
+    TERTUTUP #wxOv button.ctl "Rapatkan" 5/5 <= #wxFmt small "siap cetak" [ 139, 192, 167, 220 ]
+    TERTUTUP #wxOv button.ctl "Renggangkan" 5/5 <= #wxFmt button "🖼️ JPGgambar per " [ 385, 192, 413, 220 ]
+    TERTUTUP #wxFill 5/5 <= #wxFmt [ 32, 192, 420, 220 ]
+    TERTUTUP #wxBal 5/5 <= #wxFmt [ 32, 192, 420, 220 ]
+    TERTUTUP #wxLast 5/5 <= #wxFmt [ 32, 205, 420, 232 ]
+## besar-lanskap setelan-acct 815x384 aman 0,0,0,0
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+    KECIL #delFb input 16x16  
+## besar-lanskap arcade-1 815x384 aman 0,0,0,0
+    TEKS TERPOTONG #arcNext1   
