@@ -4137,7 +4137,7 @@ var VOICE_ORDER=['nylon','steel','elec','piano','string','trumpet','synth'];
    Skor total (arcTotal) TIDAK berkurang; yang bisa dibelanjakan = arcTotal - spent (shopBal).
    Partitur & Pengaturan ikut dikunci (diputuskan Ferdi, 26 Des 2026; dulu string & suara lama gratis di sana): partitur yang
    sudah memakai suara terkunci berbunyi dengan suara lain, s.voice TIDAK dihapus, jadi kembali sendiri sesudah dibeli. */
-var SHOP_PRICE=100000, SHOP=[
+var SHOP_PRICE=10000, SHOP=[
   {v:'string',name:'String',sub:'biola & cello'},
   {v:'synth',name:'Suara awal',sub:'suara pertama FerTune'},
   {v:'trumpet',name:'Terompet',sub:'trumpet'}
@@ -7294,7 +7294,7 @@ function loadPlayers(){
     x.letter=clamp(parseInt(x.letter,10)||0,0,25); x.sub=clamp(parseInt(x.sub,10)||1,1,9);
     if(!x.res || typeof x.res!=='object') x.res={};
     if(x.hb!==undefined) x.hb=Math.max(0,parseInt(x.hb,10)||0);
-    if(x.spent!==undefined) x.spent=Math.max(0,parseInt(x.spent,10)||0);
+    if(x.spent!==undefined) x.spent=Math.min((x.own||[]).length*SHOP_PRICE,Math.max(0,parseInt(x.spent,10)||0)); /* harga pernah 100.000: selisihnya kembali */
     if(x.own!==undefined) x.own=Array.isArray(x.own)?x.own.filter(function(v){ return !!shopItem(v); }):[];
     if(x.name!==undefined && typeof x.name!=='string') x.name='';
     return x;
