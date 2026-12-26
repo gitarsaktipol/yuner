@@ -1800,6 +1800,30 @@ body.on-arcade .tabs,body.on-arcade .instCard{display:none!important}   /* seper
 @keyframes mtIn{ from{opacity:0;transform:translate(-50%,-30px) scale(.8)} to{opacity:1;transform:translate(-50%,0) scale(1)} }
 .asum{text-align:center;font-weight:700}
 /* Halaman bukit Arcade: karakter naik dari level ke level, nilai muncul saat dilewati */
+/* Etude harian */
+.etGo{position:relative}
+.etGo .etDot{position:absolute;top:-3px;right:-3px;width:13px;height:13px;border-radius:50%;background:var(--bad);border:2px solid var(--panel)}
+.etCard{background:var(--panel);border-radius:20px;box-shadow:0 5px 0 var(--line);padding:2px 10px;width:100%;box-sizing:border-box;flex:0 1 auto;min-height:0;overflow:hidden}
+.etCard svg{display:block;margin:0 auto}
+.etSteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:clamp(6px,1.4vw,14px)}
+.etSteps li{background:var(--pSky);border-radius:16px;padding:clamp(4px,1.8vmin,12px) 12px;font-weight:800;font-size:clamp(13px,4vmin,18px);line-height:1.2}
+.etSteps li:nth-child(2){background:var(--pMint)}.etSteps li:nth-child(3){background:var(--pLemon)}
+.etSteps small{display:block;font-weight:600;font-size:clamp(11.5px,3.3vmin,15px)}
+.etOpt{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.etOpt .seg{flex:1 1 170px;padding:3px;border-radius:16px}
+.etOpt .seg button{padding:5px 8px;font-size:clamp(12.5px,3.7vmin,16px);white-space:nowrap;border-radius:13px}
+.etOpt label{display:flex;align-items:center;gap:6px;font-weight:700;font-size:clamp(12.5px,3.7vmin,16px);white-space:nowrap}
+.etOpt input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--brass)}
+.etOpt select{width:auto;min-height:34px;padding:2px 10px;border-radius:13px;border:2px solid var(--pLilac);background:var(--panel);color:var(--ink);font-weight:700}
+.etFoot{flex-wrap:nowrap;align-items:center}
+.etFoot .hint{flex:1;margin:0;text-align:center;font-weight:700}
+.pstageLbl .stPips i.miss{background:var(--dPeach);box-shadow:none}
+.petRow{display:flex;gap:clamp(8px,2vw,18px);justify-content:center;width:100%;max-width:760px}
+.petRow div{flex:1 1 0;background:var(--surf);color:var(--ink);border-radius:18px;border:3px solid var(--line);text-align:center;padding:clamp(4px,1.8vmin,12px) 6px}
+.petRow div.ok{border-color:#FFB300}
+.petRow small{display:block;font-weight:800;color:var(--muted);font-size:clamp(12px,3.4vmin,16px)}
+.petRow b{display:block;font-size:clamp(16px,5vmin,26px);font-weight:900;line-height:1.2}
+.petMsg{margin:0;font-size:clamp(14px,4.2vmin,20px);font-weight:800;text-align:center;max-width:680px}
 /* Tamat satu huruf: skor stage 1-9 terbang bergabung (showTally) */
 .ptally{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,2.6vmin,18px);overflow:hidden;
   padding:calc(8px + var(--iT,0px)) calc(16px + var(--iR,0px)) calc(8px + var(--iB,0px)) calc(16px + var(--iL,0px));color:#3B3355}
@@ -2809,6 +2833,7 @@ body.playing:not(.mob):has(.play .board.vpOn) .muteBtn{bottom:auto;top:66px;righ
   <div class="phill" id="phill" hidden><svg id="phsvg" viewBox="0 0 800 340" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><div class="hscore" id="hscore"><span aria-hidden="true">⭐</span> <b id="hscoreV">0</b><i class="hbonus" id="hbonus" hidden>BONUS ×2</i></div><canvas class="hfw" id="hfw"></canvas><div class="hperf" id="hperf" hidden>PERFECT!</div><div class="hcap" id="hcap"></div><button class="start hgo" id="hgo" type="button">Lanjut ▶</button></div>
   <div class="pquit" id="pquit" hidden role="alertdialog" aria-modal="true" aria-labelledby="pqT"><div class="pqbox"><h3 id="pqT">⏸ Permainan dijeda</h3><p>Lanjut main, ulang dari awal, atau keluar?</p><div class="row"><button class="sound" id="pqNo" type="button">▶ Lanjutkan</button><button class="sound" id="pqRe" type="button">↺ Mulai dari awal</button><button class="start" id="pqYes" type="button">Keluar</button></div></div></div>
   <div class="ptally" id="ptally" hidden><canvas class="ptlFw" id="ptlFw" aria-hidden="true"></canvas><h2 id="ptlT"></h2><div class="ptlRow" id="ptlRow"></div><div class="ptlSum" id="ptlSum"><span aria-hidden="true">⭐</span><span id="ptlV">0</span><i class="ptlX2" id="ptlX2" hidden>PERFECT ×2</i></div><p class="ptlTot" id="ptlTot"></p><button class="start ptlGo" id="ptlGo" type="button">Lanjut ▶</button></div>
+  <div class="ptally" id="petRes" hidden><canvas class="ptlFw" id="petFw" aria-hidden="true"></canvas><h2 id="petT"></h2><div class="petRow" id="petRow"></div><div class="ptlSum"><span aria-hidden="true">⭐</span><span id="petV">0</span><i class="ptlX2" id="petX2" hidden>×2</i></div><p class="petMsg" id="petMsg"></p><div class="agRow"><button class="sound ptlGo" id="petRe" type="button">↺ Main lagi</button><button class="start ptlGo" id="petOk" type="button">Selesai ✓</button></div></div>
   <div class="pgrade" id="pgrade" hidden aria-hidden="true"><canvas id="pfw"></canvas><div class="gv" id="pgv"></div><div class="gm" id="pgm"></div><div class="gx2" id="pgx2" hidden></div></div>
   <div class="connSheet" id="pconnSheet" hidden>
     <button class="sound" id="pconnClose" type="button">✕ Tutup</button>
@@ -2845,7 +2870,7 @@ body.playing:not(.mob):has(.play .board.vpOn) .muteBtn{bottom:auto;top:66px;righ
   <div class="agTop">
     <button class="agIco" id="agHome" type="button" aria-label="Keluar dari Arcade">🏠</button>
     <div class="adots" id="arcDots" aria-hidden="true"></div>
-    <div class="agTopR"><button class="agIco agShopBtn" id="agShop" type="button" hidden>🛒 Toko suara</button><div class="agStar" id="agStar">⭐ 0</div></div>
+    <div class="agTopR"><button class="agIco agShopBtn etGo" id="agEtude" type="button" hidden>🎼 Etude<i class="etDot" id="etDot" hidden></i></button><button class="agIco agShopBtn" id="agShop" type="button" hidden>🛒 Toko suara</button><div class="agStar" id="agStar">⭐ 0</div></div>
   </div>
   <div class="agPage card lockCard" id="arcLock" hidden>
     <div style="font-size:42px" aria-hidden="true">⭐</div>
@@ -2887,6 +2912,19 @@ body.playing:not(.mob):has(.play .board.vpOn) .muteBtn{bottom:auto;top:66px;righ
     <p class="hint shopBal" id="shopBal"></p>
     <div class="shopList" id="shopList"></div>
     <div class="agRow shopFoot"><button class="sound agBack" id="shopBack" type="button">◀ Kembali</button><p class="shopMsg" id="shopMsg" role="status" aria-live="polite"></p></div>
+  </div>
+
+  <!-- Etude harian (diminta Ferdi, 26 Des 2026) -->
+  <div class="astep agPage agSub" id="agEtPg" hidden>
+    <h2 class="atitle">🎼 Etude hari ini</h2>
+    <div class="etCard"><div id="etPrev" role="img" aria-label="Pola etude hari ini"></div></div>
+    <ol class="etSteps" id="etSteps"></ol>
+    <div class="etOpt">
+      <div class="seg" role="group" aria-label="Alat musik"><button type="button" data-ainst="piano">🎹 Piano</button><button type="button" data-ainst="guitar">🎸 Gitar</button></div>
+      <div class="seg" role="group" aria-label="Jenis notasi"><button type="button" data-amode="staff">Not balok</button><button type="button" data-amode="num">Not angka</button></div>
+      <label><input type="checkbox" class="tpOn"> 🎵 Tempo</label><select class="tpBpm" aria-label="Kecepatan tempo"></select>
+    </div>
+    <div class="agRow etFoot"><button class="sound agBack" id="etBack" type="button">◀ Kembali</button><p class="hint" id="etInfo"></p><button class="start agGo" id="etPlay" type="button">▶ Main</button></div>
   </div>
 
   <div class="astep agPage" id="arcS2" hidden>
@@ -3390,6 +3428,7 @@ body.playing:not(.mob):has(.play .board.vpOn) .muteBtn{bottom:auto;top:66px;righ
         <li>Pilih <b>Piano</b> atau <b>Gitar</b>, lalu <b>Not balok</b> atau <b>Not angka</b>.</li>
         <li>Tekan <b>PLAY</b>. Mainkan semua not sampai selesai. Berapa pun nilainya, karakter naik ke level berikutnya; nilai tiap level tercatat. Kalau A1–A9 (satu huruf) semuanya 100, kamu dapat <b>PERFECT</b> dan skor huruf itu ×2.</li>
       </ol>
+      <p class="etHelp"><b>🎼 Etude</b>: satu pola pendek yang berganti setiap hari. Mainkan 10× dengan tangan kanan, lalu 10× dengan tangan kiri (gitar: oktaf rendah, lalu oktaf tinggi). Kalau ada yang salah, terus saja sampai 10×. Tangan yang 10× tanpa salah membuka <b>babak bonus</b>: tiap not benar bernilai 10, dan satu kesalahan mengakhiri permainan. Skor terbaik hari itu masuk ke skor Arcade.</p>
       <p>Level naik dari A1 sampai Z9 dan makin sulit. Tombol <b>Ganti level</b> dipakai untuk pindah level.</p>
     </div></details>
     <details class="helpitem"><summary>Partitur (menulis dan MIDI)</summary><div class="hb">
@@ -5988,7 +6027,8 @@ function prTab(sc){
 var autoT=0;
 function newRound(keep){
   clearTimeout(autoT); hideGrade(); hideHill(); tempoStop();
-  if(!keep){
+  if(pr.et) pr.score=etScore();
+  else if(!keep){
     if(pr.src==='score') pr.score=curScoreCopy();
     else if(pr.src==='arcade'){
       pr.score={title:'',ts:[4,4],clef:arcBass(pr.arcLetter)?'bass':'treble',key:0,notes:genArcade(pr.arcLetter,pr.arcSub)};
@@ -6147,7 +6187,7 @@ function tpCount(txt, word){
 }
 function tempoStop(){ tpCount(''); tp.run=false; tp.paused=false; cancelAnimationFrame(tp.raf); if(tp.geo && tp.geo.line && tp.geo.line.parentNode) tp.geo.line.parentNode.removeChild(tp.geo.line); tp.geo=null; }
 function tempoMaybeStart(){
-  if(!pr.tempoOn || !pr.playing || pr.done || tp.run || !pr.score || !pr.idx.length || pr.paused) return;
+  if(!pr.tempoOn || !pr.playing || pr.done || tp.run || !pr.score || !pr.idx.length || pr.paused || (pr.et && pr.ending)) return;
   if(!inputReady()) return;
   var b=0; tp.beat=[]; tp.win=[];
   pr.score.notes.forEach(function(n,i){ tp.beat[i]=b; tp.win[i]=Math.max(0.2,Math.min(0.45,0.6*n.d)); b+=n.d; });
@@ -6256,7 +6296,7 @@ function tempoLoop(now){
   if(now<tp.readyEnd){ tp.raf=requestAnimationFrame(tempoLoop); return; }   /* masih "Siap?" */
   var t=(now-tp.t0)/tp.beatMs, bi=Math.floor(t), changed=false;
   if(bi!==tp.lastInt){
-    tp.lastInt=bi; if(bi<=tp.end) tempoTick(((bi%4)+4)%4===0);
+    tp.lastInt=bi; if(bi<=tp.end) tempoTick(pr.et ? bi%2===0 : ((bi%4)+4)%4===0);
     if(bi<0) tpCount(String(-bi));
     else if(bi===0){ tpCount(''); pr.lastMsg=null; changed=true; }
   }
@@ -6269,7 +6309,7 @@ function tempoLoop(now){
   while(!pr.done && pr.pos<pr.idx.length){
     var ni=pr.idx[pr.pos];
     if(t>tp.beat[ni]+tp.win[ni]){
-      pr.tries++; pr.wrong++; prIds(ni).forEach(function(q){ pr.marks[q]='bad'; }); pr.got={}; pr.pos++; pr.missStreak=0; pr.lastMsg={t:'Terlewat! Bunyikan saat garis lewat.',c:'bad'}; changed=true;
+      pr.tries++; pr.wrong++; prIds(ni).forEach(function(q){ pr.marks[q]='bad'; }); etMiss(ni); pr.got={}; pr.pos++; pr.missStreak=0; pr.lastMsg={t:'Terlewat! Bunyikan saat garis lewat.',c:'bad'}; changed=true;
       /* Mode suara: not cepat (1/8, 1/16) yang sedikit terlambat masih boleh dihitung benar (keluhan Ferdi, Okt 2026:
          quaver sering dianggap terlambat padahal dipencet benar — deteksi suara butuh waktu, garis sudah lewat). */
       pr.lateMiss = (!(midi.lastT && now-midi.lastT<2500) && prN(ni) && prN(ni).d<=0.5 && pr.pos<pr.idx.length)
@@ -6278,7 +6318,7 @@ function tempoLoop(now){
       if(pr.pos>=pr.idx.length){ endRound(); break; }
     } else break;
   }
-  if(pr.ending && !pr.done && t>=tp.end) finishRound();   /* not terakhir sudah dimainkan: selesai setelah nilai nadanya habis */
+  if(pr.ending && !pr.done && t>=tp.end-etEarly()) finishRound();   /* not terakhir sudah dimainkan: selesai setelah nilai nadanya habis */
   if(pr.done){ renderPractice(); tempoStop(); return; }
   liteWatch(now);
   if(changed) renderPractice(); else tempoMove(t);
@@ -6400,7 +6440,7 @@ function practiceHit(m,exact){
          sesudahnya (dulu 7 pertama yang terlambat dihitung sebagai 7 kedua, lalu 7 kedua yang sungguhan dianggap salah — keluhan Ferdi, Okt 2026) */
       if(prPitches(lm.ni).some(mt)){
         pr.lateMiss=null; pr.wrong=Math.max(0,pr.wrong-1); pr.missStreak=0;
-        prIds(lm.ni).forEach(function(q){ pr.marks[q]='ok'; });
+        prIds(lm.ni).forEach(function(q){ pr.marks[q]='ok'; }); etHit(lm.ni,true);
         pr.flash={m:m,ok:true,t:performance.now()}; pr.lastMsg={t:'Benar! (sedikit terlambat)',c:'ok'};
         renderPractice(); return;
       }
@@ -6421,7 +6461,7 @@ function practiceHit(m,exact){
   if(ok){
     pr.got={};
     pr.tries++; pr.missStreak=0;
-    prIds(ni).forEach(function(q){ pr.marks[q]='ok'; }); pr.pos++;
+    prIds(ni).forEach(function(q){ pr.marks[q]='ok'; }); etHit(ni); pr.pos++;
     pr.lastMsg={t:'Benar!',c:'ok'};
     if(exact && holdStart(ni)) pr.lastMsg={t:'Benar! Tahan terus… ⏳',c:'ok'};
     if(pr.pos>=pr.idx.length) endRound();
@@ -6433,7 +6473,7 @@ function practiceHit(m,exact){
     pr.missStreak++;
     if(!exact && pr.missStreak<2) return;
     pr.tries++;
-    prIds(ni).forEach(function(q){ pr.marks[q]='bad'; }); pr.wrong++;
+    prIds(ni).forEach(function(q){ pr.marks[q]='bad'; }); etMiss(ni); pr.wrong++;
     var sk=pr.score.key||0, a = spellIn(m,sk);
     pr.lastMsg={t:'Belum tepat, yang terdengar: '+labelOf(m,a,sk),c:'bad'};
     pr.missStreak=0;
@@ -7266,7 +7306,7 @@ var MG={
 };
 /* Dipanggil saat soal Arcade baru siap: huruf dengan materi baru yang belum pernah dilihat pemain ini -> perkenalan dulu */
 function arcMaybeIntro(){
-  if(pr.src!=='arcade' || !pr.playing || aiOpen() || !arcIntroOk(pr.arcLetter)) return false;
+  if(pr.et || pr.src!=='arcade' || !pr.playing || aiOpen() || !arcIntroOk(pr.arcLetter)) return false;
   var p=activePlayer(), seen=(p && p.intro) || [];
   if(seen.indexOf(pr.arcLetter)>=0) return false;
   arcSetPl({intro:seen.concat([pr.arcLetter])});
@@ -7366,6 +7406,7 @@ function loadPlayers(){
     if(x.hb!==undefined) x.hb=Math.max(0,parseInt(x.hb,10)||0);
     if(x.spent!==undefined) x.spent=Math.min((Array.isArray(x.own)?x.own:[]).reduce(function(t,v){ return t+shopPrice(v); },0),Math.max(0,parseInt(x.spent,10)||0)); /* harga pernah 100.000: selisihnya kembali */
     if(x.own!==undefined) x.own=Array.isArray(x.own)?x.own.filter(function(v){ return !!shopItem(v); }):[];
+    if(x.et!==undefined && (!x.et || typeof x.et!=='object')) delete x.et;
     if(x.name!==undefined && typeof x.name!=='string') x.name='';
     return x;
   });
@@ -7505,6 +7546,7 @@ function hideHill(){
   var hp=$('#hperf'); if(hp) hp.hidden=true; var fw=$('#hfw'); if(fw){ cancelAnimationFrame(fwRaf); fw.width=fw.width; }
   var h=$('#phill'); if(h) h.hidden=true;
   cancelAnimationFrame(tallyRaf); var ty=$('#ptally'); if(ty && !ty.hidden){ ty.hidden=true; cancelAnimationFrame(fwRaf); }
+  var er=$('#petRes'); if(er && !er.hidden){ er.hidden=true; cancelAnimationFrame(fwRaf); }
   var pp=$('#pplay'); if(pp) pp.classList.remove('hillOn');
 }
 function arcRes(){ var r=activePlayer().res; return (r&&typeof r==='object')?r:{}; }
@@ -7512,7 +7554,7 @@ function d2Of(pl){ return SV_BARU && pl.d2 && typeof pl.d2==='object' ? pl.d2 : 
 function arcTotal(who){ var pl=who||activePlayer(), r=pl.res||{}, b=pl.bonus||{}, d=d2Of(pl), t=0, k; for(k in r) t+=(r[k]|0)*(b[Math.floor(+k/9)]?2:1)*(d[k]?2:1); return t+(pl.hb|0); }   /* hb = bonus tahan not panjang */
 var fmtNF=null; try{ fmtNF=new Intl.NumberFormat('id-ID'); }catch(e){}   /* dibuat sekali: toLocaleString membuatnya lagi tiap angka */
 function fmtScore(n){ return fmtNF ? fmtNF.format(Number(n)) : Number(n).toLocaleString('id-ID'); }
-function refreshTop(){ var e=$('#ptop'); if(!e) return; e.hidden=!(pr.playing && pr.src==='arcade'); $('#ptopV').textContent=fmtScore(arcTotal()); var pm=$('#ptopM'); if(pm) pm.hidden=scMul()<2; }
+function refreshTop(){ var e=$('#ptop'); if(!e) return; e.hidden=!(pr.playing && pr.src==='arcade'); $('#ptopV').textContent=fmtScore(pr.et ? pr.et.pts : arcTotal()); var pm=$('#ptopM'); if(pm) pm.hidden=scMul()<2; }
 /* Satu huruf (9 level) semuanya 100: beri bonus skor x2 untuk huruf itu (sekali saja). Mengembalikan {perfect,newBonus,letter} */
 function arcCheckPerfect(played){
   var L=Math.floor(played/9), l=loadPlayers(), id=activePlayer().id, out={perfect:false,newBonus:false,letter:L};
@@ -7632,6 +7674,7 @@ var stageShown='';
 function arcStageUI(){
   var sl=$('#pstageLbl'); if(!sl) return;
   if(pr.src!=='arcade'){ sl.hidden=true; stageShown=''; arcApplyScene(); return; }
+  if(pr.et){ etStageUI(); arcApplyScene(); return; }
   var L=pr.arcLetter, s=pr.arcSub, th=arcTheme(L), lab=ARC_LETTERS[L]+s, h='<span class="stIc" aria-hidden="true">'+th.ic+'</span><b>Stage '+lab+'</b><span class="stPips" aria-hidden="true">', i;
   for(i=1;i<=9;i++) h+='<i class="'+(i<s?'done':i===s?'cur':'')+'"></i>';
   sl.innerHTML=h+'</span>'; sl.hidden=false; sl.setAttribute('aria-label','Stage '+lab+', '+s+' dari 9');
@@ -7854,6 +7897,7 @@ function arcAfterHill(played,lock){
 var endT=0;
 function endRound(){
   if(pr.ending || pr.done) return;
+  if(pr.et && !(pr.tempoOn && tp.run)){ etLapEnd(); return; }   /* Etude tanpa Tempo: putaran berikutnya langsung */
   pr.ending=true; renderPractice();
   if(pr.tempoOn && tp.run) return;
   var ids=prIds(pr.idx[pr.idx.length-1]), d=0;
@@ -7863,6 +7907,7 @@ function endRound(){
   clearTimeout(endT); endT=setTimeout(whenPlaying(function(){ if(!pr.done){ finishRound(); renderPractice(); } }), Math.min(6000,d*60000/(pr.bpm||70)));
 }
 function finishRound(){
+  if(pr.et){ etLapEnd(); return; }
   if(arcStrict() && pr.wrong>0){ arcFail(); return; }
   /* hitungan BONUS tahan masih berjalan (not terakhir): nilai besar ditunda sampai hitungan selesai supaya terlihat */
   var hbw=hbUntil-performance.now();
@@ -8004,7 +8049,7 @@ function startPractice(){
    mesin yang sama, tetapi nilainya = 100 − 5 × jumlah pengulangan (latStrict, LAT_RETRY_PEN). */
 var LAT_RETRY_PEN=5;
 function latStrict(){ return pr.src!=='arcade' && pr.latMiss==='restart'; }
-function arcStrict(){ return pr.src==='arcade' ? pr.missMode==='restart' : pr.latMiss==='restart'; }
+function arcStrict(){ return pr.et ? pr.et.ph==='bonus' : pr.src==='arcade' ? pr.missMode==='restart' : pr.latMiss==='restart'; }
 function failSound(){
   if(sfxMuted()) return;
   try{
@@ -8019,6 +8064,7 @@ function failSound(){
 }
 function arcFail(){
   if(pr.failing || pr.done) return;
+  if(pr.et){ etOver(); return; }   /* babak bonus Etude: satu kesalahan = selesai */
   pr.failing=true; pr.holds=[]; holdFxClear(); pr.lateMiss=null; pr.pendFail=null; pr.ending=false; clearTimeout(endT); tempoStop();
   pr.retry=(pr.retry||1)+1;
   failSound();
@@ -8103,12 +8149,12 @@ function closePractice(fromPop){
   stageShown=''; { var bnn=$('#pstageBan'); if(bnn) bnn.hidden=true; $('#pplay').classList.remove('arc','hillOn','grading'); var scq=$('#pscene'); if(scq){ scq.innerHTML=''; scq.removeAttribute('data-th'); } }
   try{ if(mic.active) micStop(); }catch(e){ console.warn(e); }
   $('#pboardHome').appendChild($('#pboard'));
-  var wasArc=(pr.src==='arcade');
+  var wasArc=(pr.src==='arcade'), wasEt=!!pr.et; if(wasEt){ etSave(); pr.et=null; }
   try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){}
   try{ if(screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); }catch(e){}
   if(!fromPop){ try{ if(history.state && history.state.play){ nav.fromPlay=true; history.back(); } }catch(e){ nav.fromPlay=false; } }
   pr.lastMsg=null;
-  if(wasArc){ pr.src=pr.prevSrc||'random'; pr.score=null; syncPracticeOpts(); arc.step=4; arc.sub=null; if(app.tab==='arcade'){ goLandscape(); renderArcade(); } return; }
+  if(wasArc){ pr.src=pr.prevSrc||'random'; pr.score=null; syncPracticeOpts(); if(wasEt) arc.sub='etude'; else { arc.step=4; arc.sub=null; } if(app.tab==='arcade'){ goLandscape(); renderArcade(); } return; }
   renderPractice();
 }
 var shownMsg=null;
@@ -8391,7 +8437,8 @@ function bindPracticeOpts(){
   /* Mulai dari awal (diminta Ferdi, Okt 2026): soal yang SAMA diulang dari not pertama (nilai & tanda direset; Tempo: "Siap?" + 4 3 2 1 lagi) */
   $('#pqRe').addEventListener('click',function(){
     $('#pquit').hidden=true; pr.paused=false; pr.deferred=null; tp.paused=false;
-    newRound(true);
+    if(pr.et){ etSave(); pr.et=etNew(); }   /* Etude: seluruhnya dari awal, skor yang sudah didapat tetap dihitung */
+    newRound(true); refreshTop();
   });
   $('#pmidiGo').addEventListener('click',async function(){
     var m=$('#pmsg'); m.textContent='';
@@ -12841,6 +12888,7 @@ function renderArcade(){
   $('#pNewPl').hidden = lock || arc.sub!=='new';
   $('#agRenPg').hidden = lock || arc.sub!=='ren';
   $('#agShopPg').hidden = lock || arc.sub!=='shop'; $('#agShop').hidden = lock || !!arc.sub;
+  $('#agEtPg').hidden = lock || arc.sub!=='etude'; $('#agEtude').hidden = lock || !!arc.sub || !ET_BARU; $('#etDot').hidden = etToday().d===etDay();
   if(arc.sub==='shop') renderShop(); else shopHush();
   if(lock) return;
   if(!arc.sub) kbHide();
@@ -12855,6 +12903,7 @@ function renderArcade(){
   $('#agHero').innerHTML='<svg viewBox="-24 -80 48 86" aria-hidden="true">'+plrBody(a)+'</svg>';
   $('#agStar').textContent='⭐ '+fmtScore(arcTotal());
   if(arc.step===4 && !arc.sub) setTimeout(voicePrep,250);   /* suara dimuat di halaman siap main, bukan saat ▶ PLAY ditekan (ikut membuat awal stage tersendat) */
+  if(arc.sub==='etude') renderEtude();
   arcHist();
 }
 /* ===== Halaman Toko suara (lihat SHOP) ===== */
@@ -12945,6 +12994,125 @@ function bindShop(){
     else if(b.hasAttribute('data-use')) shopUse(b.getAttribute('data-use'));
     else shopBuy(b.getAttribute('data-buy'));
   });
+}
+/* ===== ETUDE HARIAN (diminta Ferdi, 26 Des 2026) =====
+   Satu pola 9 not per hari (sama untuk semua pemain, mulai & berakhir di do), dimainkan berputar tanpa berhenti:
+   10x tangan kanan, lalu 10x tangan kiri (gitar: oktaf rendah, lalu oktaf tinggi). Salah = terus jalan sampai 10x.
+   Tangan yang 10x tanpa salah masuk BABAK BONUS: tiap not benar ET_BONUS, satu kesalahan = permainan selesai.
+   Dua tangan bersih = bonus bergantian kanan lalu kiri. Putaran biasa: tiap not yang langsung benar ET_PTS.
+   Mesinnya layar berlatih Arcade (pr.src 'arcade') dengan pr.et = {day,ph,h,lap,pts,miss,bad,bonus,saved}.
+   Hanya skor TERBAIK tiap hari yang masuk skor Arcade (hb pemain), supaya harga di Toko tetap berarti.
+   Data pemain: x.et = {d: hari terakhir, best: skor terbaik hari itu, n: jumlah hari main}. Bolong sehari = tidak ada hukuman. */
+var ET_BARU=!/FerTuneApp\//.test(navigator.userAgent);   /* web dulu, aplikasi menunggu terkumpul 5 pembaruan (aturan Ferdi) */
+var ET_LAPS=10, ET_PTS=1, ET_BONUS=10, ET_DAY0=Date.UTC(2026,11,27)/864e5;
+var ETUDES=['123454321','132435421','121314151','135313531','543213531','123234531','154535251','134235421','534231321','142534231','345432121','124354321','153423121'];
+function etDay(){ var d=new Date(), p=function(n){ return (n<10?'0':'')+n; }; return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
+function etPat(day){ var n=ETUDES.length, k=Math.round(Date.parse(day+'T00:00:00Z')/864e5)-ET_DAY0; return ETUDES[((k%n)+n)%n]; }
+function etToday(){ return activePlayer().et||{d:'',best:0,n:0}; }
+function etHand(h){ return pr.inst==='guitar' ? ['Oktaf rendah','Oktaf tinggi'][h] : ['Tangan kanan','Tangan kiri'][h]; }
+/* h 0 = kanan (C4), 1 = kiri (C3); gitar 0 = C4 tertulis, 1 = C5 */
+function etNotes(day,h){
+  var lo=pr.inst==='guitar' ? (h?72:60) : (h?48:60);
+  return etPat(day).split('').map(function(c,i){ return {m:lo+[0,2,4,5,7][c-1],d:i===8?1:0.5,a:''}; }).concat([{m:null,d:1}]);
+}
+function etScore(){
+  var e=pr.et, sc={title:'',ts:[2,4],clef:'treble',key:0}, rest=function(){ return [{m:null,d:2},{m:null,d:2},{m:null,d:2}]; };
+  if(e.ph==='bonus' && e.h===2){
+    if(pr.inst==='guitar') sc.notes=etNotes(e.day,0).concat(etNotes(e.day,1));
+    else { sc.grand=true; sc.notes=etNotes(e.day,0).concat(rest()); sc.lh=rest().concat(etNotes(e.day,1)); }
+  } else { sc.notes=etNotes(e.day,e.h); if(pr.inst!=='guitar' && e.h===1) sc.clef='bass'; }
+  return sc;
+}
+/* Tempo: putaran berganti sedikit sebelum garis akhir (rehat penutup) supaya not pertama yang ditekan lebih awal tetap terhitung */
+function etEarly(){ return pr.et && !(pr.et.ph==='main' && pr.et.lap>=ET_LAPS-1) ? 0.6 : 0; }
+function etHit(ni,late){
+  var e=pr.et; if(!e) return;
+  if(late && e.miss[ni]){ delete e.miss[ni]; if(e.ph==='main') e.bad[e.h]--; }   /* mode suara: ternyata hanya sedikit terlambat */
+  if(e.miss[ni]) return;
+  if(e.ph==='bonus'){ e.bonus++; e.pts+=ET_BONUS; } else e.pts+=ET_PTS;
+  refreshTop();
+}
+function etMiss(ni){ var e=pr.et; if(!e || e.miss[ni]) return; e.miss[ni]=1; if(e.ph==='main') e.bad[e.h]++; }
+function etLapEnd(){
+  var e=pr.et; if(pr.done) return;
+  if(e.ph==='main') e.dirty.push(Object.keys(e.miss).length>0);
+  e.lap++; e.miss={};
+  if(e.ph==='main' && e.lap>=ET_LAPS){ etNext(); return; }
+  /* putaran berikutnya di partitur yang sama: garis tempo kembali ke depan tanpa hitungan ulang */
+  if(pr.tempoOn && tp.run){ tp.t0+=tp.end*tp.beatMs; tp.lastInt=-1; }
+  pr.pos=0; pr.marks={}; pr.sparked={}; pr.got={}; pr.ending=false; pr.lateMiss=null; pr.pendFail=null; pr.missStreak=0; pr.wrong=0;
+  pr.lastMsg={t: e.ph==='bonus' ? 'BONUS! Putaran '+(e.lap+1) : 'Putaran '+(e.lap+1)+' dari '+ET_LAPS, c:''};
+  etStageUI(); renderPractice();
+}
+/* 10 putaran satu tangan selesai -> tangan berikutnya, babak bonus, atau hasil */
+function etNext(){
+  var e=pr.et, ok=function(h){ return !e.bad[h]; };
+  pr.ending=true; tempoStop(); etStageUI(); renderPractice();
+  if(e.h===0){ e.h=1; e.lap=0; e.dirty=[]; etBan(etHand(1).toUpperCase(), (ok(0)?'✨ '+etHand(0)+' tanpa salah! ':'')+'Sekarang '+ET_LAPS+'×'); return; }
+  if(!ok(0) && !ok(1)){ autoT=setTimeout(whenPlaying(etOver),500); return; }
+  e.ph='bonus'; e.lap=0; e.dirty=[]; e.h=ok(0)&&ok(1) ? 2 : ok(0) ? 0 : 1;
+  if(!sfxMuted()) try{ var c=ac(), t=c.currentTime; [60,64,67,72,76].forEach(function(m,k){ pluck(m,t+k*.08,.8,null,.5); }); }catch(x){}
+  etBan('BABAK BONUS!', (e.h===2 ? etHand(0)+' lalu '+etHand(1).toLowerCase() : etHand(e.h))+' · tiap not +'+ET_BONUS+' · 1 kesalahan = selesai');
+}
+function etBan(a,b){
+  var bn=$('#pstageBan'); bn.innerHTML='<b>'+a+'</b><small>'+b+'</small>'; bn.style.animationDuration='2.4s'; bn.hidden=false;
+  clearTimeout(etBan.t); etBan.t=setTimeout(function(){ bn.hidden=true; bn.style.animationDuration=''; },2400);
+  autoT=setTimeout(whenPlaying(function(){ if(pr.playing && pr.et) newRound(); }),2400);
+}
+function etStageUI(){
+  var e=pr.et, sl=$('#pstageLbl'), i, h='<span class="stIc" aria-hidden="true">'+(e.ph==='bonus'?'🌟':'🎼')+'</span><b>'+(e.ph==='bonus' ? 'Bonus '+(e.lap+1) : etHand(e.h))+'</b>';
+  if(e.ph==='main'){ h+='<span class="stPips" aria-hidden="true">'; for(i=0;i<ET_LAPS;i++) h+='<i class="'+(i<e.lap?(e.dirty[i]?'miss':'done'):i===e.lap?'cur':'')+'"></i>'; h+='</span>'; }
+  sl.innerHTML=h; sl.hidden=false; sl.setAttribute('aria-label',e.ph==='bonus' ? 'Babak bonus, putaran '+(e.lap+1) : etHand(e.h)+', putaran '+(e.lap+1)+' dari '+ET_LAPS);
+}
+/* hanya selisih di atas skor terbaik hari itu yang ditambahkan; aman dipanggil berkali-kali */
+function etSave(){
+  var e=pr.et, o=etToday(), same=o.d===e.day, best=same ? o.best|0 : 0, add=Math.max(0,e.pts*scMul()-best);   /* karakter 3D: skor Etude ×2, sama dengan bonus tahan */
+  if(e.saved || !e.pts) return 0;
+  e.saved=true;
+  arcSetPl({hb:(activePlayer().hb|0)+add, et:{d:e.day,best:best+add,n:(o.n|0)+(same?0:1)}});
+  return add;
+}
+function etOver(){
+  var e=pr.et; if(!e || pr.done) return;
+  pr.done=true; pr.ending=false; clearTimeout(endT); tempoStop(); vpAllUp();
+  if(e.ph==='bonus'){ failSound(); try{ if(navigator.vibrate) navigator.vibrate([60,40,90]); }catch(x){} }
+  renderPractice();
+  autoT=setTimeout(whenPlaying(function(){ if(pr.playing && pr.et===e) etResult(); }), e.ph==='bonus'?1300:300);
+}
+function etResult(){
+  var e=pr.et, add=etSave(), best=etToday().best|0, th=arcTheme(pr.arcLetter), box=$('#petRes'), few=e.bad[0]<=e.bad[1]?0:1, mul=scMul();
+  box.style.background='linear-gradient('+th.sky[0]+','+th.sky[1]+')'; box.classList.toggle('dk',!!th.dark);
+  $('#petT').textContent = e.ph==='bonus' ? 'Hebat, masuk babak bonus! 🌟' : 'Etude selesai! 🎼';
+  $('#petRow').innerHTML=[0,1].map(function(h){ return '<div class="'+(e.bad[h]?'':'ok')+'"><small>'+etHand(h)+'</small><b>'+(e.bad[h]?e.bad[h]+' salah':'✨ Bersih')+'</b></div>'; }).join('')+
+    '<div class="'+(e.ph==='bonus'?'ok':'')+'"><small>Babak bonus</small><b>'+(e.ph==='bonus'?e.bonus+' not × '+ET_BONUS:'🔒')+'</b></div>';
+  $('#petV').textContent=fmtScore(e.pts*mul); $('#petX2').hidden=mul<2;
+  $('#petMsg').textContent = (mul>1 ? 'Skor ×2 dari '+k3Item(k3Skin()).name+'. ' : '')+(add ? '+'+fmtScore(add)+' masuk ke skor Arcade.' : 'Terbaik hari ini tetap '+fmtScore(best)+'.')+
+    (e.ph==='bonus' ? '' : ' '+etHand(few)+' tinggal '+e.bad[few]+' kesalahan lagi menuju babak bonus.');
+  box.hidden=false; $('#pplay').classList.add('hillOn');
+  if(e.ph==='bonus' && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) fireworks($('#petFw'),6,['#FF6FA8','#FFD23F','#4ED8A0','#4AB3FF','#A78BFA','#fff']);
+  if(!sfxMuted()) try{ var c=ac(), t=c.currentTime; [60,64,67,72].forEach(function(m,k){ pluck(m,t+k*.05,1.1,null,.5); }); }catch(x){}
+}
+function etNew(){ return {day:etDay(),ph:'main',h:0,lap:0,pts:0,bonus:0,miss:{},bad:[0,0],dirty:[],saved:false}; }
+function renderEtude(){
+  var o=etToday(), day=etDay(), host=$('#etPrev'), sc={title:'',ts:[2,4],clef:'treble',key:0,notes:etNotes(day,0)}, w=host.clientWidth;
+  drawScore.force=clamp(Math.min(w/440,innerWidth/360,innerHeight/360),0.8,1.6);   /* sisi terpendek: layar tegak diputar 90° */
+  try{ drawScore(host,sc,app.mode,function(){ return ''; }); }finally{ drawScore.force=0; }
+  $('#etSteps').innerHTML='<li>1. '+etHand(0)+'<small>'+ET_LAPS+' kali berputar</small></li><li>2. '+etHand(1)+'<small>'+ET_LAPS+' kali berputar</small></li>'+
+    '<li>3. Babak bonus 🌟<small>Terbuka kalau '+ET_LAPS+'× tanpa salah. Tiap not +'+ET_BONUS+', 1 kesalahan = selesai.</small></li>';
+  $('#etInfo').textContent = (o.d===day ? 'Terbaik hari ini ⭐ '+fmtScore(o.best|0) : 'Belum dimainkan hari ini')+(o.n ? ' · sudah '+o.n+' hari main' : '');
+}
+function startEtude(){
+  if(pr.playing) return;
+  pr.et=etNew(); pr.prevSrc = pr.src==='arcade' ? 'random' : pr.src; pr.src='arcade';
+  pr.score=null; startPractice(); refreshTop();
+}
+function bindEtude(){
+  $('#agEtude').addEventListener('click',function(){ arc.sub='etude'; renderArcade(); setTimeout(voicePrep,250); });
+  $('#etBack').addEventListener('click',navStep(function(){ arc.sub=null; renderArcade(); }));
+  $('#etPlay').addEventListener('click',startEtude);
+  $('#petRe').addEventListener('click',function(){ if(!pr.et) return; pr.et=etNew(); newRound(); refreshTop(); });
+  $('#petOk').addEventListener('click',function(){ closePractice(); });
+  if(!ET_BARU) $$('.etHelp').forEach(function(x){ x.hidden=true; });
 }
 /* pemilih level Arcade (kotak huruf A–Z + stage 1–9) — pengganti <select> bawaan browser */
 function renderLvPick(){
@@ -13042,7 +13210,7 @@ function bindArcade(){
   $('#arcNext2').addEventListener('click',function(){ arcGo(3); });
   $('#arcNext3').addEventListener('click',function(){ arcGo(4); });
   $('#arcPlay').addEventListener('click',startArcade);
-  bindShop();
+  bindShop(); bindEtude();
   /* animasi tekan + bunyi untuk semua tombol di layar game */
   $('#tab-arcade').addEventListener('pointerdown',function(e){
     var el=e.target.closest('button, label.chk'); if(!el || el.disabled) return;
