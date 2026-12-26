@@ -400,3 +400,9 @@ Tombol resmi Google (Google Identity Services, `#acctGsi`) + `signInWithIdToken`
 ## Karakter Arcade berambut panjang (26 Des 2026, diminta Ferdi: "rambutnya pendek semua, buat ada yang rambutnya panjang")
 - `CHARS[].long`: Dina `lurus` (terurai + bando), Mimi `kuncir` (ekor kuda), Luna `ombak` (bergelombang + pita); Raka & Bagas tetap pendek. Digambar `charHair(c)` → [belakang kepala, depan wajah], dipakai `charBody` sehingga semua tempat ikut (pilih karakter, siap main, gunung). `id`/`look` tidak berubah, jadi pemain lama aman. Rambut (`.hhair`) berayun saat mendaki. Tetap di dalam viewBox `-24 -80 48 86`.
 - Sejak 26 Des 2026 (`fertune-v270`) juga menyala di aplikasi Capacitor (syarat `RP_BARU` dibuang, izin Ferdi).
+
+## Perbaikan sesudah uji menyeluruh 2.0.16 (26 Des 2026, `fertune-v271`, menyala di web & aplikasi)
+- **String**: sambungan loop dihaluskan (`xf:0.3`, `eq:1` = peleburan sama-keras) supaya tidak "tek" saat nada ditahan; awal gesekan yang pelan dilewati (`skipSlow` → `b.ftOff`, `V.att` 0,03 dtk) supaya tidak telat. `hi:96` karena berkas `string/99.mp3` ternyata kosong (hening).
+- **Akor tidak pecah**: `softOut` (WaveShaper sesudah `masterOut`, di bawah 80% bunyi tidak diubah, tanpa jeda) + Suara awal & Terompet dikecilkan sedikit per nada yang sudah berbunyi (`synthOn`). JANGAN memakai DynamicsCompressor (menambah jeda).
+- **Tersendat di awal stage & saat nilai muncul**: `startArcade` tidak lagi menggambar soal dua kali (`pr.noDraw`), animasi "STAGE A2" mulai sesudah partitur tergambar, suara dimuat di halaman siap main, dan perayaan nilai dicicil (`gradeSoon`, `applause` per 7 tepukan). Simulasi CPU 6x: ±347 → ±195 ms dan ±220 → ±107 ms.
+- **SKOR ×2**: `.pgrade.x2` mengecilkan angka nilai dan menaikkan semuanya setinggi kartu `#psum`, supaya papan tidak menutupi tulisan hasil.
