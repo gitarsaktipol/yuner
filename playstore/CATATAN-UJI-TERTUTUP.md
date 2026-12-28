@@ -179,3 +179,21 @@ untuk piano, sehingga layar Arcade tetap muat satu layar. Cara menilai nada tida
 > notation (tablature existed only in the score editor). When Guitar is selected, every exercise and arcade level now shows a
 > TAB staff (string and fret numbers) under the notes, both in the preview and on the playing screen, with a "Guitar TAB"
 > toggle (on by default). Note detection and scoring were not changed.
+
+---
+
+## 8. Perbaikan masuk dan daftar akun (28 Des 2026)
+
+**Masukan penguji:** "Gabisa masuk" (21 sampai 25 Nov 2026, tanpa keterangan HP atau versi). Sebab laporan itu sendiri TIDAK
+terbukti; dua laporan pertama masuk sebelum akun diwajibkan. Pemeriksaannya menemukan tiga masalah lain yang nyata.
+
+**Perubahan (`fertune-v276`):**
+- HP dengan Chrome/WebView di bawah versi 85 dulu tidak bisa masuk sama sekali; sekarang bisa (diuji di simulasi mulai Chrome 70).
+- Daftar lewat email: petunjuk sesudah daftar diperbaiki, ditambah tombol "Saya sudah verifikasi" dan "Kirim ulang".
+- Masuk dengan Google yang batal sekarang menampilkan pesan.
+
+**Draf jawaban (Inggris):**
+> A tester reported being unable to get in, without device details. We could not reproduce that exact report, but reviewing the
+> whole sign-in flow uncovered three real problems, now fixed: sign-in did not work on devices with an outdated WebView
+> (below version 85), the instructions after email sign-up were misleading in the app (we added "I have verified" and
+> "Resend email" buttons), and a cancelled Google sign-in gave no feedback.
