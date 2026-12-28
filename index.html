@@ -281,6 +281,9 @@ body.lg-on>:not(.lgate){visibility:hidden!important}
 .acct .ahint{color:var(--muted);font-size:12px}
 .acct form[data-mode="in"] #acctName{display:none}
 .acct .amain{width:100%;padding:12px 14px;font-size:15px}
+.acct .aver{display:flex;gap:8px;flex-wrap:wrap}
+.acct .aver[hidden]{display:none}
+.acct .aver .abtn{flex:1 1 auto}
 .acct .aswitch{font-size:13px;color:var(--muted);text-align:center}
 .acct .linkbtn{border:0;background:none;padding:0;font:inherit;font-size:13px;font-weight:800;color:var(--brass);text-decoration:underline;cursor:pointer}
 .acct .agoogle{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:2px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:10px 14px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
@@ -3360,6 +3363,7 @@ body.playing:not(.mob):has(.play .board.vpOn) .muteBtn{bottom:auto;top:66px;righ
       <input class="txt" id="acctEmail" type="email" placeholder="Email" autocomplete="email" required>
       <input class="txt" id="acctPass" type="password" placeholder="Kata sandi" autocomplete="current-password" minlength="8" required>
       <div class="aerr" id="acctErr" role="alert"></div>
+      <div class="aver" id="acctVer" hidden><button class="abtn" id="acctVerOk" type="button">✅ Saya sudah verifikasi</button><button class="abtn" id="acctVerRe" type="button">✉️ Kirim ulang</button></div>
       <button class="abtn amain" id="acctIn" type="submit">Masuk</button>
       <div class="aswitch"><span id="acctSwT">Belum punya akun?</span> <button class="linkbtn" id="acctSw" type="button">Daftar di sini</button></div>
       <div class="aswitch" id="acctForgotRow"><button class="linkbtn" id="acctForgot" type="button">Lupa kata sandi?</button></div>
@@ -4201,28 +4205,27 @@ var VOICE_ORDER=['nylon','steel','elec','piano','string','violin','flute','sax',
    Skor total (arcTotal) TIDAK berkurang; yang bisa dibelanjakan = arcTotal - spent (shopBal).
    Partitur & Pengaturan ikut dikunci (diputuskan Ferdi, 26 Des 2026; dulu string & suara lama gratis di sana): partitur yang
    sudah memakai suara terkunci berbunyi dengan suara lain, s.voice TIDAK dihapus, jadi kembali sendiri sesudah dibeli. */
-var SV_BARU=!/FerTuneApp\//.test(navigator.userAgent);   /* enam suara tambahan: web dulu, aplikasi menunggu terkumpul 5 pembaruan (aturan Ferdi) */
 var SHOP_PRICE=10000, SHOP=[
   {v:'string',name:'String',sub:'biola & cello'},
   {v:'synth',name:'Suara awal',sub:'suara pertama FerTune'},
   {v:'trumpet',name:'Terompet',sub:'trumpet'},
-  {v:'gamelan',name:'Gamelan',sub:'saron, nada do re mi',baru:1,svg:'<path d="M5 45h54l-5 9H10z" fill="#A9542F"/><path d="M5 45h54v3H5z" fill="#C96F42"/><g fill="#F2B632" stroke="#B97A12" stroke-width="1.4"><rect x="7" y="22" width="7.6" height="24" rx="2.4"/><rect x="16.2" y="24" width="7.6" height="21" rx="2.4"/><rect x="25.4" y="26" width="7.6" height="18" rx="2.4"/><rect x="34.6" y="28" width="7.6" height="16" rx="2.4"/><rect x="43.8" y="30" width="7.6" height="14" rx="2.4"/></g><path d="M58 8 40 22" stroke="#8A4B2A" stroke-width="3" stroke-linecap="round"/><rect x="32" y="17" width="13" height="8" rx="3" transform="rotate(-38 38 21)" fill="#C96F42"/>'},
-  {v:'bell',name:'Bell',sub:'lonceng kecil',baru:1},
-  {v:'violin',name:'Biola',sub:'satu biola',baru:1},
-  {v:'flute',name:'Flute',sub:'suling logam',baru:1,svg:'<g transform="rotate(-32 32 32)"><rect x="2" y="28" width="60" height="8" rx="4" fill="#A9B7D6" stroke="#6F7FA8" stroke-width="1.4"/><path d="M17 28v8" stroke="#6F7FA8" stroke-width="1.6"/><ellipse cx="10" cy="31" rx="3" ry="1.8" fill="#4B5A85"/><g fill="#E9EFFC" stroke="#6F7FA8" stroke-width="1.2"><circle cx="26" cy="31" r="2.7"/><circle cx="33" cy="31" r="2.7"/><circle cx="40" cy="31" r="2.7"/><circle cx="47" cy="31" r="2.7"/><circle cx="54" cy="31" r="2.7"/></g></g>'},
-  {v:'sax',name:'Saksofon',sub:'alto sax',baru:1},
-  {v:'organ',name:'Organ',sub:'organ pipa',baru:1}
-].filter(function(x){ return !x.baru || SV_BARU; });
+  {v:'gamelan',name:'Gamelan',sub:'saron, nada do re mi',svg:'<path d="M5 45h54l-5 9H10z" fill="#A9542F"/><path d="M5 45h54v3H5z" fill="#C96F42"/><g fill="#F2B632" stroke="#B97A12" stroke-width="1.4"><rect x="7" y="22" width="7.6" height="24" rx="2.4"/><rect x="16.2" y="24" width="7.6" height="21" rx="2.4"/><rect x="25.4" y="26" width="7.6" height="18" rx="2.4"/><rect x="34.6" y="28" width="7.6" height="16" rx="2.4"/><rect x="43.8" y="30" width="7.6" height="14" rx="2.4"/></g><path d="M58 8 40 22" stroke="#8A4B2A" stroke-width="3" stroke-linecap="round"/><rect x="32" y="17" width="13" height="8" rx="3" transform="rotate(-38 38 21)" fill="#C96F42"/>'},
+  {v:'bell',name:'Bell',sub:'lonceng kecil'},
+  {v:'violin',name:'Biola',sub:'satu biola'},
+  {v:'flute',name:'Flute',sub:'suling logam',svg:'<g transform="rotate(-32 32 32)"><rect x="2" y="28" width="60" height="8" rx="4" fill="#A9B7D6" stroke="#6F7FA8" stroke-width="1.4"/><path d="M17 28v8" stroke="#6F7FA8" stroke-width="1.6"/><ellipse cx="10" cy="31" rx="3" ry="1.8" fill="#4B5A85"/><g fill="#E9EFFC" stroke="#6F7FA8" stroke-width="1.2"><circle cx="26" cy="31" r="2.7"/><circle cx="33" cy="31" r="2.7"/><circle cx="40" cy="31" r="2.7"/><circle cx="47" cy="31" r="2.7"/><circle cx="54" cy="31" r="2.7"/></g></g>'},
+  {v:'sax',name:'Saksofon',sub:'alto sax'},
+  {v:'organ',name:'Organ',sub:'organ pipa'}
+];
 var SHOP_FREE=['nylon','steel','elec','piano'];   /* selain ini harus dibeli dulu (atau belum ada di versi ini) */
 /* ===== Karakter 3D (diminta Ferdi, 26 Des 2026) =====
    Tampilan pengganti untuk karakter yang sedang dipakai: x.own memuat 'k3siswi' / 'k3siswa', x.skin = yang dipakai ('' = biasa).
    Level, nilai, dan skor TETAP milik karakter yang sama, jadi berganti tampilan tidak menghilangkan kemajuan.
    Selama dipakai, semua skor yang DIDAPAT x2 (skor lama tidak ikut): x.d2[k]=1 = nilai stage k didapat dengan karakter 3D,
-   bonus tahan & SKOR ×2 langsung dikali saat ditambahkan ke hb (scMul). Web dulu (SV_BARU). */
+   bonus tahan & SKOR ×2 langsung dikali saat ditambahkan ke hb (scMul). */
 var K3_PRICE=20000, K3=[
   {v:'k3siswi',name:'Melodi',sub:'gitar kecil',img:'karakter/siswi.webp'},
   {v:'k3siswa',name:'Irama',sub:'suling bambu',img:'karakter/siswa.webp'}
-].filter(function(){ return SV_BARU; });
+];
 var K3_W=141, K3_H=256, k3st={}, k3n=0;
 function k3Item(v){ return K3.filter(function(x){ return x.v===v; })[0]||null; }
 function k3Skin(p){ p=p||activePlayer(); return p.skin && k3Item(p.skin) && shopOwn(p.skin,p) ? p.skin : ''; }
@@ -4393,7 +4396,7 @@ function voiceOpts(sel,withDef){
   var h=withDef ? '<option value="">'+withDef+'</option>' : '';
   VOICE_ORDER.forEach(function(k){
     var open=voiceOpen(k); if(!open && !shopItem(k)) return;
-    h+='<option value="'+k+'"'+(open?'':' disabled')+'>'+(open?'':'🔒 ')+VOICES[k].ic+' '+VOICES[k].name+(open?'':' (beli di Arcade › '+(SV_BARU?'Toko':'Toko suara')+')')+'</option>';
+    h+='<option value="'+k+'"'+(open?'':' disabled')+'>'+(open?'':'🔒 ')+VOICES[k].ic+' '+VOICES[k].name+(open?'':' (beli di Arcade › Toko)')+'</option>';
   });
   if(sel._vxH!==h){ sel.innerHTML=h; sel._vxH=h; }
 }
@@ -7511,7 +7514,7 @@ function bindPlayers(){
   $('#pDelPl').addEventListener('click',function(){
     var l=loadPlayers(); if(l.length<=1) return;
     var a=activePlayer();
-    if(!confirm('Hapus pemain "'+charName()+'"? Level dan nilainya'+((a.own||[]).length?(SV_BARU?', juga suara dan karakter 3D yang sudah dibeli,':', juga suara yang sudah dibeli,'):'')+' ikut terhapus.')) return;
+    if(!confirm('Hapus pemain "'+charName()+'"? Level dan nilainya'+((a.own||[]).length?', juga suara dan karakter 3D yang sudah dibeli,':'')+' ikut terhapus.')) return;
     l=l.filter(function(x){ return x.id!==a.id; }); savePlayers(l);
     store.set('yg.arcActive',String(l[0].id)); pr.arcLetter=l[0].letter; pr.arcSub=l[0].sub; arcSave();
     buildChars(); syncPracticeOpts(); shopSync();
@@ -7550,7 +7553,7 @@ function hideHill(){
   var pp=$('#pplay'); if(pp) pp.classList.remove('hillOn');
 }
 function arcRes(){ var r=activePlayer().res; return (r&&typeof r==='object')?r:{}; }
-function d2Of(pl){ return SV_BARU && pl.d2 && typeof pl.d2==='object' ? pl.d2 : {}; }   /* stage yang nilainya didapat dengan karakter 3D */
+function d2Of(pl){ return pl.d2 && typeof pl.d2==='object' ? pl.d2 : {}; }   /* stage yang nilainya didapat dengan karakter 3D */
 function arcTotal(who){ var pl=who||activePlayer(), r=pl.res||{}, b=pl.bonus||{}, d=d2Of(pl), t=0, k; for(k in r) t+=(r[k]|0)*(b[Math.floor(+k/9)]?2:1)*(d[k]?2:1); return t+(pl.hb|0); }   /* hb = bonus tahan not panjang */
 var fmtNF=null; try{ fmtNF=new Intl.NumberFormat('id-ID'); }catch(e){}   /* dibuat sekali: toLocaleString membuatnya lagi tiap angka */
 function fmtScore(n){ return fmtNF ? fmtNF.format(Number(n)) : Number(n).toLocaleString('id-ID'); }
@@ -8632,7 +8635,7 @@ function loadSb(){
       try{
         sb=window.supabase.createClient(CLOUD.url,CLOUD.key,{auth:{storageKey:CLOUD.storageKey,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
         res(sb);
-      }catch(e){ window._sbP=null; rej(e); }
+      }catch(e){ window._sbP=null; rej(window.supabase?e:new Error('ft_old_browser')); }   /* berkas termuat tapi tak bisa dijalankan = Chrome/WebView terlalu lama */
     };
     el.onerror=function(){ window._sbP=null; rej(new Error('offline')); };
     document.head.appendChild(el);
@@ -8681,7 +8684,7 @@ function authFromUrl(){
   var show=function(t){ setTimeout(function(){ try{ setOpen('acct'); }catch(e){} acctNote={t:t,until:Date.now()+12000}; renderAcct(); setTimeout(renderAcct,12100); },300); };
   if(q.access_token && q.refresh_token){
     watchAuth().then(function(c){ return c.auth.setSession({access_token:q.access_token,refresh_token:q.refresh_token}); })
-      .then(function(r){ show(r&&r.error ? (q.type==='signup'?'Email terverifikasi. Silakan tekan Masuk dengan email & kata sandimu.':'Belum berhasil masuk. Coba lagi.') : (q.type==='signup'?'Email terverifikasi! Kamu sudah masuk. 🎉':'Berhasil masuk! 🎉')); },
+      .then(function(r){ show(r&&r.error ? (q.type==='signup'?'Email terverifikasi. Silakan tekan Masuk dengan email & kata sandimu.':'Belum berhasil masuk. Coba lagi.') : (q.type==='signup'?'Email terverifikasi! Kamu sudah masuk. 🎉 Kalau tadi mendaftar di aplikasi FerTune, kembali ke aplikasinya dan tekan "Saya sudah verifikasi".':'Berhasil masuk! 🎉')); },
             function(){ show('Email terverifikasi. Silakan tekan Masuk (cek internet).'); });
   } else {
     show(/expired/i.test(q.error_code||q.error_description||'') ? 'Link verifikasi sudah kedaluwarsa. Tekan Masuk → Daftar lagi untuk dikirimi link baru, atau coba Masuk.' : 'Link verifikasi tidak bisa dipakai. Coba Masuk dengan email & kata sandimu.');
@@ -8875,6 +8878,7 @@ function renderAcct(){
 }
 function authErr(e){
   var t=(e&&e.message)||'Gagal. Coba lagi.';
+  if(t==='ft_old_browser') return 'Chrome di HP ini terlalu lama untuk masuk akun. Buka Play Store, perbarui "Android System WebView" dan "Google Chrome", lalu buka FerTune lagi.';
   if(/invalid login|invalid_credentials/i.test(t)) return 'Email atau kata sandi salah. Lupa? Tekan "Lupa kata sandi?" di bawah.';
   if(/not confirmed|email_not_confirmed/i.test(t)) return 'Email ini belum diverifikasi. Buka email dari Gitar Sakti (cek juga folder Spam/Promosi) dan tekan link verifikasinya, lalu Masuk lagi.';
   if(/rate limit|too many|only request this after|over_email_send_rate/i.test(t)) return 'Terlalu banyak percobaan. Tunggu sekitar 1 menit, lalu coba lagi.';
@@ -8924,11 +8928,15 @@ function bindAcct(){
   $('#acctBtn').addEventListener('click',function(){
     if(sbUser){ watchAuth().then(function(c){ return c.auth.signOut({scope:'local'}); }).then(function(){ syncMsg=''; },function(){}); return; }
     var f=$('#acctForm'); f.hidden=!f.hidden; renderAcct();
-    if(!f.hidden){ watchAuth().catch(function(){ $('#acctErr').textContent='Tidak bisa terhubung. Cek internet.'; }); $('#acctEmail').focus(); }
+    if(!f.hidden){ watchAuth().catch(function(e){ $('#acctErr').textContent=authErr(e); }); $('#acctEmail').focus(); }
   });
   /* Form akun dua mode (diminta Ferdi, Nov 2026: mau masuk saja tidak perlu isi nama):
      data-mode="in" = Masuk (email + kata sandi), "up" = Daftar (+ nama opsional). Google tampil bila provider aktif. */
   var form=$('#acctForm');
+  /* Menunggu verifikasi email: link di email terbuka di Chrome, BUKAN di aplikasi Android, jadi aplikasi harus masuk sendiri
+     sesudahnya ("Saya sudah verifikasi" = masuk dengan email & kata sandi yang masih ada di kotak). */
+  function verShow(on){ var v=$('#acctVer'); v.hidden=!on; if(on && v.scrollIntoView) v.scrollIntoView({block:'nearest'}); }
+  function unconf(e){ return /not confirmed|email_not_confirmed/i.test(((e&&e.message)||'')+' '+((e&&e.code)||'')); }
   function setMode(m){
     form.setAttribute('data-mode',m); var up=m==='up';
     $('#acctIn').textContent=up?'Daftar akun baru':'Masuk';
@@ -8937,7 +8945,7 @@ function bindAcct(){
     $('#acctForgotRow').hidden=up;
     $('#acctPass').setAttribute('autocomplete',up?'new-password':'current-password');
     $('#acctPass').setAttribute('placeholder',up?'Buat kata sandi (min. 8 karakter)':'Kata sandi');
-    $('#acctErr').textContent='';
+    $('#acctErr').textContent=''; verShow(false);
   }
   $('#acctSw').addEventListener('click',function(){ setMode(form.getAttribute('data-mode')==='up'?'in':'up'); $('#acctEmail').focus(); });
   $('#acctForgot').addEventListener('click',function(){
@@ -9027,7 +9035,7 @@ function bindAcct(){
     },function(e){
       gsiBusy=false;
       var c=e&&e.code;
-      err.textContent = c==='cancel' ? '' : c==='noaccount' ? 'Belum ada akun Google di HP ini. Tambahkan dulu di Setelan HP › Akun, atau masuk dengan email.'
+      err.textContent = c==='cancel' ? 'Masuk dengan Google belum selesai. Coba lagi, atau masuk dengan email di bawah.' : c==='noaccount' ? 'Belum ada akun Google di HP ini. Tambahkan dulu di Setelan HP › Akun, atau masuk dengan email.'
         : 'Gagal masuk dengan Google. Coba lagi, atau masuk dengan email.'+(e&&e.message?' ('+e.message+')':'');
     });
   }
@@ -9050,13 +9058,26 @@ function bindAcct(){
       return up ? c.auth.signUp({email:email,password:pass,options:{data:{name:$('#acctName').value.trim()},emailRedirectTo:AUTH_BACK}})
                 : c.auth.signInWithPassword({email:email,password:pass});
     }).then(function(r){
-      if(r.error){ err.textContent=authErr(r.error); return; }
+      if(r.error){ err.textContent=authErr(r.error); verShow(unconf(r.error)); return; }
+      verShow(false);
       /* Supabase (verifikasi email aktif) TIDAK memberi error untuk email yang sudah terdaftar: user palsu tanpa identities. */
       if(up&&r.data&&r.data.user&&Array.isArray(r.data.user.identities)&&r.data.user.identities.length===0){ err.textContent='Email ini sudah terdaftar. Tekan "Masuk di sini" lalu masuk dengan kata sandimu (atau "Masuk dengan Google" kalau dulu daftar pakai Google).'; return; }
-      if(up&&!r.data.session){ err.textContent='Akun dibuat! Buka email dari Gitar Sakti dan tekan link verifikasinya — kamu akan kembali ke FerTune dan langsung masuk.'; return; }
+      if(up&&!r.data.session){ err.textContent='Akun dibuat! Buka email dari Gitar Sakti (cek juga folder Spam) dan tekan link verifikasinya. '+(window.FTNative?'Link itu terbuka di Chrome. Sesudah itu kembali ke aplikasi ini':'Kalau halaman ini belum masuk sendiri, kembali ke sini')+' dan tekan "Saya sudah verifikasi".'; verShow(true); return; }
       err.textContent=''; $('#acctPass').value=''; $('#acctForm').hidden=true;
     },function(e){ err.textContent=authErr(e); });
   }
+  $('#acctVerOk').addEventListener('click',function(){ go(false); });
+  $('#acctVerRe').addEventListener('click',function(){
+    var b=$('#acctVerRe'), err=$('#acctErr'), email=$('#acctEmail').value.trim().toLowerCase();
+    if(!email){ err.textContent='Tulis emailmu dulu di kotak Email.'; $('#acctEmail').focus(); return; }
+    b.disabled=true; err.textContent='Mengirim…';
+    var free=function(ms){ setTimeout(function(){ b.disabled=false; },ms); };
+    watchAuth().then(function(c){ return c.auth.resend({type:'signup',email:email,options:{emailRedirectTo:AUTH_BACK}}); })
+      .then(function(r){
+        if(r&&r.error){ err.textContent=authErr(r.error); free(5000); return; }
+        err.textContent='Email verifikasi dikirim ulang ke '+email+'. Cek juga folder Spam/Promosi. Bisa dikirim lagi sesudah 1 menit.'; free(60000);
+      },function(e){ err.textContent=authErr(e); free(0); });
+  });
   form.addEventListener('submit',function(e){ e.preventDefault(); go(form.getAttribute('data-mode')==='up'); });
 }
 /* =====================================================================
@@ -12888,7 +12909,7 @@ function renderArcade(){
   $('#pNewPl').hidden = lock || arc.sub!=='new';
   $('#agRenPg').hidden = lock || arc.sub!=='ren';
   $('#agShopPg').hidden = lock || arc.sub!=='shop'; $('#agShop').hidden = lock || !!arc.sub;
-  $('#agEtPg').hidden = lock || arc.sub!=='etude'; $('#agEtude').hidden = lock || !!arc.sub || !ET_BARU; $('#etDot').hidden = etToday().d===etDay();
+  $('#agEtPg').hidden = lock || arc.sub!=='etude'; $('#agEtude').hidden = lock || !!arc.sub; $('#etDot').hidden = etToday().d===etDay();
   if(arc.sub==='shop') renderShop(); else shopHush();
   if(lock) return;
   if(!arc.sub) kbHide();
@@ -12924,7 +12945,7 @@ function shopPlay(v){
   if(v==='synth') go(); else voiceLoad(v).then(function(ok){ if(ok) go(); else if(id===shop.n) shopSay('Suara belum bisa dimuat. Cek internet, lalu coba lagi.',true); });
 }
 function renderShop(){
-  $('#shopT').textContent=SV_BARU?'🛒 Toko':'🛒 Toko suara'; $('#shopT').hidden=SV_BARU; $('#shopTabs').hidden=!SV_BARU;
+  $('#shopT').hidden=true; $('#shopTabs').hidden=false;
   $$('#shopTabs button').forEach(function(b){ b.setAttribute('aria-selected',String(b.getAttribute('data-st')===shop.tab)); });
   $('#shopList').classList.toggle('k3',shop.tab==='k3');
   if(shop.tab==='k3'){ renderK3(); return; }
@@ -12983,7 +13004,7 @@ function shopBuy(v){
   shopSync();
 }
 function bindShop(){
-  if(SV_BARU) $('#agShop').textContent='🛒 Toko';
+  $('#agShop').textContent='🛒 Toko';
   $('#shopTabs').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b || b.getAttribute('data-st')===shop.tab) return; shop.tab=b.getAttribute('data-st'); shopHush(); shopSay(''); $('#shopList').scrollLeft=0; renderShop(); });
   $('#agShop').addEventListener('click',function(){ arc.sub='shop'; shopSay(''); renderArcade(); });
   $('#shopBack').addEventListener('click',navStep(function(){ arc.sub=null; renderArcade(); }));
@@ -13003,7 +13024,6 @@ function bindShop(){
    Mesinnya layar berlatih Arcade (pr.src 'arcade') dengan pr.et = {day,ph,h,lap,pts,miss,bad,bonus,saved}.
    Hanya skor TERBAIK tiap hari yang masuk skor Arcade (hb pemain), supaya harga di Toko tetap berarti.
    Data pemain: x.et = {d: hari terakhir, best: skor terbaik hari itu, n: jumlah hari main}. Bolong sehari = tidak ada hukuman. */
-var ET_BARU=!/FerTuneApp\//.test(navigator.userAgent);   /* web dulu, aplikasi menunggu terkumpul 5 pembaruan (aturan Ferdi) */
 var ET_LAPS=10, ET_PTS=1, ET_BONUS=10, ET_DAY0=Date.UTC(2026,11,27)/864e5;
 var ETUDES=['123454321','132435421','121314151','135313531','543213531','123234531','154535251','134235421','534231321','142534231','345432121','124354321','153423121'];
 function etDay(){ var d=new Date(), p=function(n){ return (n<10?'0':'')+n; }; return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
@@ -13112,7 +13132,6 @@ function bindEtude(){
   $('#etPlay').addEventListener('click',startEtude);
   $('#petRe').addEventListener('click',function(){ if(!pr.et) return; pr.et=etNew(); newRound(); refreshTop(); });
   $('#petOk').addEventListener('click',function(){ closePractice(); });
-  if(!ET_BARU) $$('.etHelp').forEach(function(x){ x.hidden=true; });
 }
 /* pemilih level Arcade (kotak huruf A–Z + stage 1–9) — pengganti <select> bawaan browser */
 function renderLvPick(){
