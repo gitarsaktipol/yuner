@@ -13760,10 +13760,11 @@ var mob={on:false,init:false,lst:1,ph:'home',formFrom:'home',rec:false,ly:false,
 function mobQ(){ return !!(window.matchMedia && matchMedia(MOB_Q).matches); }
 /* Tombol Partitur HP (diminta Ferdi, 23 Des 2026): Putar bulat di antara Naik & Turun, Oktaf di atas tuts piano, Hapus di ujung
    kanan baris tangan. */
-/* Hapus: di baris tangan kanan/kiri; partitur satu paranada tidak punya baris itu -> ujung kanan baris Urungkan/Ulangi */
+/* Hapus: di baris tangan kanan/kiri; partitur satu paranada (gitar, vokal) tidak punya baris itu -> ujung kanan baris jenis
+   not, supaya terlihat tanpa menggulir di HP tegak (29 Des 2026; dulu di baris Urungkan/Ulangi) */
 function mobDelPos(){
   if(!mob.moved.length) return;
-  var d=$('#sdelnote'), to=curScore().grand ? $('#shand') : $('#sundo').parentNode;
+  var d=$('#sdelnote'), to=curScore().grand ? $('#shand') : $('#sdur');
   if(d.parentNode!==to) to.appendChild(d);
 }
 function mobMove(on){
