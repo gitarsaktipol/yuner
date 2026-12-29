@@ -657,6 +657,7 @@ body.lg-on>.updGate{visibility:visible!important}
 .sv{display:block;color:var(--ink)}
 .sv text{fill:currentColor;font-family:'Bricolage Grotesque',system-ui,sans-serif}
 .sv .stf{stroke:var(--muted);stroke-width:1.2}
+.sv text.bnum{fill:var(--muted);pointer-events:none}
 .sv text.chd{fill:var(--brassDeep);font-family:'Bricolage Grotesque',system-ui,sans-serif}
 .sv.cetak text.chd{fill:var(--ink)}   /* tata letak cetak: cord sewarna not, seperti di PDF */
 .sv text.tabf{font-weight:800;stroke:var(--panel);stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
@@ -5641,6 +5642,9 @@ function drawScore(host,score,mode,stateFn,cursorAfter,editor){
             out+='<line class="bar" x1="'+(bx+4)+'" x2="'+(bx+4)+'" y1="'+by1+'" y2="'+by2+'" style="stroke-width:3.2"/>';
           }
         }
+        /* nomor birama sangat kecil di kiri atas tiap birama (diminta Ferdi, 29 Des 2026); hanya di editor. Birama yang diawali
+           tanda ganti sukat not angka: di atas tulisan sukatnya */
+        if(editor && p===0) out+='<text class="bnum" x="'+(x+2)+'" y="'+(num ? y0-26-(P.maxLift||0)-(barTsc(M.mIdx)?14:0) : y0-5)+'" font-size="9" font-weight="700">'+(M.mIdx+1)+'</text>';
         /* kamar 1 / kamar 2 (volta): kurung di atas sistem; birama berurutan dengan kamar sama = satu kurung */
         var vtN = p===0 ? barVT(M.mIdx) : 0;
         if(vtN){
@@ -8528,6 +8532,9 @@ var scores=[], curId=null, sel=-1, playing=false, playIdx=-1, playTimers=[], pla
 var smet = store.get('yg.smet','1')!=='0';   /* metronom saat Putar & Rekam (ketukan pembuka rekam selalu bunyi) */
 /* Piano 2 tangan: tangan yang sedang ditulis ('rh' = paranada atas, 'lh' = paranada bawah); playIdxL = not tangan kiri yang sedang diputar */
 var hand='rh', playIdxL=-1;
+/* Putar dijeda (diminta Ferdi, 29 Des 2026): {id,hand,sel,r,l,all} = not yang terakhir bunyi (r kanan, l kiri) tetap disorot
+   persis seperti saat diputar (tidak berkedip) sampai pemain memilih not lain / mengubah partitur */
+var pauseAt=null;
 /* Putar & Latih satu bagian saja (2 gitar / piano 2 tangan): '' = semua, 'rh' = atas (Gitar 1 / kanan), 'lh' = bawah (Gitar 2 / kiri) */
 var soloPart='';
 function partName(s,h){ return s && s.duo ? (h==='lh'?'Gitar 2':'Gitar 1') : (h==='lh'?'tangan kiri':'tangan kanan'); }
@@ -8640,7 +8647,7 @@ function syncQbar(){
   $$('#sqbar [data-q]').forEach(function(b){ var o=$('#'+b.getAttribute('data-q')); if(!o) return;
     b.disabled=o.disabled; if(o.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed',o.getAttribute('aria-pressed')); });
 }
-function saveScores(){ undoTrack(); trackChanges(); store.set('yg.scores',JSON.stringify(scores)); store.set('yg.curScore',curIsTrial()?lastRealId:curId); schedulePush(); }
+function saveScores(){ pauseAt=null; undoTrack(); trackChanges(); store.set('yg.scores',JSON.stringify(scores)); store.set('yg.curScore',curIsTrial()?lastRealId:curId); schedulePush(); }
 
 /* =====================================================================
    Akun & cloud (opsional). Akun = akun Gitar Sakti (Supabase). Tanpa login, semuanya
@@ -9564,15 +9571,17 @@ function renderScoreView(){
   if(!editing || selA>=EN.length) selA=-1;
   if(sel<0 || sel>=EN.length){ if(sel>=EN.length) sel=-1; editing=false; }
   /* bagian p: 0 = paranada atas / satu-satunya, 1 = tangan kiri; sorotan pilih/peringatan hanya di tangan yang sedang ditulis */
+  if(pauseAt && (playing || pauseAt.id!==s.id || pauseAt.hand!==hand || pauseAt.sel!==sel)) pauseAt=null;
   if(ord.on && ord.id!==s.id){ ord.on=false; ord.a=ord.b=-1; ord.act=''; document.body.classList.remove('ord-on'); }
   drawScore.ord = ord.on ? {a:ord.a,b:ord.b,act:ord.act,n:ordCount(s),hot:ord.hot} : null;
   drawEditorScore($('#sscore'),s,function(i,p){
     if(ord.on) return (p ? i===playIdxL : i===playIdx) ? 'cur' : '';
     if(p ? i===playIdxL : i===playIdx) return 'cur';
+    if(pauseAt && i===(p ? pauseAt.l : pauseAt.r)) return 'cur'+((advOn() && editing && (p||0)===eP && i===sel) ? ' ins' : '');
     if((p||0)!==eP) return '';
     /* Maju otomatis NYALA: garis merah di kanan not yang disorot = not baru disisipkan di situ */
-    return flashIdx[i] ? 'bad' : ((!playing && editing && i===sel) ? 'sel blink'+((advOn() && EN[i] && !rec.on) ? ' ins' : '') : (((!playing || lp.run) && inRange(i)) ? 'sel' : ''));
-  }, (playing || editing || ord.on) ? null : sel, !playing);
+    return flashIdx[i] ? 'bad' : ((!playing && editing && i===sel) ? 'sel'+(pauseAt ? '' : ' blink')+((advOn() && EN[i] && !rec.on) ? ' ins' : '') : (((!playing || lp.run) && inRange(i)) ? 'sel' : ''));
+  }, (playing || editing || ord.on) ? null : sel, true);   /* saat diputar tata letaknya SAMA dengan editor: Putar/jeda tidak menggeser tampilan */
   drawScore.ord=null; scKeepView=false;
   ordSync();
   $('#sempty').hidden = s.notes.length>0 || !!(s.grand && s.lh && s.lh.length);
@@ -10490,13 +10499,33 @@ function doDelRest(mode){
   }
   saveScores(); renderScoreView();
 }
-function stopPlay(){
+function stopPlay(quiet){
   playTimers.forEach(clearTimeout); playTimers=[];
   if(playGain){ try{playGain.disconnect();}catch(e){} playGain=null; }
   playMet=null;
   var wasLoop=!!(lp && lp.run); if(lp) lp.run=false;
-  playing=false; playIdx=-1; playIdxL=-1; renderScoreView();
+  playing=false; playIdx=-1; playIdxL=-1; if(quiet!==true) renderScoreView();
   if(wasLoop) loopStat();
+}
+/* Dijeda di tengah lagu: sorotan & posisi layar BERHENTI di not yang sedang dibunyikan (bukan kembali ke sorotan awal), kursor
+   edit ikut ke not itu supaya yang salah langsung bisa dikoreksi; Putar lagi = mulai dari not itu. Digambar sekali saja. */
+function pausePlayback(){
+  var s=curScore(), lh=(s.grand && hand==='lh'), r=playIdx, l=s.grand ? playIdxL : -1, ip=lh ? l : r, op=s.grand ? (lh ? r : l) : -1;
+  var run=!!(lp && lp.run), all=run && lp.all, block=run && !all && editing && selA>=0 && selA!==sel;
+  stopPlay(true);
+  if(r<0 && l<0){ renderScoreView(); return; }
+  if(!block){   /* ulang bagian: blok bagian sulit tetap terpilih */
+    if(ip<0){ setHand(lh ? 'rh' : 'lh',true); ip=op; }
+    var EN=edScore().notes;
+    while(ip>0 && tieFrom(EN,ip)) ip--;
+    if(ip>=0 && ip<EN.length){
+      selA=-1; sel=ip; editing=true; selUser=true;
+      pitchSel = EN[ip].m!==null ? pitchList(EN[ip]).length-1 : 0;
+      syncInputFromNote(EN[ip]);
+    }
+  }
+  pauseAt={id:s.id,hand:hand,sel:sel,r:r,l:l,all:all};
+  renderScoreView(); playFollow();
 }
 /* Saat Putar: tampilan ikut not yang sedang dibunyikan (diminta Ferdi, Okt 2026: dulu tetap di awal lagu padahal yang diputar
    sudah sampai bawah). Hanya menggulir kalau not itu keluar dari daerah yang terlihat (layar, atau papan partitur studio PC). */
@@ -10511,24 +10540,8 @@ function playFollow(){
 }
 function playScore(fromStart){
   if(fromStart===true && playing) stopPlay();   /* ⏮ Dari awal saat sedang memutar: langsung mulai lagi dari awal */
-  if(playing && lp && lp.run){ stopPlay(); return; }   /* ulang bagian: berhenti, blok bagian sulit tetap terpilih */
-  if(!playing && lp && lp.on){ loopPlay(); return; }
-  if(playing){
-    /* dihentikan di tengah lagu: sorotan BERHENTI di not yang sedang dibunyikan (bukan kembali ke sorotan awal),
-       supaya not yang salah langsung bisa dikoreksi; Putar lagi = mulai dari not itu */
-    var s0=curScore(), lh0=(s0.grand && hand==='lh'), ip=lh0 ? playIdxL : playIdx, op=s0.grand ? (lh0 ? playIdx : playIdxL) : -1;
-    stopPlay();
-    if(ip<0 && op>=0){ setHand(lh0 ? 'rh' : 'lh'); ip=op; }
-    var EN=edScore().notes;
-    while(ip>0 && tieFrom(EN,ip)) ip--;
-    if(ip>=0 && ip<EN.length){
-      selA=-1; sel=ip; editing=true; selUser=true;
-      pitchSel = EN[ip].m!==null ? pitchList(EN[ip]).length-1 : 0;
-      syncInputFromNote(EN[ip]); renderScoreView();
-      var g=$('#sscore .st-blink'); if(g && g.scrollIntoView) try{ g.scrollIntoView({block:'nearest'}); }catch(e){}
-    }
-    return;
-  }
+  if(playing){ pausePlayback(); return; }
+  if(lp && lp.on){ loopPlay(); return; }
   var s=curScore(), EN=edScore().notes, eP=(s.grand && hand==='lh') ? 1 : 0;
   var parts = s.grand ? [s.notes,s.lh||[]] : [s.notes];
   if(!parts.some(function(N){ return N.length; })) return;
@@ -10593,7 +10606,7 @@ function loopSave(){ store.set('yg.sloop',JSON.stringify({on:lp.on,prog:lp.prog,
 function loopRange(s){
   var EN=edScore().notes, bb=s.ts[0]*4/s.ts[1], r=rangeOf(), lo, hi, k, a=0, b=0;
   var tot=0; (s.grand ? [s.notes,s.lh||[]] : [s.notes]).forEach(function(N){ var x=0; N.forEach(function(n){ x+=n.d; }); tot=Math.max(tot,x); });
-  if(!r || !EN.length) return {a:0,b:tot,all:true};
+  if(!r || !EN.length || (pauseAt && pauseAt.all)) return {a:0,b:tot,all:true};   /* dijeda saat mengulang seluruh lagu: tetap seluruh lagu */
   lo=r[0]; hi=Math.min(r[1],EN.length-1);
   if(lo===hi){ var m=measureRange(EN,lo,bb); lo=m[0]; hi=m[1]; }
   while(lo>0 && tieFrom(EN,lo)) lo--;
@@ -11193,7 +11206,7 @@ function bindScore(){
       /* ketuk paranada (bukan not) di piano 2 tangan: pilih tangan itu, kursor ke akhir tangan itu */
       /* dicek dari posisi ketukan (bukan elemen yang diketuk), karena garis paranada/kunci menutupi latarnya */
       var hb=null; $$('#sscore .handbg').forEach(function(r){ var bx=r.getBoundingClientRect(); if(e.clientY>=bx.top && e.clientY<=bx.bottom && e.clientX>=bx.left && e.clientX<=bx.right) hb=r; });
-      if(hb && curScore().grand && !rec.on){
+      if(hb && curScore().grand && !rec.on && !playing){
         var hh=hb.getAttribute('data-hand');
         if(hh!==hand){
           /* paranada tangan lain: pilih not tangan itu yang paling dekat dengan titik ketukan (dulu kursor melompat ke AKHIR
@@ -11311,7 +11324,7 @@ function bindScore(){
       /* Esc: berhenti memutar/merekam, kalau tidak: lepas sorotan / pilih banyak (kursor kembali ke ujung lagu) */
       e.preventDefault();
       if(ord.on){ if(ord.act) ord.act=''; else if(ord.a>=0) ord.a=ord.b=-1; else { ordStop(); return; } renderScoreView(); return; }
-      if(rec.on) recStop(); else if(playing) stopPlay();
+      if(rec.on) recStop(); else if(playing) pausePlayback();
       else { if(multiSel) $('#smulti').click(); selectAt(-1); }
       return;
     }
@@ -13719,15 +13732,31 @@ function mobScRender(){
   $('#mscFormBack').hidden = mob.formFrom==='edit';
 }
 /* kertas partitur di HP: ukuran not tetap (tidak diperkecil untuk lagu panjang), tinggi kertas maks ±3 baris -> gulir di dalamnya */
+/* HP tegak (diminta Ferdi, 29 Des 2026): tinggi kertas supaya tuts piano, Tangan kanan/kiri + Hapus, dan jenis not tetap terlihat di atas
+   tombol sistem tanpa menggulir halaman. 0 = tidak berlaku (HP miring, mode Rekam, belum tampil). */
+function mobPaperRoom(host){
+  if(window.innerWidth>window.innerHeight || mob.rec) return 0;
+  var q=$('#sdur').getBoundingClientRect(), h=host.getBoundingClientRect();
+  if(!q.height || !h.height || q.bottom<h.bottom) return 0;
+  var iB=Math.max(0,(parseFloat(getComputedStyle($('.app')).paddingBottom)||24)-24);
+  return Math.floor((window.innerHeight||640)-iB-8-(h.top+window.scrollY)-(q.bottom-h.bottom));
+}
 function mobDrawPaper(host,s,fn,cur,ed){
-  var Wpx=Math.max(240,Math.floor(host.clientWidth||320)), sc = Wpx>600 ? Math.min(1.4,Wpx/520) : 1, st=host.scrollTop;
-  drawScore.force=sc; try{ drawScore(host,s,app.mode,fn,cur,ed); } finally { drawScore.force=0; }
+  var Wpx=Math.max(240,Math.floor(host.clientWidth||320)), sc = Wpx>600 ? Math.min(1.4,Wpx/520) : 1, st=host.scrollTop, room=mobPaperRoom(host);
+  var draw=function(){ drawScore.force=sc; try{ drawScore(host,s,app.mode,fn,cur,ed); } finally { drawScore.force=0; } };
+  draw();
+  /* piano 2 tangan / TAB di HP tegak: sedikit dikecilkan (paling kecil 0,8x) supaya dua baris utuh terlihat */
+  if(room && drawScore.lay && drawScore.lay.n>1){
+    var two=2*drawScore.lay.sysH*sc;
+    if(two>room && sc>0.8){ sc=Math.max(0.8,sc*room/two); draw(); }
+  }
   var svg=host.firstChild, L=drawScore.lay, h=svg ? parseFloat(svg.getAttribute('height'))||0 : 0;
   if(L && L.H && h){
     var k=h/L.H, lim=((L.n>3?0:L.head)+Math.min(3,L.n)*L.sysH+8)*k;
     var side=window.matchMedia && matchMedia('(orientation:landscape) and (max-height:600px) and (min-width:520px)').matches, bd=host.parentNode;
     /* HP miring: kertas setinggi kolom kiri (tuts piano ada di kolom kanan) */
     if(side && bd && bd.clientHeight>120) lim=Math.min(h,bd.clientHeight-16);
+    else if(room) lim=Math.min(lim, Math.max(room,Math.min(140,L.sysH*k)), L.sysH*k>150 ? (2*L.sysH+(L.n>2?0:L.head)+8)*k : 1e9);
     else lim=Math.min(lim,Math.max(170,(window.innerHeight||640)*0.5));
     host.style.maxHeight=Math.ceil(lim)+'px';
   }
@@ -13736,7 +13765,13 @@ function mobDrawPaper(host,s,fn,cur,ed){
   if(scKeepView){ scKeepView=false; c=null; }
   if(c && c.getBoundingClientRect && host.scrollHeight>host.clientHeight+2){
     var b=c.getBoundingClientRect(), r=host.getBoundingClientRect();
-    if(b.top<r.top+4 || b.bottom>r.bottom-4) host.scrollTop+= (b.top+b.bottom)/2-(r.top+r.bottom)/2;
+    if(b.top<r.top+4 || b.bottom>r.bottom-4){
+      var dy=(b.top+b.bottom)/2-r.top;
+      if(room && L && h){   /* HP tegak: baris yang dituju pas di atas kertas, jadi baris utuh yang terlihat (bukan potongan) */
+        var kk=h/L.H, si=clamp(Math.floor(((dy+host.scrollTop)/kk-L.head)/L.sysH),0,L.n-1);
+        host.scrollTop = si ? (L.head+si*L.sysH)*kk : 0;
+      } else host.scrollTop+= dy-(r.bottom-r.top)/2;
+    }
   }
 }
 function bindMobile(){
@@ -13765,9 +13800,9 @@ function bindMobile(){
   $$('#mscMode [data-mm]').forEach(function(b){ b.addEventListener('click',function(){
     var r=b.getAttribute('data-mm')==='rec';
     if(!r && rec.on) recStop();
-    mob.rec=r; mobScRender();
+    mob.rec=r; mobScRender(); if(!rec.on) renderScoreView();   /* tinggi kertas ikut tombol yang tampil */
   }); });
-  $('#mscLy').addEventListener('click',function(){ mob.ly=!mob.ly; mobScRender(); });
+  $('#mscLy').addEventListener('click',function(){ mob.ly=!mob.ly; mobScRender(); if(!rec.on) renderScoreView(); });
   $('#mscOrd').addEventListener('click',function(){ $('#sordBtn').click(); });
   $('#slyInfo').addEventListener('click',function(){ mob.lyi=!mob.lyi; mobScRender(); });
   $('#mscMore').addEventListener('click',function(){ mob.more=!mob.more; mobScRender(); });
