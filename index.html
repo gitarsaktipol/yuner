@@ -2576,8 +2576,7 @@ body.playing:not(.mob):has(.play .board.vpOn) .muteBtn{bottom:auto;top:66px;righ
   body.mob #custDurs b{white-space:normal;font-size:10px;text-align:center}
   body.mob #mscPanel .chip{font-size:12px;padding-left:4px;padding-right:4px}
 }
-/* ===== HP miring: Toko & langkah Latihan (29 Des 2026, keluhan Ferdi) =====
-   Hanya versi web dulu (html.hpb, lihat HP_BARU); di aplikasi menyala setelah terkumpul 5 pembaruan. */
+/* ===== HP miring: Toko & langkah Latihan (29 Des 2026, keluhan Ferdi) ===== */
 /* Toko: tab di bilah atas, skor di samping Kembali, gambar kartu mengisi SISA tinggi -> tombol Beli selalu utuh */
 .hpb .shopList{flex:1 1 auto;min-height:0;max-height:400px}
 .hpb .shopList.k3{grid-template-rows:minmax(0,1fr)}
@@ -13129,7 +13128,7 @@ function renderArcade(){
   $('#agRenPg').hidden = lock || arc.sub!=='ren';
   $('#agShopPg').hidden = lock || arc.sub!=='shop'; $('#agShop').hidden = lock || !!arc.sub;
   $('#agEtPg').hidden = lock || arc.sub!=='etude'; $('#agEtude').hidden = lock || !!arc.sub; $('#etDot').hidden = etToday().d===etDay();
-  if(HP_BARU){ $('#arcDots').hidden = arc.sub==='shop'; $('#shopTabs').hidden = arc.sub!=='shop'; }
+  $('#arcDots').hidden = arc.sub==='shop'; $('#shopTabs').hidden = arc.sub!=='shop';
   if(arc.sub==='shop') renderShop(); else shopHush();
   if(lock) return;
   if(!arc.sub) kbHide();
@@ -13148,15 +13147,12 @@ function renderArcade(){
   arcHist();
 }
 /* ===== Halaman Toko suara (lihat SHOP) ===== */
-/* tata letak HP miring yang baru: web dulu, menyala di aplikasi setelah terkumpul 5 pembaruan (menyalakan: HP_BARU=true) */
-var HP_BARU=!/FerTuneApp\//.test(navigator.userAgent);
-if(HP_BARU){
-  document.documentElement.classList.add('hpb');
-  $('#arcDots').after($('#shopTabs'));
-  (function(){ var d=document.createElement('div'); d.className='shopInfo'; $('#shopMsg').before(d); d.append($('#shopBal'),$('#shopMsg')); })();
-}
+/* tata letak HP miring (aturan CSS .hpb): tab toko di bilah atas, skor di samping Kembali */
+document.documentElement.classList.add('hpb');
+$('#arcDots').after($('#shopTabs'));
+(function(){ var d=document.createElement('div'); d.className='shopInfo'; $('#shopMsg').before(d); d.append($('#shopBal'),$('#shopMsg')); })();
 /* gambar kartu toko = SVG (emoji ditulis di dalamnya) supaya ukurannya mengikuti sisa tinggi kartu */
-function shopIc(h){ var g=/^</.test(h); return '<span class="shIc" aria-hidden="true">'+(g?'<svg viewBox="0 0 64 64">'+h+'</svg>':HP_BARU?'<svg viewBox="0 0 64 64"><text x="32" y="52" font-size="54" text-anchor="middle">'+h+'</text></svg>':h)+'</span>'; }
+function shopIc(h){ var g=/^</.test(h); return '<span class="shIc" aria-hidden="true">'+(g?'<svg viewBox="0 0 64 64">'+h+'</svg>':'<svg viewBox="0 0 64 64"><text x="32" y="52" font-size="54" text-anchor="middle">'+h+'</text></svg>')+'</span>'; }
 var shop={tab:'suara',ask:'',askT:0,t:[],keys:[],n:0};
 function shopHush(){ shop.n++; shop.t.forEach(clearTimeout); shop.t=[]; shop.keys.forEach(function(k){ synthOff(k); }); shop.keys=[]; shop.ask=''; clearTimeout(shop.askT); }
 function shopSay(t,bad){ var m=$('#shopMsg'); m.textContent=t||''; m.classList.toggle('bad',!!bad); }
