@@ -1726,6 +1726,14 @@ body.on-arcade .tabs,body.on-arcade .instCard{display:none!important}   /* seper
 .arcGame .chars.agChars button{flex:0 1 150px;max-width:170px;padding:clamp(6px,2vmin,12px) 6px;font-size:clamp(13px,4vmin,17px);border-radius:22px}
 .arcGame .chars.agChars button svg{max-width:none;width:auto;height:clamp(60px,26vmin,130px)}
 .arcGame .chars.agChars button[aria-pressed="true"]{transform:translateY(-6px) scale(1.04);transition:transform .25s var(--bounce)}
+/* lebih dari 5 karakter (maks. 30): satu baris digeser ke samping, kartu berikutnya mengintip di tepi; PC: kisi yang digulir ke bawah */
+#plCount{font-size:.55em;font-weight:700;color:var(--muted);vertical-align:middle;white-space:nowrap}
+.arcGame .chars.agChars.many{position:relative;justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:12px 6px 6px;margin:-12px 0 -6px;scrollbar-width:thin}
+.arcGame .chars.agChars.many button{flex:0 0 clamp(124px,18.2%,170px)}
+@media (min-width:900px) and (min-height:600px){
+  .arcGame .chars.agChars.many{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;overflow:hidden auto;min-height:0;padding:12px 10px 10px}
+  .arcGame .chars.agChars.many button{max-width:none}
+}
 .arcGame .bigopts{gap:clamp(12px,3vw,28px);max-width:720px;width:100%;margin:0 auto}
 .arcGame .bigopts button{padding:clamp(14px,6vmin,34px) 8px;font-size:clamp(18px,6vmin,28px);border-radius:30px}
 .arcGame .bigopts .bi{font-size:clamp(40px,17vmin,90px)}
@@ -2912,7 +2920,7 @@ body.playing:not(.mob):has(.play .board.vpOn) .muteBtn{bottom:auto;top:66px;righ
   <div class="agTop">
     <button class="agIco" id="agHome" type="button" aria-label="Keluar dari Arcade">🏠</button>
     <div class="adots" id="arcDots" aria-hidden="true"></div>
-    <div class="agTopR"><button class="agIco agShopBtn etGo" id="agEtude" type="button" hidden>🎼 Etude<i class="etDot" id="etDot" hidden></i></button><button class="agIco agShopBtn" id="agShop" type="button" hidden>🛒 Toko suara</button><div class="agStar" id="agStar">⭐ 0</div></div>
+    <div class="agTopR"><button class="agIco agShopBtn etGo" id="agEtude" type="button" hidden>🎼 Etude<i class="etDot" id="etDot" hidden></i></button><button class="agIco agShopBtn" id="agShop" type="button" hidden>🛒 Toko suara</button><div class="agStar" id="agStar" role="img">⭐ 0</div></div>
   </div>
   <div class="agPage card lockCard" id="arcLock" hidden>
     <div style="font-size:42px" aria-hidden="true">⭐</div>
@@ -2922,7 +2930,7 @@ body.playing:not(.mob):has(.play .board.vpOn) .muteBtn{bottom:auto;top:66px;righ
   </div>
 
   <div class="astep agPage" id="arcS1">
-    <h2 class="atitle">Pilih karakter</h2>
+    <h2 class="atitle">Pilih karakter <small id="plCount" hidden></small></h2>
     <div class="chars big agChars" id="pplayers" role="group" aria-label="Pilih karakter"></div>
     <div class="agRow">
       <button class="sound" id="pAddPl" type="button">+ Karakter baru</button>
@@ -3467,7 +3475,7 @@ body.playing:not(.mob):has(.play .board.vpOn) .muteBtn{bottom:auto;top:66px;righ
     </div></details>
     <details class="helpitem"><summary>Arcade</summary><div class="hb">
       <ol>
-        <li>Buka menu <b>Arcade</b>. Pilih karakter pemainmu (bisa sampai 5 pemain, masing-masing punya level sendiri).</li>
+        <li>Buka menu <b>Arcade</b>. Pilih karakter pemainmu (bisa sampai 30 karakter, geser ke samping untuk melihat semuanya; masing-masing punya level sendiri).</li>
         <li>Pilih <b>Piano</b> atau <b>Gitar</b>, lalu <b>Not balok</b> atau <b>Not angka</b>.</li>
         <li>Tekan <b>PLAY</b>. Mainkan semua not sampai selesai. Berapa pun nilainya, karakter naik ke level berikutnya; nilai tiap level tercatat. Kalau A1–A9 (satu huruf) semuanya 100, kamu dapat <b>PERFECT</b> dan skor huruf itu ×2.</li>
       </ol>
@@ -4239,9 +4247,9 @@ var VOICES={
 };
 var VOICE_ORDER=['nylon','steel','elec','piano','string','violin','flute','sax','trumpet','organ','bell','gamelan','synth'];
 /* ===== Toko suara (diminta Ferdi, 26 Des 2026) =====
-   Suara tambahan dibeli dengan skor Arcade yang terkumpul, SHOP_PRICE per suara, per karakter: x.own = daftar suara yang
+   Suara tambahan dibeli dengan skor Arcade yang terkumpul, SHOP_PRICE per suara (milik semua karakter, lihat shopUnion): x.own = daftar suara yang
    sudah dibeli, x.spent = skor yang sudah dibelanjakan, x.voice = suara yang dipakai di Arcade & Latihan ('' = bawaan).
-   Skor total (arcTotal) TIDAK berkurang; yang bisa dibelanjakan = arcTotal - spent (shopBal).
+   Skor tiap karakter (arcTotal) TIDAK berkurang; yang bisa dibelanjakan = saldo gabungan (shopBal).
    Partitur & Pengaturan ikut dikunci (diputuskan Ferdi, 26 Des 2026; dulu string & suara lama gratis di sana): partitur yang
    sudah memakai suara terkunci berbunyi dengan suara lain, s.voice TIDAK dihapus, jadi kembali sendiri sesudah dibeli. */
 var SHOP_PRICE=10000, SHOP=[
@@ -4267,7 +4275,7 @@ var K3_PRICE=20000, K3=[
 ];
 var K3_W=141, K3_H=256, k3st={}, k3n=0;
 function k3Item(v){ return K3.filter(function(x){ return x.v===v; })[0]||null; }
-function k3Skin(p){ p=p||activePlayer(); return p.skin && k3Item(p.skin) && shopOwn(p.skin,p) ? p.skin : ''; }
+function k3Skin(p){ p=p||activePlayer(); return p.skin && k3Item(p.skin) && shopOwn(p.skin) ? p.skin : ''; }
 function scMul(p){ return k3Skin(p) ? 2 : 1; }
 /* gambar dimuat dulu; selama belum ada (atau tanpa internet) karakter biasa yang digambar */
 function k3Load(v){
@@ -4289,10 +4297,18 @@ function plrBody(p,hill){
 }
 function shopItem(v){ return SHOP.filter(function(x){ return x.v===v; })[0]||k3Item(v); }
 function shopPrice(v){ return /^k3/.test(v) ? K3_PRICE : SHOP_PRICE; }
-function shopBal(p){ p=p||activePlayer(); return Math.max(0,arcTotal(p)-(p.spent|0)); }
-function shopOwn(v,p){ return ((p||activePlayer()).own||[]).indexOf(v)>=0; }
+/* Toko di LUAR karakter (diputuskan Ferdi, 29 Des 2026): belanja memakai skor gabungan semua karakter, barangnya milik semua
+   karakter di akun ini. Skor tiap karakter (arcTotal, acuan tiap siswa) TIDAK pernah berkurang karena belanja.
+   Catatannya tetap di data karakter (own/spent, seperti dulu) lalu digabung di sini, jadi pembelian lama langsung ikut;
+   barang yang dulu dibeli dua kali oleh dua karakter hanya dihitung sekali (selisihnya kembali). */
+function shopUnion(l){ var o=[]; l.forEach(function(x){ (x.own||[]).forEach(function(v){ if(o.indexOf(v)<0) o.push(v); }); }); return o; }
+function shopSpent(l){ return Math.min(l.reduce(function(n,x){ return n+(x.spent|0); },0),shopUnion(l).reduce(function(n,v){ return n+shopPrice(v); },0)); }
+function arcSum(l){ return (l||loadPlayers()).reduce(function(n,x){ return n+arcTotal(x); },0); }
+function shopBal(){ var l=loadPlayers(); return Math.max(0,arcSum(l)-shopSpent(l)); }
+function shopOwn(v){ return !!shopItem(v) && voiceOpen(v); }
+function shopBalTxt(){ return 'Saldo Toko dari semua karakter: <b>⭐ '+fmtScore(shopBal())+'</b>'; }
 /* suara yang dipakai karakter aktif di Arcade & Latihan, '' = bawaan (piano / gitar) */
-function shopVoice(){ var p=activePlayer(); return p.voice && shopOwn(p.voice,p) ? p.voice : ''; }
+function shopVoice(){ var p=activePlayer(); return p.voice && shopOwn(p.voice) ? p.voice : ''; }
 /* boleh dipilih di Partitur / Pengaturan? (dibeli oleh salah satu karakter di akun ini) */
 var shopMemo={raw:null,own:{}};   /* daftar suara milik akun ini; dibaca ulang hanya bila data karakter berubah */
 function voiceOpen(v){
@@ -7487,7 +7503,15 @@ function charBody(c){
     '<circle cx="1.5" cy="-57.5" r="1.9" fill="#3B3355"/><circle cx="8" cy="-57.5" r="1.9" fill="#3B3355"/><circle cx="2.1" cy="-58.2" r=".6" fill="#fff"/><circle cx="8.6" cy="-58.2" r=".6" fill="#fff"/>'+
     '<circle cx="-3" cy="-52.5" r="2.4" fill="#FF8FA3" opacity=".55"/><circle cx="10" cy="-52.5" r="2.2" fill="#FF8FA3" opacity=".55"/><path d="M2,-52.5 q3,3 6,0" fill="none" stroke="#3B3355" stroke-width="1.6" stroke-linecap="round"/>';
 }
-var newLook=0;
+var newLook=0, PL_MAX=30;   /* jumlah karakter per akun (diminta Ferdi, 29 Des 2026; dulu 5) */
+/* geser daftar secukupnya supaya karakter yang dipilih terlihat utuh (offset*, bukan getBoundingClientRect: layar bisa diputar 90°) */
+function plShow(){
+  var box=$('#pplayers'), b=box.querySelector('[aria-pressed="true"]'), g=26;
+  if(!b || !box.clientWidth || !box.classList.contains('many')) return;
+  var x=b.offsetLeft, y=b.offsetTop;
+  if(getComputedStyle(box).display!=='grid'){ if(x-g<box.scrollLeft) box.scrollLeft=x-g; else if(x+b.offsetWidth+g>box.scrollLeft+box.clientWidth) box.scrollLeft=x+b.offsetWidth+g-box.clientWidth; return; }
+  if(y-g<box.scrollTop) box.scrollTop=y-g; else if(y+b.offsetHeight+g>box.scrollTop+box.clientHeight) box.scrollTop=y+b.offsetHeight+g-box.clientHeight;
+}
 function buildChars(){
   /* daftar pemain */
   var l=loadPlayers(), act=activePlayer().id, box=$('#pplayers');
@@ -7496,15 +7520,18 @@ function buildChars(){
     return '<button type="button" data-p="'+x.id+'" aria-pressed="'+(x.id===act)+'"><svg viewBox="-24 -80 48 86" aria-hidden="true">'+plrBody(x)+'</svg>'+
            (x.name||c.name).replace(/[<&]/g,'')+'<small>Level '+ARC_LETTERS[x.letter]+x.sub+' · ⭐ '+fmtScore(arcTotal(x))+'</small></button>';
   }).join('');
-  /* skor di pojok = skor karakter yang sedang dipilih (dulu tidak ikut berganti saat pindah karakter) */
-  { var ags=$('#agStar'); if(ags) ags.textContent='⭐ '+fmtScore(arcTotal()); }
+  starSync();
   $$('#pplayers button').forEach(function(b){ b.addEventListener('click',function(){
     var id=parseInt(b.getAttribute('data-p'),10); if(id===activePlayer().id) return;
     store.set('yg.arcActive',String(id));
     var a=activePlayer(); pr.arcLetter=a.letter; pr.arcSub=a.sub;
     arcSave(); buildChars(); syncPracticeOpts();
   }); });
-  $('#pAddPl').disabled = l.length>=5; $('#pAddPl').textContent = l.length>=5 ? 'Penuh (maks. 5)' : '+ Karakter baru';
+  $('#pAddPl').disabled = l.length>=PL_MAX; $('#pAddPl').textContent = l.length>=PL_MAX ? 'Penuh (maks. '+PL_MAX+')' : '+ Karakter baru';
+  /* lebih dari 5: kartu tidak mengecil, daftarnya yang digeser (HP ke samping, PC ke bawah) */
+  box.classList.toggle('many',l.length>5);
+  $('#plCount').hidden = l.length<=5; $('#plCount').textContent = l.length+' dari '+PL_MAX;
+  plShow();
   $('#pDelPl').disabled = l.length<=1;
   $('#pcharName').value=charName();
   /* pilihan karakter untuk pemain baru */
@@ -7537,12 +7564,12 @@ function bindPlayers(){
   });
   $('#pcharName').addEventListener('change',buildChars);
   $('#pAddPl').addEventListener('click',function(){
-    if(loadPlayers().length>=5) return;
+    if(loadPlayers().length>=PL_MAX) return;
     newLook=0; $('#pnewName').value=CHARS[0].name; arc.sub='new'; renderArcade();
   });
   $('#pNewNo').addEventListener('click',navStep(function(){ arc.sub=null; renderArcade(); }));
   $('#pNewOk').addEventListener('click',function(){
-    var l=loadPlayers(); if(l.length>=5) return;
+    var l=loadPlayers(); if(l.length>=PL_MAX) return;
     nav.wantBack=true;
     var id=1; l.forEach(function(x){ if(x.id>=id) id=x.id+1; });
     l.push({id:id,name:($('#pnewName').value||'').trim()||CHARS[newLook].name,look:newLook,letter:0,sub:1,res:{}});
@@ -7553,8 +7580,13 @@ function bindPlayers(){
   $('#pDelPl').addEventListener('click',function(){
     var l=loadPlayers(); if(l.length<=1) return;
     var a=activePlayer();
-    if(!confirm('Hapus pemain "'+charName()+'"? Level dan nilainya'+((a.own||[]).length?', juga suara dan karakter 3D yang sudah dibeli,':'')+' ikut terhapus.')) return;
-    l=l.filter(function(x){ return x.id!==a.id; }); savePlayers(l);
+    var own=shopUnion(l), t=arcTotal(a), sp=Math.max(0,shopSpent(l)-t);
+    if(!confirm('Hapus karakter "'+charName()+'"? Level dan skornya (⭐ '+fmtScore(t)+') ikut terhapus.'+(own.length?' Suara dan karakter 3D yang sudah dibeli tetap ada.':''))) return;
+    l=l.filter(function(x){ return x.id!==a.id; });
+    /* barang di Toko milik semua karakter: catatannya dipindah ke karakter pertama. Belanja dianggap dibayar dulu dari skor
+       karakter yang dihapus, supaya sisa skor karakter lain tidak jadi minus */
+    if(own.length){ l.forEach(function(x){ delete x.own; delete x.spent; }); l[0].own=own; l[0].spent=sp; }
+    savePlayers(l);
     store.set('yg.arcActive',String(l[0].id)); pr.arcLetter=l[0].letter; pr.arcSub=l[0].sub; arcSave();
     buildChars(); syncPracticeOpts(); shopSync();
   });
@@ -7594,6 +7626,9 @@ function hideHill(){
 function arcRes(){ var r=activePlayer().res; return (r&&typeof r==='object')?r:{}; }
 function d2Of(pl){ return pl.d2 && typeof pl.d2==='object' ? pl.d2 : {}; }   /* stage yang nilainya didapat dengan karakter 3D */
 function arcTotal(who){ var pl=who||activePlayer(), r=pl.res||{}, b=pl.bonus||{}, d=d2Of(pl), t=0, k; for(k in r) t+=(r[k]|0)*(b[Math.floor(+k/9)]?2:1)*(d[k]?2:1); return t+(pl.hb|0); }   /* hb = bonus tahan not panjang */
+/* bintang di kanan atas menu Arcade = SALDO TOKO: skor semua karakter dikurangi yang sudah dibelanjakan (disetujui Ferdi,
+   29 Des 2026; dulu skor karakter yang dipilih). Skor tiap karakter ada di kartunya. */
+function starSync(){ var t=fmtScore(shopBal()), e=$('#agStar'); e.textContent='⭐ '+t; e.setAttribute('aria-label','Saldo Toko: '+t); }
 var fmtNF=null; try{ fmtNF=new Intl.NumberFormat('id-ID'); }catch(e){}   /* dibuat sekali: toLocaleString membuatnya lagi tiap angka */
 function fmtScore(n){ return fmtNF ? fmtNF.format(Number(n)) : Number(n).toLocaleString('id-ID'); }
 function refreshTop(){ var e=$('#ptop'); if(!e) return; e.hidden=!(pr.playing && pr.src==='arcade'); $('#ptopV').textContent=fmtScore(pr.et ? pr.et.pts : arcTotal()); var pm=$('#ptopM'); if(pm) pm.hidden=scMul()<2; }
@@ -12962,7 +12997,7 @@ function renderArcade(){
   var a=activePlayer();
   $('#arcSum').innerHTML='<b>'+charName().replace(/[<&]/g,'')+'</b><span>Level '+ARC_LETTERS[a.letter]+a.sub+'</span><span>'+(pr.inst==='guitar'?'🎸 Gitar':'🎹 Piano')+' · '+(app.mode==='num'?'Not angka':'Not balok')+'</span>'+(k3Skin(a)?'<span>⭐ Skor ×2 dari '+k3Item(k3Skin(a)).name+'</span>':'');
   $('#agHero').innerHTML='<svg viewBox="-24 -80 48 86" aria-hidden="true">'+plrBody(a)+'</svg>';
-  $('#agStar').textContent='⭐ '+fmtScore(arcTotal());
+  starSync();
   if(arc.step===4 && !arc.sub) setTimeout(voicePrep,250);   /* suara dimuat di halaman siap main, bukan saat ▶ PLAY ditekan (ikut membuat awal stage tersendat) */
   if(arc.sub==='etude') renderEtude();
   arcHist();
@@ -12998,12 +13033,12 @@ function renderShop(){
   $$('#shopTabs button').forEach(function(b){ b.setAttribute('aria-selected',String(b.getAttribute('data-st')===shop.tab)); });
   $('#shopList').classList.toggle('k3',shop.tab==='k3');
   if(shop.tab==='k3'){ renderK3(); return; }
-  var p=activePlayer(), bal=shopBal(p), use=shopVoice(), base=pr.inst==='guitar'?voiceGuitar():'piano';
-  $('#shopBal').innerHTML='Skor '+charName().replace(/[<&]/g,'')+' yang bisa dipakai: <b>⭐ '+fmtScore(bal)+'</b>'+(SHOP.length>3?'<span class="shMore"> · geser untuk suara lain ▶</span>':'');
+  var bal=shopBal(), use=shopVoice(), base=pr.inst==='guitar'?voiceGuitar():'piano';
+  $('#shopBal').innerHTML=shopBalTxt()+(SHOP.length>3?'<span class="shMore"> · geser untuk suara lain ▶</span>':'');
   var h='<div class="shopIt'+(use?'':' on')+'">'+shopIc(VOICES[base].ic)+'<b>Bawaan</b><small>'+(pr.inst==='guitar'?'gitar':'piano')+'</small><span class="shPr">Gratis</span>'+
     '<button class="sound" type="button" data-play="'+base+'" aria-label="Dengar suara bawaan">▶ Dengar</button><button class="start" type="button" data-use=""'+(use?'>Pakai':' disabled>✓ Dipakai')+'</button></div>';
   SHOP.forEach(function(x){
-    var own=shopOwn(x.v,p), on=use===x.v, can=bal>=SHOP_PRICE;
+    var own=shopOwn(x.v), on=use===x.v, can=bal>=SHOP_PRICE;
     h+='<div class="shopIt'+(on?' on':'')+(own||can?'':' lock')+'">'+shopIc(x.svg||VOICES[x.v].ic)+'<b>'+x.name+'</b><small>'+x.sub+'</small>'+
       (own ? '<span class="shPr">✓ Milikmu</span>' : '<span class="shPr">⭐ '+fmtScore(SHOP_PRICE)+'</span>')+
       '<button class="sound" type="button" data-play="'+x.v+'" aria-label="Dengar suara '+x.name+'">▶ Dengar</button>'+
@@ -13014,12 +13049,12 @@ function renderShop(){
 }
 /* tab Karakter 3D: tampilan biasa + K3 */
 function renderK3(){
-  var p=activePlayer(), bal=shopBal(p), use=k3Skin(p), can=bal>=K3_PRICE;
-  $('#shopBal').innerHTML='Skor '+charName().replace(/[<&]/g,'')+' yang bisa dipakai: <b>⭐ '+fmtScore(bal)+'</b> · karakter 3D = skor Arcade ×2';
+  var bal=shopBal(), use=k3Skin(), can=bal>=K3_PRICE;
+  $('#shopBal').innerHTML=shopBalTxt()+'<span class="shMore"> · karakter 3D = skor Arcade ×2</span>';
   function pic(inner){ return '<span class="shIc" aria-hidden="true">'+inner+'</span>'; }
   $('#shopList').innerHTML='<div class="shopIt'+(use?'':' on')+'">'+pic('<svg viewBox="-24 -80 48 86">'+charBody(charLook())+'</svg>')+'<b>Biasa</b><small>skor biasa</small><span class="shPr">Gratis</span>'+
     '<button class="start" type="button" data-skin=""'+(use?'>Pakai':' disabled>✓ Dipakai')+'</button></div>'+K3.map(function(x){
-    var own=shopOwn(x.v,p), on=use===x.v;
+    var own=shopOwn(x.v), on=use===x.v;
     return '<div class="shopIt'+(on?' on':'')+(own||can?'':' lock')+'">'+pic(k3Load(x.v)?'<svg viewBox="-24 -80 48 86">'+k3Body(x.v,-23.6,-79.5,.332)+'</svg>':'<span class="k3wait">🧗</span>')+'<b>'+x.name+'</b><small>'+x.sub+' · skor ×2</small>'+
       (own ? '<span class="shPr">✓ Milikmu</span>' : '<span class="shPr">⭐ '+fmtScore(K3_PRICE)+'</span>')+
       (own ? '<button class="start" type="button" data-skin="'+x.v+'"'+(on?' disabled>✓ Dipakai':'>Pakai')+'</button>'
@@ -13029,16 +13064,16 @@ function renderK3(){
 function k3Use(v){
   if(v && !shopOwn(v)) return;
   arcSetPl({skin:v}); shopHush(); renderShop();
-  shopSay(v ? k3Item(v).name+' dipakai. Semua skor Arcade sekarang ×2!' : 'Kembali ke karakter biasa. Skor yang sudah didapat tetap ada.');
+  shopSay(v ? k3Item(v).name+' dipakai '+charName()+'. Skor Arcade-nya sekarang ×2!' : 'Kembali ke karakter biasa. Skor yang sudah didapat tetap ada.');
 }
 function shopUse(v){
   if(v && !shopOwn(v)) return;
   arcSetPl({voice:v}); shopHush(); voicePrep(); renderShop();
-  shopSay(v ? shopItem(v).name+' dipakai di Arcade dan Latihan.' : 'Kembali ke suara bawaan.');
+  shopSay(v ? shopItem(v).name+' dipakai '+charName()+' di Arcade dan Latihan.' : 'Kembali ke suara bawaan.');
 }
 /* ketuk pertama = "Yakin beli?" (4 dtk), ketuk kedua = dibeli dan langsung dipakai */
 function shopBuy(v){
-  var x=shopItem(v), p=activePlayer(), bal=shopBal(p); if(!x || shopOwn(v,p)) return;
+  var x=shopItem(v), p=activePlayer(), bal=shopBal(); if(!x || shopOwn(v)) return;
   var cost=shopPrice(v), k3=!!k3Item(v);
   if(bal<cost){ shopSay('Skor belum cukup, kurang ⭐ '+fmtScore(cost-bal)+' lagi.',true); return; }
   if(shop.ask!==v){
@@ -13048,7 +13083,8 @@ function shopBuy(v){
   arcSetPl({own:(p.own||[]).concat(v),spent:(p.spent|0)+cost});
   if(!shopOwn(v)){ shopHush(); renderShop(); shopSay('Belum tersimpan, penyimpanan HP penuh. Skormu tidak berkurang.',true); return; }
   if(k3) k3Use(v); else shopUse(v);
-  shopSay('🎉 '+x.name+' jadi milikmu dan langsung dipakai!'+(k3?' Semua skor Arcade ×2.':''));
+  starSync();
+  shopSay('🎉 '+x.name+' dibeli untuk semua karakter, langsung dipakai '+charName()+(k3?' (skor ×2)':'')+'!');
   try{ confetti(); }catch(e){}
   shopSync();
 }
