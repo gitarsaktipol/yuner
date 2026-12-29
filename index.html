@@ -2175,7 +2175,7 @@ body.mob #tab-latih[data-lst="5"] #mlatNext{display:none}
 body.mob #tab-latih:not([data-lst="1"]) #pinst,body.mob #tab-latih:not([data-lst="1"]) #pinsthint,
 body.mob #tab-latih:not([data-lst="2"]) #pmodeSeg,body.mob #tab-latih:not([data-lst="3"]) #mlatSrc,
 body.mob #tab-latih:not([data-lst="4"]) #mlatScoreRow,body.mob #tab-latih:not([data-src="score"]) #mlatScoreRow,
-body.mob #tab-latih:is([data-lst="1"],[data-lst="2"],[data-lst="3"]) #pcfg,
+body.mob #tab-latih:is([data-lst="1"],[data-lst="2"],[data-lst="3"],[data-lst="5"]) #pcfg,
 body.mob #tab-latih:not([data-lst="5"]) #pdock{display:none !important}
 body.mob #pinst,body.mob #pmodeSeg{flex-direction:column;background:none;padding:0;gap:16px}
 body.mob #pinst button,body.mob #pmodeSeg button,.mPick button{
@@ -2201,17 +2201,6 @@ body.mob #pcfg{padding:12px 14px}
 body.mob #pcfg>summary,body.mob #pcfg label:has(#psrc){display:none}
 body.mob #pcfg>*:not(summary){margin-top:10px}
 body.mob #pcfg>:nth-child(2),body.mob #pcfg>:nth-child(3){margin-top:0}
-body.mob #tab-latih[data-lst="4"] #pcfg .tempoCard{display:none}
-body.mob #tab-latih[data-lst="5"] #pcfg>*:not(.tempoCard){display:none}
-/* HP miring: kartu Tempo langkah 5 dibuat berjajar supaya baris "Kalau salah" (Des 2026) tetap muat */
-@media (orientation:landscape) and (max-height:600px){
-  body.mob #tab-latih[data-lst="5"] .tempoCard{flex-direction:row;flex-wrap:wrap;gap:2px 16px;align-items:center;padding-top:6px;padding-bottom:6px}
-  body.mob #tab-latih[data-lst="5"] .tempoCard label:not(.chk){flex-direction:row;align-items:center;gap:8px}
-  body.mob #tab-latih[data-lst="5"] .tempoCard label.chk{padding:2px 0}
-  body.mob #tab-latih[data-lst="5"] .tempoCard label:not(.chk){order:2}   /* Kecepatan & Kalau salah sebaris di bawah centang */
-}
-body.mob #tab-latih[data-lst="5"] #pcfg{padding:4px;border:0;background:none;box-shadow:none}
-body.mob #tab-latih[data-lst="5"] #pcfg .tempoCard{margin-top:0}
 body.mob #tab-latih:not([data-src="random"]) :is(.pclefLbl,#pclefSeg,#pcfg>.grid){display:none}
 body.mob #pCustomOpts>*{margin-top:8px}
 body.mob #pCustomOpts .octLabel{margin:6px 0 2px}
@@ -2234,15 +2223,10 @@ body.mob #tab-latih .pdock.inflow{margin:0}
 body.mob #tab-latih{height:calc(var(--mVh,100vh) - var(--mBot,94px) - 84px)}
 body.mob #tab-latih>*{flex:none}
 body.mob #tab-latih #pcfg{flex:0 1 auto;min-height:0;overflow:auto}
-body.mob #tab-latih[data-lst="5"] #pcfg{flex:none;overflow:visible}
 body.mob #tab-latih .pdock.inflow{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px}
 body.mob #tab-latih .pdock #pboardHome{flex:1;min-height:0;display:flex;flex-direction:column}
 body.mob #tab-latih .pdock .board{flex:1;min-height:0;overflow:auto}
 body.mob #tab-latih .pdock #pgo{order:2;flex:none;padding:13px}
-body.mob #tab-latih[data-lst="5"] #pcfg .tempoCard{padding:8px 12px;gap:4px}
-body.mob #tab-latih[data-lst="5"] #pcfg .tempoCard label.chk{font-size:14px;padding:2px 0;line-height:1.25}
-body.mob #tab-latih[data-lst="5"] #pcfg .tempoCard label:not(.chk){flex-direction:row;align-items:center;gap:8px}
-body.mob #tab-latih[data-lst="5"] #pcfg .tempoCard select{flex:1;padding:6px 10px}
 body.mob #pCustomOpts>*{margin-top:6px}
 body.mob #pCustomOpts .octLabel{margin:4px 0 1px;font-size:11px}
 body.mob #custGrid button{padding:6px 0}
@@ -2514,12 +2498,11 @@ body.playing:not(.mob):has(.play .board.vpOn) .muteBtn{bottom:auto;top:66px;righ
   body.mob #mlatTop .mStepT{margin:0}
   body.mob :is(#mlatNav){bottom:calc(var(--mBot,54px) + 9px)}
   body.mob #pinst,body.mob #pmodeSeg,body.mob #mlatSrc{flex:1 1 auto !important;min-height:0;max-height:190px;margin-bottom:8px}
-  body.mob #tab-latih[data-lst="5"]:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto minmax(0,1fr);gap:6px 14px}
-  body.mob #tab-latih[data-lst="5"]>#mlatTop{grid-column:1/-1}
-  body.mob #tab-latih[data-lst="5"]>#pcfg{overflow:auto;padding:0 2px 6px;align-self:stretch}
-  body.mob #tab-latih[data-lst="5"] #pcfg .tempoCard{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:4px;padding:6px 10px}
-  body.mob #tab-latih[data-lst="5"] #pcfg .tempoCard label.chk{font-size:13px}
-  body.mob #tab-latih[data-lst="5"] #pcfg .tempoCard select{padding:4px 8px;min-width:0}
+  /* langkah 5: kiri ⚙️ Pengaturan, kanan pratinjau */
+  body.mob #tab-latih[data-lst="5"] .pdock.inflow{flex-direction:row;align-items:stretch;gap:14px;padding-bottom:4px}
+  body.mob #tab-latih[data-lst="5"] #pboardHome{flex:1.7 1 0;min-width:0}
+  body.mob #tab-latih[data-lst="5"] #lsetGo{flex:1 1 0;min-width:0;width:auto;flex-direction:column;justify-content:center;text-align:center;gap:4px}
+  body.mob #lsetGo .ic{font-size:clamp(30px,12vh,54px)}
   body.mob #tab-latih[data-lst="5"] #pgo{bottom:calc(var(--mBot,54px) + 9px);padding:9px 8px;font-size:15px}
 
   /* Partitur: halaman awal berjajar; dialog instrumen berjajar */
@@ -2630,6 +2613,54 @@ body.playing:not(.mob):has(.play .board.vpOn) .muteBtn{bottom:auto;top:66px;righ
   .hpb body.mob #tab-latih[data-lst="4"] #pcfg>.grid select{flex:1;min-width:0}
   .hpb body.mob #tab-latih[data-lst="4"] #pcfg select{padding-top:5px;padding-bottom:5px}
   .hpb body.mob #tab-latih[data-lst="4"] #pcfg label.chk{padding:2px 0}
+}
+/* ===== ⚙️ Pengaturan latihan (29 Des 2026) ===== */
+.lsGo{display:flex;align-items:center;gap:12px;width:100%;padding:10px 16px;border:2px solid var(--dLilac);border-radius:22px;background:var(--pLilac);box-shadow:0 4px 0 var(--dLilac);color:var(--ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lsGo:active{transform:translateY(2px);box-shadow:0 2px 0 var(--dLilac)}
+.lsGo .ic{font-size:28px;line-height:1.1}
+.lsGo .tx{min-width:0;display:block}
+.lsGo b{display:block;font-size:18px;font-weight:800}
+.lsGo small{display:block;font-size:13px;font-weight:600;line-height:1.35;color:var(--ink);opacity:.8}
+.pwBox.lsBox,body.mob .pwOv>.pwBox.lsBox{max-width:760px;display:flex;flex-direction:column;max-height:100%;padding:14px 16px 14px}
+.lsBox h2{flex:none;margin:0 0 8px}
+.lsBody{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;text-align:left;padding:2px 2px 8px}
+.lsCol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px}
+.lsBody h3{margin:0 0 6px;font-size:15px;font-weight:800}
+.lsBody small{display:block;font-size:12px;font-weight:600;color:var(--muted);line-height:1.25}
+.lsBody label.chk{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;padding:3px 0}
+.lsBody :is(label.chk,section)[hidden]{display:none}
+.lsBody label.chk input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--brass)}
+.lsZoom button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0;min-height:56px;padding:6px 2px;font-size:13px;color:var(--ink)}
+.lsZoom i{font-style:normal;font-weight:800;line-height:1;font-size:13px}
+.lsZoom [data-z="1"] i{font-size:18px}.lsZoom [data-z="2"] i{font-size:24px}.lsZoom [data-z="3"] i{font-size:31px}
+.lsZoom button[aria-pressed="true"],.lsMiss button[aria-pressed="true"]{background:var(--pPink);color:var(--ink);box-shadow:0 0 0 2px var(--brass)}
+.lsZoom+label{margin-top:6px}
+.lsMiss{display:flex;flex-direction:column;gap:7px}
+.lsMiss button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;padding:7px 14px;border:0;border-radius:16px;background:var(--track);color:var(--ink);font-size:14.5px;font-weight:700;text-align:left;cursor:pointer}
+.lsMiss small{flex:none;margin-left:auto}
+.lsMiss i{font-style:normal}
+.lsBpm{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;background:var(--track);border-radius:20px;padding:5px 8px}
+.lsBpm output{font-size:16px;font-weight:800}
+.lsBpm.off{opacity:.45}
+#lsVol .volN small{display:none}
+#lsVol .volRow{grid-template-columns:112px 1fr 46px;gap:10px;margin:0}
+.lsMute{margin:4px 0 0!important;font-size:12.5px!important}
+#lsetX{flex:none;margin-top:8px;padding:11px}
+.play .pqbox .lsMini{flex:0 0 auto;width:52px;padding:8px 0}
+@media (min-width:620px){ .lsBody{flex-direction:row;gap:22px} }
+/* layar pendek (HP miring): Selesai sebaris dengan judul, semua tinggi untuk isinya */
+@media (max-height:600px){ .lsBox{padding:8px 16px;position:relative} .lsBox h2{font-size:17px;margin:4px 130px 8px 0;text-align:left} #lsetX{position:absolute;top:7px;right:14px;width:auto;margin:0;padding:6px 18px;font-size:15px} .lsBody,.lsCol{row-gap:6px} .lsBody h3{margin-bottom:3px} .lsBody{padding-bottom:4px} .lsZoom button{min-height:50px;padding:4px 2px} .lsMiss{flex-direction:row;gap:6px} .lsMiss button{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:1px;min-height:52px;padding:4px 6px;font-size:13px;line-height:1.2;text-align:center} .lsMiss i{display:none} .lsMiss small{margin:0;font-size:11px} .lsBody label.chk{padding:0} .lsBpm{padding:2px 6px} .lsBpm .ctl{width:36px;height:36px} #lsVol .volRow input{height:30px} }
+/* layar berlatih yang diputar 90°: jendelanya ikut diputar */
+@media (orientation:portrait) and (pointer:coarse){
+  body.playing #lsetOv{inset:auto;top:0;left:0;width:100vh;height:100vw;transform-origin:top left;transform:rotate(90deg) translateY(-100%)}
+  body.playing #lsetOv .lsBody{flex-direction:row;gap:22px}
+  body.playing #lsetOv .lsMiss{flex-direction:row;gap:6px}
+  body.playing #lsetOv .lsMiss button{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:1px;padding:4px 6px;font-size:13px;line-height:1.2;text-align:center}
+  body.playing #lsetOv .lsMiss small{margin:0;font-size:11px}
+  body.playing #lsetOv .lsMiss i{display:none}
+  body.playing #lsetOv .lsBox{padding:8px 16px;position:relative}
+  body.playing #lsetOv h2{font-size:17px;margin:4px 130px 8px 0;text-align:left}
+  body.playing #lsetX{position:absolute;top:7px;right:14px;width:auto;margin:0;padding:6px 18px;font-size:15px}
 }
 </style>
 </head>
@@ -2758,6 +2789,7 @@ body.playing:not(.mob):has(.play .board.vpOn) .muteBtn{bottom:auto;top:66px;righ
 
   <div class="pdock" id="pdock" hidden>
   <button class="start" id="pgo" type="button">▶ Mulai berlatih</button>
+  <button class="lsGo" id="lsetGo" type="button"><span class="ic" aria-hidden="true">⚙️</span><span class="tx"><b>Pengaturan</b><small id="lsetSum"></small></span></button>
   <div id="pboardHome">
   <section class="board" id="pboard" aria-live="polite">
     <div class="scorehost" id="pscore"></div>
@@ -2806,7 +2838,6 @@ body.playing:not(.mob):has(.play .board.vpOn) .muteBtn{bottom:auto;top:66px;righ
     <label>Tangga nada
       <select id="pkey"></select>
     </label>
-    <div class="card tempoCard"><label class="chk"><input type="checkbox" class="tpOn"> 🎵 Tempo: garis berjalan, not harus dibunyikan saat garis lewat</label><label>Kecepatan<select class="tpBpm" aria-label="Kecepatan tempo"></select></label><label class="chk pkOpt"><input type="checkbox" class="pkOn"> 🎹 Tuts petunjuk: tuts piano yang harus ditekan menyala</label><label class="chk tabOpt" hidden><input type="checkbox" class="ptOn"> 🎸 TAB gitar: angka fret (senar &amp; fret) di bawah not</label><label>Kalau salah<select class="lpMiss" aria-label="Kalau salah"><option value="go">➡️ Tetap lanjut</option><option value="restart">🔁 Wajib ulang (−5 tiap ulang)</option><option value="back2">⏪ Mundur 2 birama (−5 tiap ulang)</option></select></label><button class="chip volGo" type="button">🎚️ Volume piano, efek, metronom</button></div>
     
     <label class="pclefLbl">Kunci</label>
     <div class="clefSeg" id="pclefSeg" role="group" aria-label="Kunci">
@@ -2873,7 +2904,7 @@ body.playing:not(.mob):has(.play .board.vpOn) .muteBtn{bottom:auto;top:66px;righ
   <div class="pstage" id="pstage"></div>
   <div class="hbOut" id="hbOut" aria-hidden="true"></div>
   <div class="phill" id="phill" hidden><svg id="phsvg" viewBox="0 0 800 340" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><div class="hscore" id="hscore"><span aria-hidden="true">⭐</span> <b id="hscoreV">0</b><i class="hbonus" id="hbonus" hidden>BONUS ×2</i></div><canvas class="hfw" id="hfw"></canvas><div class="hperf" id="hperf" hidden>PERFECT!</div><div class="hcap" id="hcap"></div><button class="start hgo" id="hgo" type="button">Lanjut ▶</button></div>
-  <div class="pquit" id="pquit" hidden role="alertdialog" aria-modal="true" aria-labelledby="pqT"><div class="pqbox"><h3 id="pqT">⏸ Permainan dijeda</h3><p>Lanjut main, ulang dari awal, atau keluar?</p><div class="row"><button class="sound" id="pqNo" type="button">▶ Lanjutkan</button><button class="sound" id="pqRe" type="button">↺ Mulai dari awal</button><button class="start" id="pqYes" type="button">Keluar</button></div></div></div>
+  <div class="pquit" id="pquit" hidden role="alertdialog" aria-modal="true" aria-labelledby="pqT"><div class="pqbox"><h3 id="pqT">⏸ Permainan dijeda</h3><p>Lanjut main, ulang dari awal, atau keluar?</p><div class="row"><button class="sound" id="pqNo" type="button">▶ Lanjutkan</button><button class="sound" id="pqRe" type="button">↺ Mulai dari awal</button><button class="sound lsMini" id="pqSet" type="button" aria-label="Pengaturan" title="Pengaturan">⚙️</button><button class="start" id="pqYes" type="button">Keluar</button></div></div></div>
   <div class="ptally" id="ptally" hidden><canvas class="ptlFw" id="ptlFw" aria-hidden="true"></canvas><h2 id="ptlT"></h2><div class="ptlRow" id="ptlRow"></div><div class="ptlSum" id="ptlSum"><span aria-hidden="true">⭐</span><span id="ptlV">0</span><i class="ptlX2" id="ptlX2" hidden>PERFECT ×2</i></div><p class="ptlTot" id="ptlTot"></p><button class="start ptlGo" id="ptlGo" type="button">Lanjut ▶</button></div>
   <div class="ptally" id="petRes" hidden><canvas class="ptlFw" id="petFw" aria-hidden="true"></canvas><h2 id="petT"></h2><div class="petRow" id="petRow"></div><div class="ptlSum"><span aria-hidden="true">⭐</span><span id="petV">0</span><i class="ptlX2" id="petX2" hidden>×2</i></div><p class="petMsg" id="petMsg"></p><div class="agRow"><button class="sound ptlGo" id="petRe" type="button">↺ Main lagi</button><button class="start ptlGo" id="petOk" type="button">Selesai ✓</button></div></div>
   <div class="pgrade" id="pgrade" hidden aria-hidden="true"><canvas id="pfw"></canvas><div class="gv" id="pgv"></div><div class="gm" id="pgm"></div><div class="gx2" id="pgx2" hidden></div></div>
@@ -3461,8 +3492,9 @@ body.playing:not(.mob):has(.play .board.vpOn) .muteBtn{bottom:auto;top:66px;righ
         <li>Mainkan not yang disorot. Nada dibaca lewat <b>mikrofon</b>, <b>kabel audio</b>, atau <b>keyboard MIDI</b>.</li>
         <li>Selesai satu soal, aplikasi menunjukkan hasilnya lalu otomatis pindah ke soal berikutnya.</li>
       </ol>
-      <p>Opsional: nyalakan <b>Mode Tempo</b> supaya ada garis berjalan, dan not harus dibunyikan tepat saat garis lewat.</p>
-      <p><b>Tuts petunjuk</b> (khusus Piano, bawaan menyala): keyboard kecil di bawah partitur. Tuts yang harus ditekan menyala biru, lalu berkedip hijau kalau benar atau merah kalau salah. Matikan lewat centang <b>🎹 Tuts petunjuk</b> di kartu Tempo kalau mau latihan membaca not tanpa bantuan.</p>
+      <p>Tombol <b>⚙️ Pengaturan</b> di atas Mulai berlatih berisi semuanya: <b>ukuran partitur</b> (Kecil sampai Terbesar), <b>kalau salah</b> (tetap lanjut, ulang dari awal, atau ulang 2 birama sebelumnya), <b>Tempo</b> dan kecepatannya, tuts petunjuk, dan <b>volume</b>. Di tengah latihan, tekan ✕ lalu ⚙️.</p>
+      <p>Opsional: nyalakan <b>Tempo</b> supaya ada garis berjalan, dan not harus dibunyikan tepat saat garis lewat.</p>
+      <p><b>Tuts petunjuk</b> (khusus Piano, bawaan menyala): keyboard kecil di bawah partitur. Tuts yang harus ditekan menyala biru, lalu berkedip hijau kalau benar atau merah kalau salah. Matikan lewat centang <b>🎹 Tuts petunjuk</b> di <b>⚙️ Pengaturan</b> kalau mau latihan membaca not tanpa bantuan.</p>
       <div class="tip">Mikrofon dan kabel audio membaca satu nada dalam satu waktu. Untuk banyak nada sekaligus (akor), pakai keyboard MIDI.</div>
     </div></details>
     <details class="helpitem"><summary>Arcade</summary><div class="hb">
@@ -3653,12 +3685,35 @@ body.playing:not(.mob):has(.play .board.vpOn) .muteBtn{bottom:auto;top:66px;righ
   </div>
 </div>
 
+<!-- Semua pengaturan berlatih di satu tempat (diminta Ferdi, 29 Des 2026): dibuka dari tombol ⚙️ sebelum Mulai berlatih & dari dialog jeda -->
+<div class="pwOv" id="lsetOv" hidden role="dialog" aria-modal="true" aria-labelledby="lsetT">
+  <div class="pwBox lsBox">
+    <h2 id="lsetT">⚙️ Pengaturan latihan</h2>
+    <div class="lsBody">
+      <div class="lsCol">
+        <section><h3 id="lsZT">🔍 Ukuran partitur</h3>
+          <div class="seg lsZoom" id="lsZoom" role="group" aria-labelledby="lsZT"><button type="button" data-z="0"><i>1</i>Kecil</button><button type="button" data-z="1"><i>1</i>Biasa</button><button type="button" data-z="2"><i>1</i>Besar</button><button type="button" data-z="3"><i>1</i>Terbesar</button></div>
+          <label class="chk tabOpt" hidden><input type="checkbox" class="ptOn"> <span>🎸 TAB gitar di bawah not<small>Matikan supaya not bisa lebih besar</small></span></label></section>
+        <section><h3 id="lsMT">❌ Kalau salah</h3>
+          <div class="lsMiss" id="lsMiss" role="group" aria-labelledby="lsMT"><button type="button" data-v="go">➡️ Tetap lanjut</button><button type="button" data-v="restart">🔁 Ulang dari awal<small>−5 tiap ulang</small></button><button type="button" data-v="back2"><span>⏪ Ulang 2 birama<i> sebelumnya</i></span><small>−5 tiap ulang</small></button></div></section>
+      </div>
+      <div class="lsCol">
+        <section><h3>🎵 Tempo</h3>
+          <label class="chk"><input type="checkbox" class="tpOn"> <span>Garis berjalan<small>Not dibunyikan saat garis lewat</small></span></label>
+          <div class="lsBpm" id="lsBpm"><button class="ctl" type="button" data-b="-5" aria-label="Lebih pelan">−</button><output id="lsBpmV" aria-live="polite"></output><button class="ctl" type="button" data-b="5" aria-label="Lebih cepat">+</button></div></section>
+        <section class="pkOpt"><label class="chk"><input type="checkbox" class="pkOn"> <span>🎹 Tuts petunjuk<small>Tuts piano yang harus ditekan menyala</small></span></label></section>
+        <section><h3>🎚️ Volume</h3><div id="lsVol"></div><p class="lsMute" id="lsMute" hidden>🔇 Semua suara FerTune sedang dimatikan. Nyalakan di Pengaturan → Tampilan.</p></section>
+      </div>
+    </div>
+    <button class="start" id="lsetX" type="button">✓ Selesai</button>
+  </div>
+</div>
 <div class="pwOv" id="volOv" hidden role="dialog" aria-modal="true" aria-labelledby="volT">
   <div class="pwBox volBox">
     <h2 id="volT">🎚️ Volume</h2>
-    <label class="volRow"><span class="volN">🎹 Piano<small>dan instrumen lain</small></span><input type="range" min="0" max="100" step="5" id="vol_nada" aria-label="Volume Piano"><output id="volv_nada">100%</output></label>
-    <label class="volRow"><span class="volN">✨ Efek<small>menang, kalah, tombol</small></span><input type="range" min="0" max="100" step="5" id="vol_efek" aria-label="Volume Efek"><output id="volv_efek">100%</output></label>
-    <label class="volRow"><span class="volN">🥁 Metronom<small>dan ketukan Tempo</small></span><input type="range" min="0" max="100" step="5" id="vol_met" aria-label="Volume Metronom"><output id="volv_met">100%</output></label>
+    <label class="volRow"><span class="volN">🎹 Piano<small>dan instrumen lain</small></span><input type="range" min="0" max="100" step="5" data-vk="nada" aria-label="Volume Piano"><output data-vo="nada">100%</output></label>
+    <label class="volRow"><span class="volN">✨ Efek<small>menang, kalah, tombol</small></span><input type="range" min="0" max="100" step="5" data-vk="efek" aria-label="Volume Efek"><output data-vo="efek">100%</output></label>
+    <label class="volRow"><span class="volN">🥁 Metronom<small>dan ketukan Tempo</small></span><input type="range" min="0" max="100" step="5" data-vk="met" aria-label="Volume Metronom"><output data-vo="met">100%</output></label>
     <p id="volMute" hidden>🔇 Semua suara FerTune sedang dimatikan. Nyalakan di Pengaturan → Tampilan.</p>
     <div class="row"><button class="sound" id="volRe" type="button">↺ Semula</button><button class="start" id="volX" type="button">✓ Selesai</button></div>
   </div>
@@ -4150,7 +4205,10 @@ function setVol(k,v){
   /* .value langsung: setTargetAtTime tidak diproses Chrome selama penguat sedang diam, jadi nada pertama sesudah 0% masih terdengar */
   volN.forEach(function(x){ if(x.k===k) try{ x.g.gain.value=volGain(k); }catch(e){} });
 }
-function volSync(){ VOLK.forEach(function(k){ var r=$('#vol_'+k); if(!r) return; r.value=vol[k]; r.style.setProperty('--v',vol[k]+'%'); $('#volv_'+k).textContent=vol[k]?vol[k]+'%':'Mati'; }); }
+function volSync(){   /* jendela Volume & ⚙️ Pengaturan latihan */
+  $$('[data-vk]').forEach(function(r){ var k=r.getAttribute('data-vk'); r.value=vol[k]; r.style.setProperty('--v',vol[k]+'%'); });
+  $$('[data-vo]').forEach(function(o){ var k=o.getAttribute('data-vo'); o.textContent=vol[k]?vol[k]+'%':'Mati'; });
+}
 function volTest(k){   /* contoh bunyi saat penggeser dilepas */
   try{ var c=ac(), t=c.currentTime+0.03;
     if(k==='nada') [60,64,67].forEach(function(m,i){ notePlay(m,t+i*0.16,0.5,null,0.9,'piano'); });
@@ -4159,12 +4217,13 @@ function volTest(k){   /* contoh bunyi saat penggeser dilepas */
   }catch(e){}
 }
 function bindVol(){
+  $$('#volOv .volRow').forEach(function(r){ $('#lsVol').appendChild(r.cloneNode(true)); });
   document.body.appendChild($('#volOv'));   /* di luar .app: tampil juga di atas Arcade */
   $$('.volGo').forEach(function(b){ b.addEventListener('click',function(){ volSync(); if(muted) $('#volMute').hidden=false; else $('#volMute').hidden=true; $('#volOv').hidden=false; try{ voiceLoad('piano'); }catch(e){} }); });
   $('#volX').addEventListener('click',function(){ $('#volOv').hidden=true; });
   $('#volOv').addEventListener('click',function(e){ if(e.target===e.currentTarget) $('#volOv').hidden=true; });
   $('#volRe').addEventListener('click',function(){ VOLK.forEach(function(k){ setVol(k,100); }); volSync(); });
-  VOLK.forEach(function(k){ var r=$('#vol_'+k);
+  $$('[data-vk]').forEach(function(r){ var k=r.getAttribute('data-vk');
     r.addEventListener('input',function(){ setVol(k,+r.value); volSync(); });
     r.addEventListener('change',function(){ volTest(k); }); });
   volSync();
@@ -5758,6 +5817,7 @@ var pr = { got:{}, grp:{}, playing:false, inst: store.get('yg.inst','piano')==='
            lastAdvanceT:0, fast:false, paused:false,
            missMode: store.get('yg.arcMiss','go')==='restart'?'restart':'go', retry:1,
            latMiss: latMissOf(store.get('yg.latMiss','go')),
+           zoom: clamp(parseInt(store.get('yg.latZoom','1'),10)||0,0,3),   /* ukuran partitur Latihan: 0 kecil, 1 biasa, 2 besar, 3 terbesar */
            sfxOff: store.get('yg.arcSfxOff','0')==='1',
            tempoOn: store.get('yg.tempoOn','0')==='1', bpm: clamp(parseInt(store.get('yg.bpm','70'),10)||70,30,160),
            keysOn: store.get('yg.pkeys','1')==='1', tabOn: store.get('yg.ptab','1')==='1', flash:null };
@@ -6298,7 +6358,7 @@ function tempoAttach(){
   var old=host.querySelector('.tpline'); if(old) old.remove();
   var ln=document.createElement('div'), sb=svgBox(host,svg), vb0=svg.viewBox.baseVal; ln.className='tpline'; ln.style.width=(4*sb.k).toFixed(1)+'px'; host.appendChild(ln);
   tp.geo={list:list,rows:rows,line:ln,k:sb.k,ox:sb.x-host.clientLeft+host.scrollLeft-(vb0.x+2)*sb.k,oy:sb.y-host.clientTop+host.scrollTop-vb0.y*sb.k};
-  tempoMove((performance.now()-tp.t0)/tp.beatMs);
+  tempoMove(((tp.paused ? pr.pauseT : performance.now())-tp.t0)/tp.beatMs);   /* digambar ulang saat jeda: garis tetap di tempat berhentinya */
 }
 function tempoMove(t){
   var g=tp.geo; if(!g || !g.list.length) return;
@@ -6372,15 +6432,50 @@ function tempoLoop(now){
 }
 function bindTempoUI(){
   $$('.tpBpm').forEach(function(sel){ sel.innerHTML=[40,50,60,70,80,90,100,110,120].map(function(v){ return '<option value="'+v+'">'+v+' ketukan/menit</option>'; }).join(''); });
-  function sync(){ $$('.tpOn').forEach(function(c){ c.checked=pr.tempoOn; }); $$('.tpBpm').forEach(function(s){ s.value=String(pr.bpm); }); }
+  function sync(){ $$('.tpOn').forEach(function(c){ c.checked=pr.tempoOn; }); $$('.tpBpm').forEach(function(s){
+      var v=String(pr.bpm); if(![].some.call(s.options,function(o){ return o.value===v; })){ var o=new Option(v+' ketukan/menit',v), b=[].filter.call(s.options,function(x){ return +x.value>pr.bpm; })[0]; s.insertBefore(o,b||null); }
+      s.value=v; }); lsetSync(); }
+  bindLset(sync);
   $$('.tpOn').forEach(function(c){ c.addEventListener('change',function(e){ pr.tempoOn=e.target.checked; store.set('yg.tempoOn',pr.tempoOn?'1':'0'); sync(); }); });
   $$('.tpBpm').forEach(function(s){ s.addEventListener('change',function(e){ pr.bpm=clamp(parseInt(e.target.value,10)||70,30,160); store.set('yg.bpm',String(pr.bpm)); sync(); }); });
   $$('.tpMiss').forEach(function(s){ s.value=pr.missMode; s.addEventListener('change',function(e){ pr.missMode=e.target.value==='restart'?'restart':'go'; store.set('yg.arcMiss',pr.missMode); $$('.tpMiss').forEach(function(x){ x.value=pr.missMode; }); }); });
-  $$('.lpMiss').forEach(function(s){ s.value=pr.latMiss; s.addEventListener('change',function(e){ pr.latMiss=latMissOf(e.target.value); store.set('yg.latMiss',pr.latMiss); $$('.lpMiss').forEach(function(x){ x.value=pr.latMiss; }); }); });
   $$('.sfxOff').forEach(function(c){ c.checked=pr.sfxOff; c.addEventListener('change',function(e){ pr.sfxOff=e.target.checked; store.set('yg.arcSfxOff',pr.sfxOff?'1':'0'); $$('.sfxOff').forEach(function(x){ x.checked=pr.sfxOff; }); }); });
   $$('.ptOn').forEach(function(c){ c.checked=pr.tabOn; c.addEventListener('change',function(e){ pr.tabOn=e.target.checked; store.set('yg.ptab',pr.tabOn?'1':'0'); $$('.ptOn').forEach(function(x){ x.checked=pr.tabOn; }); if(pr.score){ prTab(pr.score); pr.drawn=null; renderPractice(); } }); });
   $$('.pkOn').forEach(function(c){ c.checked=pr.keysOn; c.addEventListener('change',function(e){ pr.keysOn=e.target.checked; store.set('yg.pkeys',pr.keysOn?'1':'0'); $$('.pkOn').forEach(function(x){ x.checked=pr.keysOn; }); renderPkeys(); }); });
   sync();
+}
+/* ===== ⚙️ Pengaturan latihan (diminta Ferdi, 29 Des 2026: "tambahkan tombol Pengaturan sebelum Play, di situ ada semua
+   pengaturan"): #lsetOv, dibuka dari #lsetGo (sebelum Mulai berlatih) dan #pqSet (dialog jeda). Ukuran partitur langsung
+   berlaku; Tempo / Kalau salah yang diganti saat jeda berlaku dengan memulai lagu dari awal (lset.key, tombol Lanjutkan). ===== */
+var lset={key:null}, LZN=['kecil','biasa','besar','terbesar'];
+function lsetKey(){ return [pr.tempoOn,pr.bpm,pr.latMiss].join(); }
+function lsetSync(){
+  var s=$('#lsetSum'); if(!s) return;
+  $$('#lsZoom button').forEach(function(b){ b.setAttribute('aria-pressed',+b.getAttribute('data-z')===pr.zoom?'true':'false'); });
+  $$('#lsMiss button').forEach(function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-v')===pr.latMiss?'true':'false'); });
+  $('#lsBpmV').textContent=pr.bpm+' bpm'; $('#lsBpm').classList.toggle('off',!pr.tempoOn);
+  s.textContent='Partitur '+LZN[pr.zoom]+' · '+(pr.tempoOn?'Tempo '+pr.bpm:'Tanpa tempo')+' · '+({go:'Tetap lanjut',restart:'Ulang dari awal',back2:'Ulang 2 birama'}[pr.latMiss]);
+}
+function lsetOpen(){
+  if(pr.playing && lset.key===null) lset.key=lsetKey();
+  /* partitur gitar yang dimainkan dengan piano juga punya TAB */
+  $('#lsetOv .tabOpt').hidden = !(pr.inst==='guitar' || (pr.src==='score' && pr.score && pr.score.inst==='guitar' && !pr.score.grand));
+  volSync(); $('#lsMute').hidden=!muted; lsetSync();
+  $('#lsetOv').hidden=false; $('#lsetOv .lsBody').scrollTop=0;
+  try{ voiceLoad('piano'); }catch(e){}
+}
+function bindLset(sync){
+  var ov=$('#lsetOv');
+  document.body.appendChild(ov);   /* di luar .app: tampil juga di atas layar berlatih */
+  $('#lsetGo').addEventListener('click',lsetOpen); $('#pqSet').addEventListener('click',lsetOpen);
+  $('#lsetX').addEventListener('click',function(){ ov.hidden=true; });
+  ov.addEventListener('click',function(e){ if(e.target===ov) ov.hidden=true; });
+  $$('#lsZoom button').forEach(function(b){ b.addEventListener('click',function(){ pr.zoom=+b.getAttribute('data-z'); store.set('yg.latZoom',String(pr.zoom)); lsetSync(); if(pr.playing){ pr.drawn=null; renderPractice(); } }); });
+  $$('#lsMiss button').forEach(function(b){ b.addEventListener('click',function(){ pr.latMiss=latMissOf(b.getAttribute('data-v')); store.set('yg.latMiss',pr.latMiss); lsetSync(); }); });
+  $$('#lsBpm button').forEach(function(b){ b.addEventListener('click',function(){
+    var d=+b.getAttribute('data-b'); pr.bpm=clamp(Math.round((pr.bpm+d)/5)*5,30,160); store.set('yg.bpm',String(pr.bpm));
+    if(!pr.tempoOn){ pr.tempoOn=true; store.set('yg.tempoOn','1'); }   /* mengatur kecepatan = ingin memakai Tempo */
+    sync(); }); });
 }
 /* ===== PIANO DI LAYAR (diminta Ferdi, Nov 2026: untuk anak yang tidak punya piano) — tuts petunjuk bisa DITEKAN.
    Ketukan dikirim lewat jalur yang SAMA dengan keyboard MIDI (midiNoteOn/midiNoteOff): penilaian, tahan not panjang, bonus
@@ -8023,7 +8118,9 @@ function previewScore(sc){
    seperti mode saat akan di Print", lalu "hanya 1 baris dan lurus terus ke kanan, menyamping terus yang berjalan partiturnya") =====
    Hanya sumber "Partitur saya". Judul/tempo/komposer di bilah atas (#pjudul), kunci & tanda kunci diam di kiri (.lcFix). */
 var LC_POS=0.3;   /* LC_POS = letak garis tempo/not sekarang di layar (bagian dari lebar) */
-function lcOn(){ return pr.playing && pr.src==='score'; }
+function latZoom(){ return pr.src==='arcade' ? 1 : pr.zoom; }   /* ukuran partitur dari ⚙️ Pengaturan latihan; Arcade tidak ikut */
+/* Acak & Custom yang dibesarkan juga memakai satu baris berjalan: kalau tetap banyak baris, baris berikutnya tidak terlihat */
+function lcOn(){ return pr.playing && (pr.src==='score' || latZoom()>1); }
 function drawFitCetak(host,sc,fn,mode,maxH){
   var f=1, L, o=Object.create(sc), J=$('#pjudul');
   if(pr.tempoOn) o.bpm=pr.bpm;   /* tempo yang tertulis = tempo yang dipakai berlatih */
@@ -8031,15 +8128,33 @@ function drawFitCetak(host,sc,fn,mode,maxH){
   drawScore.print=drawScore.oneLine=drawScore.fullLast=drawScore.mini=true;
   try{
     /* tinggi gambar tidak bergantung skala: gambar sekali untuk tahu tingginya, lalu pakai ukuran terbesar yang muat */
-    draw(1); f=clamp(Math.floor(maxH/L.H*50)/50, 0.5, 2.2); if(f!==1) draw(f);
+    draw(1); f=clamp(Math.floor(maxH/L.H*50)/50, 0.5, 2.2);
+    var z=latZoom(), box=null;
+    if(z<1) f=Math.max(0.4,f*0.75);
+    else if(z>1){
+      /* Besar/Terbesar: ruang kosong di atas & bawah not dibuang, tuts piano dipendekkan seperlunya (tetap nyaman ditekan) */
+      var K=$('#pkeys'), kh=K.hidden?0:K.offsetHeight, bb=host.querySelector(':scope > svg').getBBox();
+      var T=maxH+kh, kMin=Math.min(kh, vp.on ? Math.max(76,T*0.24) : 44);
+      var xh=Math.max(0,86-bb.height-8);   /* garis tempo minimal 80 tinggi: jangan sampai terpotong */
+      box={y:bb.y-4-xh/2, h:bb.height+8+xh};
+      var top=Math.max(f, Math.min((T-kMin-2)/box.h, 3, host.clientWidth/300));   /* /300: paling sedikit ±2 birama terlihat */
+      f = z===3 ? top : Math.sqrt(f*top);
+      var kn=Math.floor(T-box.h*f-2);
+      if(kh && kn<kh){ K.style.flex='0 0 '+kn+'px'; K.style.minHeight='0'; K.style.height=kn+'px'; }
+    }
+    if(f!==1) draw(f);
   } finally { drawScore.force=0; drawScore.print=drawScore.oneLine=drawScore.fullLast=drawScore.mini=false; }
   J.hidden=false;
-  J.firstChild.textContent=sc.title||'Partitur';
-  J.lastChild.textContent=[mode==='num' ? '1 = '+KEY_NAMES[String(sc.key||0)]+'  '+sc.ts[0]+'/'+sc.ts[1] : '', (sc.tempoTxt ? sc.tempoTxt+' ' : '')+clamp(o.bpm||90,30,240)+' bpm', sc.comp||''].filter(Boolean).join(' · ');
+  J.firstChild.textContent=pr.src==='score' ? sc.title||'Partitur' : pr.src==='custom' ? 'Latihan Custom' : 'Latihan Acak';
+  J.lastChild.textContent=[mode==='num' ? '1 = '+KEY_NAMES[String(sc.key||0)]+'  '+sc.ts[0]+'/'+sc.ts[1] : '', pr.src==='score' || pr.tempoOn ? (sc.tempoTxt ? sc.tempoTxt+' ' : '')+clamp(o.bpm||90,30,240)+' bpm' : '', sc.comp||''].filter(Boolean).join(' · ');
   if(L.fix){
     var d=document.createElement('div'), w=L.fix.w*f; d.className='lcFix'; d.setAttribute('aria-hidden','true'); d.style.width=w+'px'; d.style.marginRight=-w+'px';
     d.innerHTML='<svg class="sv cetak" viewBox="0 0 '+L.fix.w+' '+L.H+'" width="'+w+'" height="'+Math.round(L.H*f)+'">'+L.fix.o+'</svg>';
     host.appendChild(d);          /* sesudah svg partitur, supaya querySelector('svg') tetap partiturnya */
+  }
+  if(box){   /* margin negatif = ruang kosong yang dibuang; isi not tetap di tengah */
+    var mt=(host.clientHeight-box.h*f)/2-box.y*f, mb=host.clientHeight-mt-Math.round(L.H*f);
+    [host.querySelector(':scope > svg'),d].forEach(function(e){ if(e){ e.style.marginTop=mt+'px'; e.style.marginBottom=mb+'px'; } });
   }
 }
 /* geser partitur ke samping sampai titik x (piksel isi) berada di LC_POS lebar layar. dt = ms sejak frame lalu; 0 = langsung */
@@ -8052,6 +8167,7 @@ function lcScroll(host,x,dt){
 }
 /* Gambar partitur sebesar mungkin yang masih muat di tinggi tempatnya (layar berlatih). */
 function drawFit(host,sc,fn,mode){
+  if(host.id==='pscore'){ var K=$('#pkeys'); K.style.flex=K.style.minHeight=K.style.height=''; }   /* tinggi tuts dihitung ulang (Ukuran partitur) */
   var maxH=host.clientHeight, w=host.clientWidth, f;
   mode=mode||app.mode;
   $('#pjudul').hidden=true;
@@ -8063,6 +8179,7 @@ function drawFit(host,sc,fn,mode){
     var sv=host.firstChild;
     if(!sv || parseFloat(sv.getAttribute('height'))<=maxH) break;
   }
+  if(host.id==='pscore' && latZoom()<1){ drawScore.force=Math.max(0.5,f*0.75); drawScore(host,sc,mode,fn); }
   drawScore.force=0;
 }
 /* Mulai / selesai berlatih: layar penuh + kunci landscape */
@@ -8091,7 +8208,7 @@ function startPractice(){
    atau not panjang MIDI dilepas terlalu cepat) -> bunyi nada jatuh tajam + layar gempa + getar, lalu soal YANG SAMA diulang
    dari not pertama (newRound(true); Tempo: "Siap? 4 3 2 1" lagi). Jadi soal hanya selesai kalau dimainkan tanpa salah (100).
    Mode "➡️ Lanjut, nilai berkurang" (bawaan) = perilaku lama. Pilihan di kartu Tempo Arcade (.tpMiss, yg.arcMiss). ===== */
-/* Latihan (bukan Arcade) punya pilihan sendiri (.lpMiss, yg.latMiss, diminta Ferdi Des 2026): "Wajib ulang dari awal" memakai
+/* Latihan (bukan Arcade) punya pilihan sendiri (#lsMiss, yg.latMiss, diminta Ferdi Des 2026): "Wajib ulang dari awal" memakai
    mesin yang sama, tetapi nilainya = 100 − 5 × jumlah pengulangan (latStrict, LAT_RETRY_PEN). */
 var LAT_RETRY_PEN=5;
 function latStrict(){ return pr.src!=='arcade' && (pr.latMiss==='restart' || pr.latMiss==='back2'); }
@@ -8221,7 +8338,7 @@ function resumePlay(){
   if(f) autoT=setTimeout(whenPlaying(f),600);
   else tempoMaybeStart();
 }
-function askQuit(){ if(aiOpen()){ aiEnd(); return; } if(!pr.playing) return; pausePlay(); $('#pquit').hidden=false; try{ $('#pqNo').focus(); }catch(e){} }
+function askQuit(){ if(aiOpen()){ aiEnd(); return; } if(!pr.playing) return; if(!pr.paused) lset.key=null; pausePlay(); $('#pqSet').hidden=pr.src==='arcade'; $('#pquit').hidden=false; try{ $('#pqNo').focus(); }catch(e){} }
 function closePractice(fromPop){
   hbKeepClear();
   vpAllUp();   /* tuts piano di layar yang masih ditekan dilepas */
@@ -8518,7 +8635,12 @@ function bindPracticeOpts(){
   $('#pgo').addEventListener('click',startPractice);
   $('#pclose').addEventListener('click',askQuit);
   $('#pqYes').addEventListener('click',function(){ closePractice(); });
-  $('#pqNo').addEventListener('click',function(){ $('#pquit').hidden=true; resumePlay(); });
+  $('#pqNo').addEventListener('click',function(){
+    /* Tempo / Kalau salah diganti lewat ⚙️ selama jeda: lagu yang sama dimulai dari awal dengan pengaturan baru */
+    var ganti=lset.key!==null && lset.key!==lsetKey(); lset.key=null;
+    if(ganti && !pr.done && pr.src!=='arcade'){ $('#pqRe').click(); return; }
+    $('#pquit').hidden=true; resumePlay();
+  });
   /* Mulai dari awal (diminta Ferdi, Okt 2026): soal yang SAMA diulang dari not pertama (nilai & tanda direset; Tempo: "Siap?" + 4 3 2 1 lagi) */
   $('#pqRe').addEventListener('click',function(){
     $('#pquit').hidden=true; pr.paused=false; pr.deferred=null; tp.paused=false;
