@@ -2592,6 +2592,45 @@ body.playing:not(.mob):has(.play .board.vpOn) .muteBtn{bottom:auto;top:66px;righ
   body.mob #custDurs b{white-space:normal;font-size:10px;text-align:center}
   body.mob #mscPanel .chip{font-size:12px;padding-left:4px;padding-right:4px}
 }
+/* ===== HP miring: Toko & langkah Latihan (29 Des 2026, keluhan Ferdi) =====
+   Hanya versi web dulu (html.hpb, lihat HP_BARU); di aplikasi menyala setelah terkumpul 5 pembaruan. */
+/* Toko: tab di bilah atas, skor di samping Kembali, gambar kartu mengisi SISA tinggi -> tombol Beli selalu utuh */
+.hpb .shopList{flex:1 1 auto;min-height:0;max-height:400px}
+.hpb .shopList.k3{grid-template-rows:minmax(0,1fr)}
+.hpb .shopIt>*{flex:none}
+.hpb .shopIt .shIc,.hpb .shopList.k3 .shopIt .shIc{position:relative;width:100%;flex:1 1 0;min-height:26px}
+.hpb .shopIt .shIc svg,.hpb .shopList.k3 .shopIt .shIc svg{position:absolute;inset:0;width:100%;height:100%;transform:none}
+.hpb .k3wait{position:absolute;inset:0;height:auto;justify-content:center;font-size:40px}
+.hpb .shopFoot{flex:none;justify-content:flex-start}
+.hpb .shopFoot>button{flex:none}
+.shopInfo{flex:1 1 auto;min-width:0}
+.hpb .arcGame .shopInfo .hint{text-align:left}
+.hpb .shopMsg{display:block;min-height:1.25em;line-height:1.25}
+@media (min-width:900px) and (min-height:600px){
+  .hpb .shopList{flex:none;max-height:none}
+  .hpb .shopIt .shIc{flex:none;height:56px}
+  .hpb .shopList.k3 .shopIt .shIc{flex:none;height:190px}
+}
+/* Latihan: kartu pilihan = gambar besar di atas, judul, keterangan, semuanya di tengah */
+@media (orientation:landscape) and (max-height:600px){
+  .hpb body.mob #pinst button,.hpb body.mob #pmodeSeg button,.hpb body.mob .mPick button{flex:1 1 0;min-width:0;padding:10px;font-size:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+  .hpb body.mob #pinst button::before,.hpb body.mob #pmodeSeg button::before{font-size:clamp(48px,23vh,104px)}
+  .hpb body.mob #pmodeSeg button[data-mode="num"]::before{font-size:clamp(40px,17vh,80px);line-height:1.49}   /* setinggi 🎼: judul kedua kartu sejajar */
+  .hpb body.mob .mPick .ic{font-size:clamp(40px,19vh,88px);line-height:1.1}
+  .hpb body.mob .mPick b{font-size:19px}
+  .hpb body.mob .mPick small{min-height:2.6em}   /* satu atau dua baris: judul ketiga kartu tetap sejajar */
+  .hpb body.mob #pinst,.hpb body.mob #pmodeSeg,.hpb body.mob #mlatSrc{max-height:230px}
+  /* langkah 4 (Atur soal): dirapatkan supaya semua pilihan terlihat */
+  .hpb body.mob #tab-latih[data-lst="4"] #pcfg{padding:6px 12px}
+  .hpb body.mob #tab-latih[data-lst="4"] #pcfg>*:not(summary){margin-top:6px}
+  .hpb body.mob #tab-latih[data-lst="4"] #pcfg .pclefLbl{display:none}
+  .hpb body.mob #tab-latih[data-lst="4"] #pclefSeg button{padding-top:3px;padding-bottom:3px}
+  .hpb body.mob #tab-latih[data-lst="4"] #pcfg>.grid{row-gap:6px}
+  .hpb body.mob #tab-latih[data-lst="4"] #pcfg>.grid label:not(.chk){flex-direction:row;align-items:center;gap:8px;white-space:nowrap}
+  .hpb body.mob #tab-latih[data-lst="4"] #pcfg>.grid select{flex:1;min-width:0}
+  .hpb body.mob #tab-latih[data-lst="4"] #pcfg select{padding-top:5px;padding-bottom:5px}
+  .hpb body.mob #tab-latih[data-lst="4"] #pcfg label.chk{padding:2px 0}
+}
 </style>
 </head>
 <body class="on-tuner">
@@ -12910,6 +12949,7 @@ function renderArcade(){
   $('#agRenPg').hidden = lock || arc.sub!=='ren';
   $('#agShopPg').hidden = lock || arc.sub!=='shop'; $('#agShop').hidden = lock || !!arc.sub;
   $('#agEtPg').hidden = lock || arc.sub!=='etude'; $('#agEtude').hidden = lock || !!arc.sub; $('#etDot').hidden = etToday().d===etDay();
+  if(HP_BARU){ $('#arcDots').hidden = arc.sub==='shop'; $('#shopTabs').hidden = arc.sub!=='shop'; }
   if(arc.sub==='shop') renderShop(); else shopHush();
   if(lock) return;
   if(!arc.sub) kbHide();
@@ -12928,6 +12968,15 @@ function renderArcade(){
   arcHist();
 }
 /* ===== Halaman Toko suara (lihat SHOP) ===== */
+/* tata letak HP miring yang baru: web dulu, menyala di aplikasi setelah terkumpul 5 pembaruan (menyalakan: HP_BARU=true) */
+var HP_BARU=!/FerTuneApp\//.test(navigator.userAgent);
+if(HP_BARU){
+  document.documentElement.classList.add('hpb');
+  $('#arcDots').after($('#shopTabs'));
+  (function(){ var d=document.createElement('div'); d.className='shopInfo'; $('#shopMsg').before(d); d.append($('#shopBal'),$('#shopMsg')); })();
+}
+/* gambar kartu toko = SVG (emoji ditulis di dalamnya) supaya ukurannya mengikuti sisa tinggi kartu */
+function shopIc(h){ var g=/^</.test(h); return '<span class="shIc" aria-hidden="true">'+(g?'<svg viewBox="0 0 64 64">'+h+'</svg>':HP_BARU?'<svg viewBox="0 0 64 64"><text x="32" y="52" font-size="54" text-anchor="middle">'+h+'</text></svg>':h)+'</span>'; }
 var shop={tab:'suara',ask:'',askT:0,t:[],keys:[],n:0};
 function shopHush(){ shop.n++; shop.t.forEach(clearTimeout); shop.t=[]; shop.keys.forEach(function(k){ synthOff(k); }); shop.keys=[]; shop.ask=''; clearTimeout(shop.askT); }
 function shopSay(t,bad){ var m=$('#shopMsg'); m.textContent=t||''; m.classList.toggle('bad',!!bad); }
@@ -12951,11 +13000,11 @@ function renderShop(){
   if(shop.tab==='k3'){ renderK3(); return; }
   var p=activePlayer(), bal=shopBal(p), use=shopVoice(), base=pr.inst==='guitar'?voiceGuitar():'piano';
   $('#shopBal').innerHTML='Skor '+charName().replace(/[<&]/g,'')+' yang bisa dipakai: <b>⭐ '+fmtScore(bal)+'</b>'+(SHOP.length>3?'<span class="shMore"> · geser untuk suara lain ▶</span>':'');
-  var h='<div class="shopIt'+(use?'':' on')+'"><span class="shIc" aria-hidden="true">'+VOICES[base].ic+'</span><b>Bawaan</b><small>'+(pr.inst==='guitar'?'gitar':'piano')+'</small><span class="shPr">Gratis</span>'+
+  var h='<div class="shopIt'+(use?'':' on')+'">'+shopIc(VOICES[base].ic)+'<b>Bawaan</b><small>'+(pr.inst==='guitar'?'gitar':'piano')+'</small><span class="shPr">Gratis</span>'+
     '<button class="sound" type="button" data-play="'+base+'" aria-label="Dengar suara bawaan">▶ Dengar</button><button class="start" type="button" data-use=""'+(use?'>Pakai':' disabled>✓ Dipakai')+'</button></div>';
   SHOP.forEach(function(x){
     var own=shopOwn(x.v,p), on=use===x.v, can=bal>=SHOP_PRICE;
-    h+='<div class="shopIt'+(on?' on':'')+(own||can?'':' lock')+'"><span class="shIc" aria-hidden="true">'+(x.svg?'<svg viewBox="0 0 64 64">'+x.svg+'</svg>':VOICES[x.v].ic)+'</span><b>'+x.name+'</b><small>'+x.sub+'</small>'+
+    h+='<div class="shopIt'+(on?' on':'')+(own||can?'':' lock')+'">'+shopIc(x.svg||VOICES[x.v].ic)+'<b>'+x.name+'</b><small>'+x.sub+'</small>'+
       (own ? '<span class="shPr">✓ Milikmu</span>' : '<span class="shPr">⭐ '+fmtScore(SHOP_PRICE)+'</span>')+
       '<button class="sound" type="button" data-play="'+x.v+'" aria-label="Dengar suara '+x.name+'">▶ Dengar</button>'+
       (own ? '<button class="start" type="button" data-use="'+x.v+'"'+(on?' disabled>✓ Dipakai':'>Pakai')+'</button>'
