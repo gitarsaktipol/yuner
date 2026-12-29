@@ -4568,6 +4568,7 @@ function midiBindInputs(){
   /* beri tahu saat alat tersambung / terputus (diminta Ferdi: dulu tidak ada tanda, jadi tidak tahu kabel rusak atau aplikasi macet) */
   var names=midi.inputs.map(function(i){ return i.name||'Perangkat MIDI'; }), prev=midiPrevNames||[];
   var added=names.filter(function(n){ return prev.indexOf(n)<0; }), gone=prev.filter(function(n){ return names.indexOf(n)<0; });
+  if(added.length && vp.on){ vpAllUp(); vp.on=false; }   /* kabel baru dicolok saat memakai Piano di layar -> pindah ke keyboard MIDI */
   if(added.length) midiToast('ok','MIDI terhubung! 🎉',added.join(', ')+' siap dimainkan');
   else if(gone.length) midiToast('bad','MIDI terputus',gone.join(', ')+' — cek kabel/OTG, lalu colok lagi');
   midiPrevNames=names;
@@ -6381,7 +6382,7 @@ function bindTempoUI(){
 /* ===== PIANO DI LAYAR (diminta Ferdi, Nov 2026: untuk anak yang tidak punya piano) — tuts petunjuk bisa DITEKAN.
    Ketukan dikirim lewat jalur yang SAMA dengan keyboard MIDI (midiNoteOn/midiNoteOff): penilaian, tahan not panjang, bonus
    tahan, Tempo semuanya sama. Banyak jari sekaligus (akor) didukung; jari yang digeser pindah tuts (glissando). Bunyi selalu
-   dari synth. Pilihan berlaku sampai aplikasi ditutup (vp.on), tombol "🎹 Piano di layar" di depan partitur. ===== */
+   dari synth. Pilihan berlaku sampai keluar dari layar berlatih atau keyboard MIDI dicolok (vp.on), tombol "🎹 Piano di layar" di depan partitur. ===== */
 var vp={on:false, ptr:{}, dn:{}};
 function vpKeyAt(x,y){ var e=document.elementFromPoint(x,y); return e && e.closest && e.closest('#pkeys i[data-m]'); }
 /* riak cahaya dari titik sentuhan jari (koordinat di dalam tuts, jadi tepat juga di layar yang diputar 90°) */
@@ -8186,6 +8187,7 @@ function closePractice(fromPop){
   hideGrade(); hideHill(); tempoStop(); var tpp=$('#ptop'); if(tpp) tpp.hidden=true;
   if(!pr.playing) return;
   clearTimeout(autoT);
+  vp.on=false;   /* keluar = "Pilih cara bermain" ditanyakan lagi (keluhan Ferdi, 29 Des 2026: sesudah Piano di layar tidak bisa pindah ke kabel) */
   pr.playing=false; pr.paused=false; pr.deferred=null; pr.ending=false; clearTimeout(endT); document.body.classList.remove('playing'); $('#pconnSheet').hidden=true; $('#pdock').hidden=(app.tab!=='latih');
   $('#pplay').hidden=true; $('#psum').hidden=true; $('#pquit').hidden=true;
   stageShown=''; { var bnn=$('#pstageBan'); if(bnn) bnn.hidden=true; $('#pplay').classList.remove('arc','hillOn','grading'); var scq=$('#pscene'); if(scq){ scq.innerHTML=''; scq.removeAttribute('data-th'); } }
