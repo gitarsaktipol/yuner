@@ -434,3 +434,9 @@ Tombol resmi Google (Google Identity Services, `#acctGsi`) + `signInWithIdToken`
 - **Verifikasi email dari aplikasi**: link di email terbuka di Chrome (manifest Android tidak punya App Link), jadi yang masuk Chrome, bukan aplikasi. Sesudah Daftar, atau Masuk dengan email yang belum diverifikasi, muncul `#acctVer`: "Saya sudah verifikasi" (= Masuk dengan isian yang masih ada) dan "Kirim ulang" (`auth.resend`, jeda 60 dtk). Usul belum dikerjakan: App Link `fertune.gitarsakti.com` (butuh .aab baru).
 - Masuk dengan Google yang berakhir `cancel` sekarang menampilkan pesan (dulu kosong). Credential Manager juga melapor `cancel` saat OAuth client salah atur.
 - Uji: `/mnt/project-files/uji-masuk/` (`lama.py` Chrome lama, `alur2.js` alur daftar), Supabase tiruan.
+
+## Toko & langkah Latihan di HP miring (29 Des 2026, `fertune-v277`, keluhan Ferdi: tombol Beli terpotong, ikon Latihan kekecilan, kartu mode latihan berantakan)
+- Aturan CSS berawalan `.hpb` (blok "HP miring: Toko & langkah Latihan"), kelas `hpb` dipasang di `<html>` oleh `HP_BARU`. **Web dulu**: di aplikasi Capacitor tetap tata letak lama sampai terkumpul 5 pembaruan; menyalakan = `HP_BARU=true`, naikkan CACHE.
+- Toko: tab Suara | Karakter 3D dipindah ke bilah atas (menggantikan titik langkah), skor & pesan di samping Kembali (`.shopInfo`). Gambar kartu (`shopIc`, selalu SVG) mengisi SISA tinggi kartu, jadi tombol Beli tidak bisa terdorong keluar. JANGAN memberi gambar kartu tinggi tetap di HP.
+- Latihan langkah 1–3 miring: gambar besar, judul, keterangan di tengah kartu. Langkah 4 dirapatkan supaya "Sertakan nada ♯" dan "Abaikan oktaf" terlihat tanpa gulir.
+- Uji: `/mnt/project-files/tata-letak-miring/uji.js` (mengukur tombol terpotong di 9 ukuran).
