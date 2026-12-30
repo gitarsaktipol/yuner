@@ -1977,9 +1977,12 @@ body.lite :is(.pkeys .tgt,.hbX .hbW.jit,.holdfx .hfGlow,.pstageLbl .stPips i.cur
 .pgrade .gx2{margin-top:8px;padding:6px 22px 8px;border-radius:24px;font-weight:900;font-size:clamp(22px,8vh,40px);color:#fff;
   background:linear-gradient(90deg,#FF6FA8,#FFB300,#4ED8A0,#4AB3FF,#A78BFA);background-size:300% 100%;box-shadow:0 6px 0 rgba(0,0,0,.18);text-shadow:0 2px 0 rgba(0,0,0,.2)}
 .pgrade .gx2[hidden]{display:none}
-/* ada papan SKOR ×2: angka nilai dikecilkan & semuanya naik, supaya papan tidak menutupi kartu hasil #psum (26 Des 2026) */
-.pgrade.x2 .gv{font-size:min(31vh,30vw)}
-.pgrade.x2 .gm{font-size:min(8vh,6vw);margin-top:.1em}
+/* ada papan SKOR ×2: angka nilai dikecilkan supaya papan tidak menutupi kartu hasil #psum (26 Des 2026).
+   Arcade: nilai selalu di antara kapsul Stage & kartu hasil; --gk = pengecil dari gradeFit (30 Des 2026: nilai tertutup kapsul Stage) */
+.play.arc .pgrade .gv{font-size:calc(min(62vh,46vw)*var(--gk,1))}
+.play.arc .pgrade .gm{font-size:calc(min(10vh,7vw)*var(--gk,1))}
+.play.arc .pgrade.x2 .gv{font-size:calc(min(31vh,30vw)*var(--gk,1))}
+.play.arc .pgrade.x2 .gm{font-size:calc(min(8vh,6vw)*var(--gk,1));margin-top:.1em}
 .pgrade .gx2 small{font-size:.6em}
 .pgrade .gx2.go{animation:gx2In .6s var(--bounce) .45s both,gx2Rb 1.2s linear infinite}
 @keyframes gx2In{0%{transform:scale(0) rotate(-12deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
@@ -7514,10 +7517,24 @@ function fireworks(cv,bursts,pal){
     if(ps.length||spawned<bursts) fwRaf=requestAnimationFrame(frame);
   })(last);
 }
+/* Arcade: nilai besar ditaruh di ruang antara kapsul Stage dan kartu hasil #psum, dikecilkan bila tidak muat.
+   Memakai offsetTop/offsetHeight (bukan getBoundingClientRect) supaya benar juga di layar yang diputar 90°. */
+function gradeFit(){
+  var g=$('#pgrade'), pp=$('#pplay'), st=$('#pstageLbl'), sm=$('#psum'), gx=$('#pgx2');
+  if(!g || g.hidden || !pp.classList.contains('arc')) return;
+  function top(e){ var y=0; while(e && e!==pp){ y+=e.offsetTop; e=e.offsetParent; } return y; }
+  g.style.setProperty('--gk','1');
+  var a=st.hidden?0:top(st)+st.offsetHeight+4, b=sm.hidden?g.offsetHeight:top(sm);
+  var x=gx.hidden?0:gx.offsetHeight+8, n=$('#pgv').offsetHeight+$('#pgm').offsetHeight*1.2;
+  /* 1.12 = ruang untuk goyangan angka (gradeWiggle) */
+  g.style.setProperty('--gk',String(clamp((b-a-x-8)/(n*1.12),.35,1)));
+  g.style.paddingTop=a+'px'; g.style.paddingBottom=Math.max(0,g.offsetHeight-b)+'px';
+}
 function showGrade(pct,ms){
   var g=$('#pgrade'); if(!g) return;
   hideGrade();
   var cls=pct>=100?'g100':pct>=80?'g80':pct>=50?'g50':'g0';
+  g.style.paddingTop=g.style.paddingBottom='';
   g.className='pgrade '+cls; g.hidden=false; $('#pplay').classList.add('grading');
   var calm=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var gv=$('#pgv'), t0=performance.now(), dur=Math.min(900,ms*.4);
@@ -8117,7 +8134,7 @@ function finishRound(){
   if(pr.src==='arcade' && pr.hbMax){ x2=(pct+(pr.hbRound|0))*scMul(); arcSetPl({hb:(activePlayer().hb|0)+x2}); refreshTop(); $('#psumD').textContent+=' Bonus tahan sempurna: skor ×2 (+'+x2+')!'; }
   var board=$('#pboard');
   showGrade(pct, pct>=100?2200:1800);
-  var gx=$('#pgx2'); if(gx){ gx.hidden=!x2; $('#pgrade').classList.toggle('x2',!!x2); $('#pgrade').style.paddingBottom = x2 ? ($('#psum').offsetHeight+34)+'px' : ''; if(x2){ gx.innerHTML='SKOR ×2! <small>+'+x2+' ⭐</small>'; gx.classList.remove('go'); void gx.offsetWidth; gx.classList.add('go');
+  var gx=$('#pgx2'); if(gx){ gx.hidden=!x2; $('#pgrade').classList.toggle('x2',!!x2); if(x2){ gx.innerHTML='SKOR ×2! <small>+'+x2+' ⭐</small>'; gx.classList.remove('go'); void gx.offsetWidth; gx.classList.add('go');
     hbWhoosh(true,0.45);
     var te=$('#ptop'); if(te){ te.classList.remove('hbBump'); void te.offsetWidth; te.classList.add('hbBump'); } } }
   if(pct>=100){
@@ -8143,6 +8160,7 @@ function finishRound(){
     if(pr.src==='arcade'){ var lock=advanceArcadeLevel(); autoT=setTimeout(whenPlaying(function(){ showHill(played,pct,arcAfterHill(played,lock)); }),1700); }
     else autoT=setTimeout(whenPlaying(function(){ newRound(); }),1800);
   }
+  gradeFit();   /* sesudah tulisan kartu hasil lengkap (tingginya bisa bertambah jadi 2 baris) */
 }
 /* Pratinjau di menu: hanya 2 birama pertama */
 function previewScore(sc){
