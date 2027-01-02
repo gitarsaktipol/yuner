@@ -476,5 +476,6 @@ Tombol resmi Google (Google Identity Services, `#acctGsi`) + `signInWithIdToken`
 ## Partitur tidak bergoyang saat bermain (2 Jan 2027, `fertune-v285`, laporan Ferdi; WEB DULU)
 - Sebab: bilah tahan & percikan not panjang berada di dalam `#pscore` yang bisa digulir, jadi isinya sesaat "lebih tinggi". PC: batang gulir muncul lalu hilang → papan mengecil → partitur digambar ulang. HP: `followCur` mengira partitur tidak muat → digulir naik lalu kembali.
 - Sekarang: partitur yang utuh terlihat diberi `#pscore.muat` (tidak bisa bergeser); yang lebih tinggi dari papan digulir per BARIS (`rowTops`, dihitung sekali tiap digambar), hanya saat pindah baris. Batang gulir disembunyikan (`.diam`). JANGAN memakai `scrollHeight` `#pscore` untuk memutuskan gulir: nilainya ikut efek.
-- Syarat `DIAM_BARU` mematikannya di aplikasi Capacitor; buang syarat itu (dan naikkan CACHE) saat Kumpulan 7 dirilis.
+- **Garis pink berhenti di akhir lagu** (`fertune-v286`, temuan di U1, juga M & Y): di `tempoAttach` tiap garis birama hanya milik satu baris (`rowOf`). Dulu garis birama baris atas ikut dihitung, jadi di baris terakhir yang pendek garis pink & bilah tahan berjalan melewati akhir lagu. Uji `e.js` di folder uji-goyang.
+- Syarat `DIAM_BARU` mematikan keduanya di aplikasi Capacitor; buang syarat itu (dan naikkan CACHE) saat Kumpulan 7 dirilis.
 - Uji: `/mnt/project-files/uji-goyang/` (`run.sh` mencatat letak partitur tiap frame). Playwright menyembunyikan batang gulir; pakai `sb:1` supaya tampil seperti di PC.

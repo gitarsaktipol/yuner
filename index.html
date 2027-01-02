@@ -6457,9 +6457,13 @@ function tempoAttach(){
   /* garis birama (termasuk garis akhir ganda) tiap baris: garis tempo berjalan sampai garis birama terakhir baris itu,
      jadi not terakhir lagu "habis" tepat di garis akhir ganda (diminta Ferdi, Okt 2026) */
   var bars=[]; svg.querySelectorAll('line.bar').forEach(function(l){ var b=l.getBBox(); bars.push({x:b.x+b.width/2,y1:b.y,y2:b.y+b.height}); });
+  /* tiap garis birama milik SATU baris (yang tengahnya terdekat): jarak antar baris rapat, dulu garis birama baris atas yang
+     panjang ikut dihitung sehingga garis pink berjalan melewati akhir lagu bila baris terakhir pendek (2 Jan 2027) */
+  function rowOf(b){ var c=(b.y1+b.y2)/2, o=null, od=1e9; rows.forEach(function(r){ var d=Math.abs((r.y0+r.y3)/2-c); if(d<od){ od=d; o=r; } }); return o; }
+  rows.forEach(function(r){ r.y0=r.y1; r.y3=r.y2; });
   rows.forEach(function(r){
     var lastX=r.xs[r.xs.length-1], gap=r.xs.length>1 ? (r.xs[r.xs.length-1]-r.xs[0])/(r.xs.length-1) : 40, bx=-1;
-    bars.forEach(function(b){ if(b.y2>=r.y1-20 && b.y1<=r.y2+20 && b.x>lastX && b.x>bx) bx=b.x; });
+    bars.forEach(function(b){ if(b.y2>=r.y1-20 && b.y1<=r.y2+20 && b.x>lastX && b.x>bx && (!DIAM_BARU || rowOf(b)===r)) bx=b.x; });
     var cy=(r.y1+r.y2)/2; if(r.y2-r.y1<80){ r.y1=cy-40; r.y2=cy+40; }
     r.end = bx>0 ? bx : lastX+gap*0.8;
   });
