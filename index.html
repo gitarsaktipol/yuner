@@ -757,6 +757,12 @@ body.playing{overflow:hidden}
 .play .scorehost.satu>svg{margin:auto}
 .play .scorehost.satu>.lcFix{order:-1;position:sticky;left:0;z-index:2;flex:none;margin:auto 0;background:var(--panel)}
 .lcFix svg{display:block}
+/* Partitur tidak bergoyang saat bermain (laporan Ferdi, 2 Jan 2027): bilah tahan & percikan di dalam wadah ini membuat isinya
+   "lebih tinggi" sesaat -> batang gulir muncul-hilang / partitur digulir naik-turun. .muat = partitur utuh terlihat: tidak bisa bergeser. */
+.play .scorehost.diam{scrollbar-width:none}
+.play .scorehost.diam::-webkit-scrollbar{display:none}
+.play .scorehost.diam:not(.satu){overflow-x:hidden}
+.play .scorehost.diam.muat:not(.satu){overflow:hidden;overflow:clip}
 .lcFix::after{content:'';position:absolute;left:100%;top:0;bottom:0;width:10px;background:linear-gradient(90deg,var(--panel),transparent);opacity:0}
 .scorehost.jalan>.lcFix::after{opacity:1}   /* not memudar halus ke balik kunci saat partitur sudah bergeser */
 .play .pstatus{font-size:clamp(20px,6vh,32px);min-height:0;margin:2px 8px}
@@ -8545,6 +8551,7 @@ function closePractice(fromPop){
   renderPractice();
 }
 var shownMsg=null;
+var DIAM_BARU=!/\bFerTuneApp\//.test(navigator.userAgent);   /* partitur tidak bergoyang: web dulu (Ferdi, 2 Jan 2027); buang syarat ini saat dinyalakan di aplikasi */
 function renderPractice(){
   var sc=pr.score; if(!sc || pr.noDraw) return;
   renderPkeys();   /* tampilkan/sembunyikan tuts dulu, supaya ukuran partitur dihitung dengan ruang yang benar */
@@ -8577,7 +8584,9 @@ function renderPractice(){
       /* lapisan bonus tahan (+10 yang tetap tampil, angka yang sedang berjalan) ikut terhapus bila partitur digambar ulang;
          disimpan dulu lalu dipasang lagi */
       var keepFx=Array.prototype.slice.call(host.querySelectorAll(':scope > .hbX'));
+      host.classList.toggle('diam',DIAM_BARU); host.classList.remove('muat');
       drawFit(host,sc,stFn);
+      if(DIAM_BARU && !lcOn()){ var sv0=host.querySelector(':scope > svg'); host.classList.toggle('muat', !!sv0 && parseFloat(sv0.getAttribute('height'))<=host.clientHeight+4); if(host.classList.contains('muat')) host.scrollTop=0; }
       hbKeepClear();                                        /* ukuran/letak not berubah: angka lama tidak lagi di tempatnya */
       keepFx.forEach(function(e){ if(e.classList.contains('hbBk')) host.insertBefore(e,host.firstChild); else host.appendChild(e); });
       pr.drawn={sc:sc,w:host.clientWidth,h:host.clientHeight,mode:app.mode};
@@ -8630,8 +8639,37 @@ function lcFollow(host,now){
   var calm=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   try{ host.scrollTo({left:to, behavior: calm?'auto':'smooth'}); }catch(e){ host.scrollLeft=to; }
 }
+/* Partitur yang lebih tinggi dari papannya: posisi gulir ditentukan per BARIS (bukan per not, bukan dari scrollHeight yang ikut
+   membesar karena bilah tahan/percikan), jadi hanya bergerak saat pindah baris (laporan Ferdi, 2 Jan 2027: partitur bergoyang). */
+function rowTops(host){   /* dihitung sekali tiap partitur digambar: id not -> posisi gulir barisnya */
+  var sv=host.querySelector(':scope > svg:not(.fxS)'), H=host.clientHeight, L=boxLoc(host), it=[], rows=[], out={}, px=-1e9;
+  if(!sv) return out;
+  var max=Math.max(0,Math.round(svgPart(host,L,sv).y2-H));
+  sv.querySelectorAll('g[data-i]').forEach(function(e){ var i=+e.getAttribute('data-i'), q=svgPart(host,L,e.querySelector('rect.hl')||e), b=svgPart(host,L,e);
+    it.push({i:i,b:pr.at[i]?pr.at[i].s:0,x:q.x,y1:Math.min(b.y1,q.y1),y2:Math.max(b.y2,q.y2)}); });
+  it.sort(function(a,b){ return a.b-b.b; });
+  it.forEach(function(t){ if(!rows.length || t.x<px-10) rows.push({y1:1e9,y2:-1e9,ids:[]}); px=t.x;
+    var r=rows[rows.length-1]; r.y1=Math.min(r.y1,t.y1); r.y2=Math.max(r.y2,t.y2); r.ids.push(t.i); });
+  rows.forEach(function(r){ var to=clamp(Math.round((r.y1+r.y2-H)/2),0,max); r.ids.forEach(function(i){ out[i]=to; }); });
+  return out;
+}
+function svgPart(host,L,e){   /* kotak elemen dalam koordinat isi wadah; tepat juga saat layar diputar 90° */
+  var r=e.getBoundingClientRect(), p=L(r.left,r.top), q=L(r.right,r.bottom), s=host.scrollTop-host.clientTop;
+  return {x:(p.x+q.x)/2, y1:Math.min(p.y,q.y)+s, y2:Math.max(p.y,q.y)+s};
+}
 function followCur(host, now){
   if(lcOn()){ lcFollow(host,now); return; }
+  if(DIAM_BARU){
+    if(host.classList.contains('muat')) return;
+    if(now) pr.rowTops=rowTops(host);
+    var go=pr.done ? null : pr.rowTops[pr.idx[pr.pos]];
+    if(go==null){ if(now) host.scrollTop=pr.rowTo=0; return; }
+    if(!now && pr.rowTo===go) return;
+    pr.rowTo=go;
+    var calm=now || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    try{ host.scrollTo({top:go, behavior: calm?'auto':'smooth'}); }catch(e){ host.scrollTop=go; }
+    return;
+  }
   if(host.scrollHeight <= host.clientHeight+2) return;
   var g = host.querySelector('g.st-cur');
   if(!g){ if(now) host.scrollTop=0; return; }
